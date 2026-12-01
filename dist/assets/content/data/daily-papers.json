@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-27T01:37:19.196531+00:00",
+  "updated_at": "2026-12-01T01:35:39.179667+00:00",
   "source": "arxiv",
-  "analysis_method": "Codex CLI workflow with manual arXiv PDF full-text review and rendered result-page verification; per-item source notes identify the analysis path.",
+  "analysis_method": "Codex direct arXiv v1 full-text review with experiment-table verification.",
   "query_focus": "多轮交互式 agent planning、long-horizon planning、stateful/personalized planning、agent memory、planning reliability、agentic RL",
   "query_terms": [
     "agentic reinforcement learning",
@@ -37,35 +37,38 @@
     "codex_reader": "Downloads arXiv PDFs, extracts text with pdftotext or bundled Python PDF libraries, then calls codex exec to write Chinese motivation/method/experiment/research-help fields."
   },
   "digest": {
-    "title": "2026-11-27 Daily Paper",
-    "report_date": "2026-11-27",
+    "title": "2026-12-01 Daily Paper",
+    "report_date": "2026-12-01",
     "focus": "多轮交互式 agent planning、long-horizon planning、stateful/personalized planning、agent memory、planning reliability、agentic RL",
-    "summary": "今日新增7篇：长程RL局部纠错、证据驱动蒸馏回放、互审协议信用、测试时语言适配、异步图文记忆、视觉取证信用及经验图规划。已核读正文并渲染实验表；结果为作者报告，未独立复现。",
+    "summary": "今日核读并保留9篇强相关论文，覆盖长程agentic RL信用分配与调度、轨迹推理合成、图技能进化、持续个性化、多轮规划和记忆更新可靠性；实验结果均来自作者报告，未独立复现。",
     "top_recommendations": [
-      "2611.34777v1",
-      "2611.34756v1",
-      "2611.34440v1"
+      "2611.37624v1",
+      "2611.37166v1",
+      "2611.36935v1"
     ],
     "low_priority": [],
     "no_news_policy": "如果没有新的高相关论文，自动化应返回“今日无高相关新增论文”，不写邮件正文文件，也不发送邮件。",
-    "email_body": "2026-11-27 Daily Paper\n\nWhen Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL\nSPLICE为全失败组插入短teacher选项，再用student续跑估值；SWE/检索四设置比GRPO高2.8–9.8点。\nhttps://arxiv.org/abs/2611.34777v1\n\nCollect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents\nCARE-OPD以student前缀扩覆盖、证据挑turn回放；SWE达59.5%，较异步在线OPD训练快45%。\nhttps://arxiv.org/abs/2611.34756v1\n\nPROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence\nPROVE按验证证据与模型调用分配RL信用；十episode互审中的串谋率65→1%，限单一协议。\nhttps://arxiv.org/abs/2611.34215v1\n\nvSFT: Learning to Verbally Tune Agents at Test Time\nvSFT把失败反思经hypernetwork变为LoRA；最多十次尝试下ALFWorld均分92.7%、WebShop49%。\nhttps://arxiv.org/abs/2611.34440v1\n\nAgentic LongLive: Asynchronous Agentic Memory for Long Video Generation\nAgentic LongLive异步维护图文实体记忆；故事状态准确率38.2→64.5%，低延迟依赖额外GPU。\nhttps://arxiv.org/abs/2611.34907v1\n\nAgentic Reinforcement Learning with Immediate and Prospective Credit Assignment for Medical Visual Reasoning\nMedPACT给取证动作即时支持与后续决策信用；8B在OmniMed/PMC选择题准确率91.90/58.32%。\nhttps://arxiv.org/abs/2611.33777v1\n\nLong-Horizon Planning with Latent World Models via Graph Anchors\nGraph Anchors用经验图把远目标化为近锚点；导航迷宫13→85%、8→87%，接触任务需另设参数。\nhttps://arxiv.org/abs/2611.34509v1"
+    "email_body": "2026-12-01 Daily Paper\n\n今日核读并保留9篇强相关论文，覆盖长程agentic RL信用分配与调度、轨迹推理合成、图技能进化、持续个性化、多轮规划和记忆更新可靠性；实验结果均来自作者报告，未独立复现。\n\nProCAP: Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning\n动机：终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。\n方法：冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。\n实验：作者在 Qwen3.5-4B/9B、AppWorld 与 ClawGym 训练，并以 ClawGym checkpoint 测试未参与训练的 PinchBench。表2四项等权平均为50.4/65.1，GRPO为46.3/55.2，TRIAGE为44.5/59.7。AppWorld场景完成率为37.9/59.0，对应GRPO 29.7/42.6；各单项并非全部最优。\nInsight：过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。\n局限：增加27B judge开销；比较采用特定实现和固定100步训练，不能从平均分推断所有任务均提升，也未独立复现实验。\nhttps://arxiv.org/abs/2611.37624v1\n\nPacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration\n动机：同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。\n方法：以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。\n实验：作者在64张H200、124B Ling-3.0-Flash混合注意力MoE的SWE agent上评测。受控64K子集、offpolicy=4下，相对veRL/AReaL/QwenGyre端到端吞吐分别为1.84/1.66/1.30倍。另以128K、offpolicy=2做200步收敛对比：SWE-ML 73.08对72.92，SWE-Pro 47.03对47.05，达到近似最终准确率提前11小时。\nInsight：组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。\n局限：吞吐和收敛使用不同上下文、并发及任务配置，不能将1.84倍直接当成所有128K训练的加速。结论依赖该大模型、集群和软件工程工作负载，近似同分不构成严格等价性证明。\nhttps://arxiv.org/abs/2611.37166v1\n\nAutoPersona: Continuous Personalization Injection for Long-Horizon Tasks\n动机：把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。\n方法：区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。\n实验：统一GPT-5-mini执行器下，Persona2Web平均78.8对最佳基线68.8；VitaBench 2.0轨迹成功42.5对31.3、结果成功48.4对37.3；π-Bench平均69.3对62.9。固定训练策略的调度消融中，异步相对同步耗时降低26.8/18.1/18.7%，分数低0.1/0.2/0.2点；一次注入更快但得分更低。\nInsight：个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。\n局限：训练数据为合成偏好，依赖检索准确度及下一子任务可预测性；时间不含离线索引和judge，不能视作全成本。VitaBench采用668个非proactive子任务，不代表完整基准所有能力。\nhttps://arxiv.org/abs/2611.36908v1\n\nCoT-Factory: Synthesizing the Missing Reasoning in Agent Trajectories\n动机：闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。\n方法：用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。\n实验：在TerminalHorizon-3k重建监督后，Qwen3.5-4B的Terminal-Bench2.1 avg@3由18.35升至26.96，原始CoT训练参考为28.46；pass@3为40.44，与参考相同。9B avg@3由22.10升至30.71。GAIA却在4B/9B均下降；表2合成总成本含失败重试，完整方法623 GPU小时，对前向拒绝采样1243小时。\nInsight：逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。\n局限：补写推理不是恢复原模型真实思维；Terminal-Bench使用六倍默认时限，成绩不可直接比较默认榜单；27B验证器与教师训练有额外成本，GAIA下降提示提交协议偏差。\nhttps://arxiv.org/abs/2611.37703v1\n\nG-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning\n动机：孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。\n方法：为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。\n实验：表1为每checkpoint五个评测采样种子的均值。Qwen2.5-3B搭配GRPO时，ALFWorld总体成功83.4对GRPO 76.9，WebShop成功89.4对62.8；搭配GraphGPO时为87.9/92.8。Qwen3-4B搭配GRPO为77.6/74.7。ALFWorld中30.3%的Task Skills比任一来源成功轨迹更短，最多省8个动作；WebShop该比例仅0.4%。\nInsight：技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。\n局限：需稳定状态表示；过细造成图碎片化，过粗导致状态混淆和不可执行路径。ALFWorld使用valid_seen，WebShop只有64个benchmark slots；五个采样种子不是五次独立RL训练。零额外LLM调用仅指技能构建，排除RL、检索、维护索引成本。\nhttps://arxiv.org/abs/2611.36935v1\n\nWhen Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory\n动机：长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。\n方法：区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。\n实验：50个配对合成episode、深度1–5的受控实验中，LLM图虽只覆盖约一半深层结构后代，仍覆盖95–100%过时状态。闭环实验LLM约6次重推/episode，完整图10.8；最终错误Luna 0.05对0.02，DeepSeek均0。公开MemoryAgentBench多跳流中，LLM修复准确率与oracle相差0–0.02，但结构覆盖与过时覆盖接近，节省明显缩小。\nInsight：应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。\n局限：理论依赖局部正确、certificate包含及完整父节点重推等假设；LLM归因有遗漏，不能声称最坏情况保证。受控布尔任务的节省不能直接推广至动态自然语言依赖；值一致规则在非unate逻辑上失败。\nhttps://arxiv.org/abs/2611.35443v1\n\nBayesian Language Decision: Looking Back and Planning Ahead\n动机：快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。\n方法：每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。\n实验：三种actor、BabyAI/MiniHack/Baba Is AI/ALFWorld，每actor条件499例。w=2时跨actor环境等权平均成功率14.76→40.38；Kev在ALFWorld为24.6→80.6。Kev已完成episode平均动作40.25→19.13，含失败episode；每计划任务累计请求时长33.06→42.02秒（+27%），该时长不是墙钟延迟。\nInsight：目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。\n局限：主基线只含当前观察，部分提升来自新增历史与规划；联合拼接控制在部分配置更好。每步三次actor打分及周期性planner增加计算，动作减少52.5%不等于运行时间减少52.5%。仅文本离散动作菜单。\nhttps://arxiv.org/abs/2611.35411v1\n\nTIMA: Test-Time Internalization for Agentic Memory\n动机：固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。\n方法：1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。\n实验：六个推理基准两种backbone，加ALFWorld/WebShop。Qwen2.5-7B上ALFWorld总体成功78.1对MemGen 76.3（+1.8个百分点）；WebShop成功58.7对54.9（+3.8点），score73.4对70.6。六推理基准均值61.25对MemGen59.29；Llama3.2-3B均值46.35对44.66，KodCode单项低于MemGen。\nInsight：参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。\n局限：非冷启动：有300成功轨迹及额外1.5B模块和梯度更新，不能称零上下文或零开销。摘要相对提升与表格百分点不同，交互优势应按1.8/3.8点陈述；不是所有子任务都优于MemGen，作者结果未独立复现。\nhttps://arxiv.org/abs/2611.35707v1\n\nAsk, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models\n动机：恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。\n方法：60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。\n实验：六模型、每模型150个植入条目、五seed：无防御攻击成功2–93%；仅标签四模型0–1%，另两模型15%/67%。强制门控且模拟用户不批准坏确认时全为0；坏确认批准率10%时Llama仍有4.7%。无攻击下各模型无需用户介入的正确率均为86%，下降3–14点，与该工作负载15项外部事实在105请求中首次确认有关。\nInsight：安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。\n局限：固定简单攻击、合成任务、理想模拟用户和单一prompt/过期配置；五seed无显著性检验，不能据此给模型排安全名次。撤回只测恶意记忆消除，没有测无辜记忆连带损失；实际语义检索攻击面未覆盖。\nhttps://arxiv.org/abs/2611.36401v1"
   },
   "latest_item_ids": [
-    "2611.34777v1",
-    "2611.34756v1",
-    "2611.34215v1",
-    "2611.34440v1",
-    "2611.34907v1",
-    "2611.33777v1",
-    "2611.34509v1"
+    "2611.37624v1",
+    "2611.37166v1",
+    "2611.36908v1",
+    "2611.37703v1",
+    "2611.36935v1",
+    "2611.35443v1",
+    "2611.35411v1",
+    "2611.35707v1",
+    "2611.36401v1"
   ],
   "archive": {
     "policy": "append_or_update_by_arxiv_id",
-    "fresh_items": 7,
-    "total_items": 648,
-    "previous_items": 641,
-    "latest_items": 7,
+    "fresh_items": 9,
+    "total_items": 657,
+    "previous_items": 648,
+    "latest_items": 9,
     "source_report_dates": {
+      "2026-12-01": 9,
       "2026-11-27": 7,
       "2026-11-26": 6,
       "2026-11-25": 7,
@@ -142,23 +145,1078 @@
       "undefined": 39
     },
     "filtered_candidate_ids": [
-      "2611.34777v1",
-      "2611.34756v1",
-      "2611.34215v1",
-      "2611.34440v1",
-      "2611.34907v1",
-      "2611.33777v1",
-      "2611.34509v1"
+      "2611.37624v1",
+      "2611.37166v1",
+      "2611.36908v1",
+      "2611.37703v1",
+      "2611.36935v1",
+      "2611.35443v1",
+      "2611.35411v1",
+      "2611.35707v1",
+      "2611.36401v1"
     ],
-    "filtered_today": 7,
+    "filtered_today": 9,
     "rejected_candidate_ids": [
-      "2611.34536v1",
-      "2611.34818v1",
-      "2611.34088v1",
-      "2611.32812v1"
+      "2611.37673v1",
+      "2611.36756v1",
+      "2611.35475v1",
+      "2611.35520v1",
+      "2611.35704v1",
+      "2611.36330v1",
+      "2611.35619v1"
     ]
   },
   "items": [
+    {
+      "id": "2611.37624v1",
+      "title": "ProCAP: Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning",
+      "summary": "Long-horizon language-model agents must coordinate dozens of local decisions toward a single delayed outcome. While the recent de facto method, Group Relative Policy Optimization (GRPO), avoids a learned critic, it broadcasts one episode-level advantage uniformly across every turn, obscuring which actions helped or harmed the trajectory. Existing turn-level process rewards offer finer supervision, yet reducing each turn to a single score or label blurs a fundamental distinction: an action can advance a subgoal while simultaneously violating core task requirements. To resolve this tension, we introduce ProCAP, a process reward framework that decomposes turn-level credit assignment into multidimensional behavioral assessment and principled, rule-based attribution. Drawing on multidimensional models of human work performance, ProCAP evaluates Compliance with task constraints, Adaptation to available information, and Progress beyond the current state as separate, non-exclusive dimensions. To operationalize these dimensions, ProCAP pairs a frozen LLM judge that assigns categorical turn-level labels from the task and preceding interaction with programmatic checks for execution errors and repeated failures. An explicit attribution layer aggregates these signals into bounded turn credits, directly capping credit whenever Compliance or execution fails, and combines them with GRPO's outcome advantages. Across AppWorld, ClawGym, and PinchBench at 4B and 9B scales, ProCAP yields consistent gains, outperforming GRPO by 4.1 and 9.9 points and the strongest process-reward baseline by 5.9 and 5.4 points in overall average score, respectively.",
+      "url": "https://arxiv.org/abs/2611.37624v1",
+      "authors": [
+        "Weihong Zhong",
+        "Xuan Luo",
+        "Mao Zheng",
+        "Mingyang Song",
+        "Xiaocheng Feng",
+        "Bing Qin"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 98,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "reason": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Weihong Zhong",
+          "Xuan Luo",
+          "Mao Zheng",
+          "Mingyang Song",
+          "Xiaocheng Feng",
+          "Bing Qin"
+        ],
+        "affiliations": "Tencent Hunyuan；Shanghai AI Lab；Shenzhen Loop Area Institute",
+        "date": "2026-11-27",
+        "paper_url": "https://arxiv.org/abs/2611.37624v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "将合规、信息适应和实际进展分开打分，再用不可补偿的约束上限分配长程 RL 的轮级信用。",
+        "summary": "动机：终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。\n方法：冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。\n实验：作者在 Qwen3.5-4B/9B、AppWorld 与 ClawGym 训练，并以 ClawGym checkpoint 测试未参与训练的 PinchBench。表2四项等权平均为50.4/65.1，GRPO为46.3/55.2，TRIAGE为44.5/59.7。AppWorld场景完成率为37.9/59.0，对应GRPO 29.7/42.6；各单项并非全部最优。\nInsight：过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。\n局限：增加27B judge开销；比较采用特定实现和固定100步训练，不能从平均分推断所有任务均提升，也未独立复现实验。",
+        "highlights": [
+          "将合规、信息适应和实际进展分开打分，再用不可补偿的约束上限分配长程 RL 的轮级信用。",
+          "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。",
+        "method": "冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。",
+        "experiments": "作者在 Qwen3.5-4B/9B、AppWorld 与 ClawGym 训练，并以 ClawGym checkpoint 测试未参与训练的 PinchBench。表2四项等权平均为50.4/65.1，GRPO为46.3/55.2，TRIAGE为44.5/59.7。AppWorld场景完成率为37.9/59.0，对应GRPO 29.7/42.6；各单项并非全部最优。",
+        "research_help": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "recommendation": {
+          "score": 98,
+          "level": "高",
+          "label": "强烈推荐",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "直接覆盖 agentic RL 或 policy optimization；涉及多轮交互、状态延续或交互式重规划；和 long-horizon planning / multi-step task 相关；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "abstract_zh": "终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。",
+        "full_summary": "动机：终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。\n方法：冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。\n实验：作者在 Qwen3.5-4B/9B、AppWorld 与 ClawGym 训练，并以 ClawGym checkpoint 测试未参与训练的 PinchBench。表2四项等权平均为50.4/65.1，GRPO为46.3/55.2，TRIAGE为44.5/59.7。AppWorld场景完成率为37.9/59.0，对应GRPO 29.7/42.6；各单项并非全部最优。\nInsight：过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。\n局限：增加27B judge开销；比较采用特定实现和固定100步训练，不能从平均分推断所有任务均提升，也未独立复现实验。",
+        "card_summary": "将合规、信息适应和实际进展分开打分，再用不可补偿的约束上限分配长程 RL 的轮级信用。",
+        "limitations": "增加27B judge开销；比较采用特定实现和固定100步训练，不能从平均分推断所有任务均提升，也未独立复现实验。"
+      },
+      "analysis": {
+        "card_summary": "将合规、信息适应和实际进展分开打分，再用不可补偿的约束上限分配长程 RL 的轮级信用。",
+        "motivation": "终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。",
+        "method": "冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。",
+        "experiments": "作者在 Qwen3.5-4B/9B、AppWorld 与 ClawGym 训练，并以 ClawGym checkpoint 测试未参与训练的 PinchBench。表2四项等权平均为50.4/65.1，GRPO为46.3/55.2，TRIAGE为44.5/59.7。AppWorld场景完成率为37.9/59.0，对应GRPO 29.7/42.6；各单项并非全部最优。",
+        "insight": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "research_help": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "limitations": "增加27B judge开销；比较采用特定实现和固定100步训练，不能从平均分推断所有任务均提升，也未独立复现实验。",
+        "abstract_zh": "终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。",
+        "full_summary": "动机：终局奖励把同一优势广播给所有轮次，单一过程分数又混淆局部进展与任务违规，难以纠正长程工具交互中的近成功失败。\n方法：冻结 Qwen3.8-27B judge，以任务、至多五个历史轮次及当前动作观察评估 Compliance、Adaptation、Progress；程序检测执行错误和重复失败。进展与适应信号融合后，合规及执行错误只能压低信用上限，再按 GRPO 损失权重居中并叠加终局优势。\n实验：作者在 Qwen3.5-4B/9B、AppWorld 与 ClawGym 训练，并以 ClawGym checkpoint 测试未参与训练的 PinchBench。表2四项等权平均为50.4/65.1，GRPO为46.3/55.2，TRIAGE为44.5/59.7。AppWorld场景完成率为37.9/59.0，对应GRPO 29.7/42.6；各单项并非全部最优。\nInsight：过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。\n局限：增加27B judge开销；比较采用特定实现和固定100步训练，不能从平均分推断所有任务均提升，也未独立复现实验。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "过程奖励的关键可能是显式保留相互冲突的行为证据，并使硬约束不能被局部进展抵消；可用于研究稀疏终局反馈下的多轮信用分配。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§4：三维分类评估与非补偿信用上限；因果5+0窗口",
+          "§5.1、表2：4B/9B及四指标等权平均",
+          "§5.3、表3：历史窗口和策略推理输入消融"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.37166v1",
+      "title": "Pacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration",
+      "summary": "Long-horizon agentic reinforcement learning (agentic RL) trains LLMs over multi-turn inference and tool execution. Under group-relative algorithms such as GRPO, wide variance in interaction depth and tool latency creates a two-level long tail: a single straggler stalls its entire sampling group, while staggered group completions intermittently starve training. Existing RL systems backfilling cross-step trajectories or shifting GPUs from inference load states alone fail to conserve effective multi-step progress---leaking GPU time into low-batch tail decoding, state recomputation, and barrier stalls because they overlook the temporal alignment between complete-group supply and training consumption. We present Pacemaker, a progress-driven training-rollout co-orchestration framework that closes the loop across admission, scheduling, and resource allocation around complete-group delivery (Groups/s). Pacemaker integrates: (1) water-level-gated dynamic admission (L1) to backfill freed slots without KV-cache thrashing and selectively migrate nearly complete groups when rollout GPUs are reclaimed; (2) group-priority spatio-temporal scheduling (L2) combining group-barrier-aware prioritization, coordinated KV/Mamba state protection, and adaptive prefill batching; and (3) coverage-driven training-rollout resource allocation (L3) that triggers an initial segmented training phase whenever its execution hides the remaining tail rollout. Evaluated on a 124B-parameter hybrid linear-attention (KDA/Mamba)-MoE LLM across 64 H200 GPUs, Pacemaker delivers $1.30\\times$-$1.84\\times$ end-to-end throughput speedups over QwenGyre, AReaL, and veRL, with no convergence degradation.",
+      "url": "https://arxiv.org/abs/2611.37166v1",
+      "authors": [
+        "Songyun Qu",
+        "Yongzhi Xu",
+        "Tao Wu",
+        "Yijie Chen",
+        "Xiaowei Zhu",
+        "Zhenxuan Pan"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "primary_category": "cs.DC",
+      "categories": [
+        "cs.DC"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 98,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "reason": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": false,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Songyun Qu",
+          "Yongzhi Xu",
+          "Tao Wu",
+          "Yijie Chen",
+          "Xiaowei Zhu",
+          "Zhenxuan Pan"
+        ],
+        "affiliations": "Ant Group",
+        "date": "2026-11-27",
+        "paper_url": "https://arxiv.org/abs/2611.37166v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "围绕完整 GRPO 采样组供给协调准入、推理调度和训练资源，缓解长程 agentic RL 双层长尾。",
+        "summary": "动机：同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。\n方法：以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。\n实验：作者在64张H200、124B Ling-3.0-Flash混合注意力MoE的SWE agent上评测。受控64K子集、offpolicy=4下，相对veRL/AReaL/QwenGyre端到端吞吐分别为1.84/1.66/1.30倍。另以128K、offpolicy=2做200步收敛对比：SWE-ML 73.08对72.92，SWE-Pro 47.03对47.05，达到近似最终准确率提前11小时。\nInsight：组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。\n局限：吞吐和收敛使用不同上下文、并发及任务配置，不能将1.84倍直接当成所有128K训练的加速。结论依赖该大模型、集群和软件工程工作负载，近似同分不构成严格等价性证明。",
+        "highlights": [
+          "围绕完整 GRPO 采样组供给协调准入、推理调度和训练资源，缓解长程 agentic RL 双层长尾。",
+          "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。",
+        "method": "以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。",
+        "experiments": "作者在64张H200、124B Ling-3.0-Flash混合注意力MoE的SWE agent上评测。受控64K子集、offpolicy=4下，相对veRL/AReaL/QwenGyre端到端吞吐分别为1.84/1.66/1.30倍。另以128K、offpolicy=2做200步收敛对比：SWE-ML 73.08对72.92，SWE-Pro 47.03对47.05，达到近似最终准确率提前11小时。",
+        "research_help": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "recommendation": {
+          "score": 98,
+          "level": "高",
+          "label": "强烈推荐",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "直接覆盖 agentic RL 或 policy optimization；涉及多轮交互、状态延续或交互式重规划；和 long-horizon planning / multi-step task 相关；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": false,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "abstract_zh": "同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。",
+        "full_summary": "动机：同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。\n方法：以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。\n实验：作者在64张H200、124B Ling-3.0-Flash混合注意力MoE的SWE agent上评测。受控64K子集、offpolicy=4下，相对veRL/AReaL/QwenGyre端到端吞吐分别为1.84/1.66/1.30倍。另以128K、offpolicy=2做200步收敛对比：SWE-ML 73.08对72.92，SWE-Pro 47.03对47.05，达到近似最终准确率提前11小时。\nInsight：组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。\n局限：吞吐和收敛使用不同上下文、并发及任务配置，不能将1.84倍直接当成所有128K训练的加速。结论依赖该大模型、集群和软件工程工作负载，近似同分不构成严格等价性证明。",
+        "card_summary": "围绕完整 GRPO 采样组供给协调准入、推理调度和训练资源，缓解长程 agentic RL 双层长尾。",
+        "limitations": "吞吐和收敛使用不同上下文、并发及任务配置，不能将1.84倍直接当成所有128K训练的加速。结论依赖该大模型、集群和软件工程工作负载，近似同分不构成严格等价性证明。"
+      },
+      "analysis": {
+        "card_summary": "围绕完整 GRPO 采样组供给协调准入、推理调度和训练资源，缓解长程 agentic RL 双层长尾。",
+        "motivation": "同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。",
+        "method": "以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。",
+        "experiments": "作者在64张H200、124B Ling-3.0-Flash混合注意力MoE的SWE agent上评测。受控64K子集、offpolicy=4下，相对veRL/AReaL/QwenGyre端到端吞吐分别为1.84/1.66/1.30倍。另以128K、offpolicy=2做200步收敛对比：SWE-ML 73.08对72.92，SWE-Pro 47.03对47.05，达到近似最终准确率提前11小时。",
+        "insight": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "research_help": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "limitations": "吞吐和收敛使用不同上下文、并发及任务配置，不能将1.84倍直接当成所有128K训练的加速。结论依赖该大模型、集群和软件工程工作负载，近似同分不构成严格等价性证明。",
+        "abstract_zh": "同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。",
+        "full_summary": "动机：同组慢轨迹阻塞整组，采样组又以不均匀速度完成，导致训练饥饿；单看推理负载分配GPU无法对齐有效训练进度。\n方法：以 Groups/s 为中心：L1水位控制动态准入及近完成组迁移；L2组优先调度，联合保护KV/Mamba状态并调整prefill批量；L3根据训练覆盖剩余rollout尾部的能力分段切换训练。迁移保存token及行为策略log-prob以延续采样。\n实验：作者在64张H200、124B Ling-3.0-Flash混合注意力MoE的SWE agent上评测。受控64K子集、offpolicy=4下，相对veRL/AReaL/QwenGyre端到端吞吐分别为1.84/1.66/1.30倍。另以128K、offpolicy=2做200步收敛对比：SWE-ML 73.08对72.92，SWE-Pro 47.03对47.05，达到近似最终准确率提前11小时。\nInsight：组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。\n局限：吞吐和收敛使用不同上下文、并发及任务配置，不能将1.84倍直接当成所有128K训练的加速。结论依赖该大模型、集群和软件工程工作负载，近似同分不构成严格等价性证明。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "组相对算法的系统目标应是可训练完整组的到达率，而非单独优化解码token吞吐；调度时需同时考虑组完成度、状态驻留和训练消费节奏。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§5.1：64H200、受控64K与全128K设置区别",
+          "图8：1.84/1.66/1.30倍端到端吞吐",
+          "§5.6、表2：200步收敛及SWE-ML/SWE-Pro"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.36908v1",
+      "title": "AutoPersona: Continuous Personalization Injection for Long-Horizon Tasks",
+      "summary": "Personal assistant agents increasingly perform long-horizon tasks that require planning and tool use across multiple stages. Personalization is essential for understanding user needs and providing continued assistance. Existing memory systems primarily support the storage, retrieval, and updating of historical information. However, supplying historical context alone does not ensure that relevant preferences remain effective throughout a task chain, while processing memory sequentially before each subtask adds latency. We introduce AutoPersona, a continuous personalization injection framework for long-horizon tasks. AutoPersona organizes task state and user preferences into Workspace Memory and Persona Memory, and separates personalized memory use from general task execution. A main agent plans and executes an ordered task chain, while a dedicated PersonaAgent retrieves relevant memories and converts them into personalized conditions and guidance injected before each subtask. Supervised fine-tuning and reinforcement learning train PersonaAgent to select and summarize task-relevant information. An asynchronous collaboration mechanism prepares guidance for subsequent subtasks while the main agent executes the current one, overlapping memory processing with task execution. Experiments on VitaBench 2.0, Pi-Bench, and Persona2Web show improvements in personalized task accuracy and execution speed.",
+      "url": "https://arxiv.org/abs/2611.36908v1",
+      "authors": [
+        "Qijia Zhuang",
+        "Zihan Shen",
+        "Rui Liu",
+        "Yuxiang Ren"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 96,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "reason": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": false,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": false,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Qijia Zhuang",
+          "Zihan Shen",
+          "Rui Liu",
+          "Yuxiang Ren"
+        ],
+        "affiliations": "Nanjing University；Northeastern University",
+        "date": "2026-11-27",
+        "paper_url": "https://arxiv.org/abs/2611.36908v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "独立 PersonaAgent 持续注入偏好，并异步预备下一子任务的指导，兼顾个性化效果和执行等待。",
+        "summary": "动机：把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。\n方法：区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。\n实验：统一GPT-5-mini执行器下，Persona2Web平均78.8对最佳基线68.8；VitaBench 2.0轨迹成功42.5对31.3、结果成功48.4对37.3；π-Bench平均69.3对62.9。固定训练策略的调度消融中，异步相对同步耗时降低26.8/18.1/18.7%，分数低0.1/0.2/0.2点；一次注入更快但得分更低。\nInsight：个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。\n局限：训练数据为合成偏好，依赖检索准确度及下一子任务可预测性；时间不含离线索引和judge，不能视作全成本。VitaBench采用668个非proactive子任务，不代表完整基准所有能力。",
+        "highlights": [
+          "独立 PersonaAgent 持续注入偏好，并异步预备下一子任务的指导，兼顾个性化效果和执行等待。",
+          "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。",
+        "method": "区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。",
+        "experiments": "统一GPT-5-mini执行器下，Persona2Web平均78.8对最佳基线68.8；VitaBench 2.0轨迹成功42.5对31.3、结果成功48.4对37.3；π-Bench平均69.3对62.9。固定训练策略的调度消融中，异步相对同步耗时降低26.8/18.1/18.7%，分数低0.1/0.2/0.2点；一次注入更快但得分更低。",
+        "research_help": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "recommendation": {
+          "score": 96,
+          "level": "高",
+          "label": "强烈推荐",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "直接覆盖 agentic RL 或 policy optimization；和 long-horizon planning / multi-step task 相关；包含 agent memory、stateful 或 personalized agent 信号；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": false,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": false,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "abstract_zh": "把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。",
+        "full_summary": "动机：把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。\n方法：区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。\n实验：统一GPT-5-mini执行器下，Persona2Web平均78.8对最佳基线68.8；VitaBench 2.0轨迹成功42.5对31.3、结果成功48.4对37.3；π-Bench平均69.3对62.9。固定训练策略的调度消融中，异步相对同步耗时降低26.8/18.1/18.7%，分数低0.1/0.2/0.2点；一次注入更快但得分更低。\nInsight：个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。\n局限：训练数据为合成偏好，依赖检索准确度及下一子任务可预测性；时间不含离线索引和judge，不能视作全成本。VitaBench采用668个非proactive子任务，不代表完整基准所有能力。",
+        "card_summary": "独立 PersonaAgent 持续注入偏好，并异步预备下一子任务的指导，兼顾个性化效果和执行等待。",
+        "limitations": "训练数据为合成偏好，依赖检索准确度及下一子任务可预测性；时间不含离线索引和judge，不能视作全成本。VitaBench采用668个非proactive子任务，不代表完整基准所有能力。"
+      },
+      "analysis": {
+        "card_summary": "独立 PersonaAgent 持续注入偏好，并异步预备下一子任务的指导，兼顾个性化效果和执行等待。",
+        "motivation": "把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。",
+        "method": "区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。",
+        "experiments": "统一GPT-5-mini执行器下，Persona2Web平均78.8对最佳基线68.8；VitaBench 2.0轨迹成功42.5对31.3、结果成功48.4对37.3；π-Bench平均69.3对62.9。固定训练策略的调度消融中，异步相对同步耗时降低26.8/18.1/18.7%，分数低0.1/0.2/0.2点；一次注入更快但得分更低。",
+        "insight": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "research_help": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "limitations": "训练数据为合成偏好，依赖检索准确度及下一子任务可预测性；时间不含离线索引和judge，不能视作全成本。VitaBench采用668个非proactive子任务，不代表完整基准所有能力。",
+        "abstract_zh": "把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。",
+        "full_summary": "动机：把历史记忆提供给执行器不能保证偏好贯穿整个任务链，每个子任务串行检索又会增加延迟。\n方法：区分Workspace任务状态与Persona跨任务偏好；专用Qwen3-8B PersonaAgent通过Search/Final动作检索并提炼约束，使用200条合成SFT和1000条RL样本训练。主执行器执行当前子任务时，异步预备后续指导，并按新结果修订。\n实验：统一GPT-5-mini执行器下，Persona2Web平均78.8对最佳基线68.8；VitaBench 2.0轨迹成功42.5对31.3、结果成功48.4对37.3；π-Bench平均69.3对62.9。固定训练策略的调度消融中，异步相对同步耗时降低26.8/18.1/18.7%，分数低0.1/0.2/0.2点；一次注入更快但得分更低。\nInsight：个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。\n局限：训练数据为合成偏好，依赖检索准确度及下一子任务可预测性；时间不含离线索引和judge，不能视作全成本。VitaBench采用668个非proactive子任务，不代表完整基准所有能力。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "个性化记忆的价值取决于正确时机下发给执行器；可研究子任务边界的持续条件注入，以及在未来意图较稳定时隐藏记忆处理延迟。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3.4、§4.1：200SFT/1000RL与统一执行器",
+          "表1–2：三基准结果；Vita子任务范围",
+          "图4及§5：固定策略同步/异步比较"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.37703v1",
+      "title": "CoT-Factory: Synthesizing the Missing Reasoning in Agent Trajectories",
+      "summary": "Progress in long-horizon agents depends on scalable, high-quality interaction trajectories. However, trajectories generated by proprietary models typically lack accessible internal reasoning, while human interaction traces lack explicit chain-of-thought (CoT), limiting the reuse of existing data for agent training and iterative improvement. To unlock this underutilized supervision, we introduce CoT-Factory, a framework for training specialized CoT synthesis models that reconstruct reasoning from recorded histories and target actions without rebuilding or replaying interaction environments. Specifically, we adapt Tree-SFT to reduce redundant history computation and enable scalable training of synthesis models. Turning to the sampling stage, we introduce a new structured quality control scheme to improve reasoning quality, alongside action-conditioned guidance to improve action compatibility. On Terminal-Bench 2.1, our method improves Qwen3.5-4B to an average success rate of 26.96%, approaching the ideal upper bound of 28.46% achieved with original CoT. Across multiple agent benchmarks, our method consistently outperforms the compared CoT synthesis methods. These results demonstrate that CoT-Factory converts existing action trajectories into effective reasoning supervision, advancing inverse CoT synthesis for long-horizon agent training.",
+      "url": "https://arxiv.org/abs/2611.37703v1",
+      "authors": [
+        "Tianrui Zhu",
+        "Yong Liu",
+        "Ximan Liu",
+        "Sule Bai",
+        "Shi-Yu Tian",
+        "Yuji Wang",
+        "Jingqi Tian",
+        "Yipeng Sun",
+        "Gu Simiu",
+        "Yansong Tang"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 84,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "reason": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Tianrui Zhu",
+          "Yong Liu",
+          "Ximan Liu",
+          "Sule Bai",
+          "Shi-Yu Tian",
+          "Yuji Wang",
+          "Jingqi Tian",
+          "Yipeng Sun",
+          "Gu Simiu",
+          "Yansong Tang"
+        ],
+        "affiliations": "Tsinghua Shenzhen International Graduate School；JD.com",
+        "date": "2026-11-27",
+        "paper_url": "https://arxiv.org/abs/2611.37703v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "从历史和目标动作补写轨迹 CoT，以 Tree-SFT、动作引导和结构验证恢复长程 agent 训练监督。",
+        "summary": "动机：闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。\n方法：用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。\n实验：在TerminalHorizon-3k重建监督后，Qwen3.5-4B的Terminal-Bench2.1 avg@3由18.35升至26.96，原始CoT训练参考为28.46；pass@3为40.44，与参考相同。9B avg@3由22.10升至30.71。GAIA却在4B/9B均下降；表2合成总成本含失败重试，完整方法623 GPU小时，对前向拒绝采样1243小时。\nInsight：逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。\n局限：补写推理不是恢复原模型真实思维；Terminal-Bench使用六倍默认时限，成绩不可直接比较默认榜单；27B验证器与教师训练有额外成本，GAIA下降提示提交协议偏差。",
+        "highlights": [
+          "从历史和目标动作补写轨迹 CoT，以 Tree-SFT、动作引导和结构验证恢复长程 agent 训练监督。",
+          "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。",
+        "method": "用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。",
+        "experiments": "在TerminalHorizon-3k重建监督后，Qwen3.5-4B的Terminal-Bench2.1 avg@3由18.35升至26.96，原始CoT训练参考为28.46；pass@3为40.44，与参考相同。9B avg@3由22.10升至30.71。GAIA却在4B/9B均下降；表2合成总成本含失败重试，完整方法623 GPU小时，对前向拒绝采样1243小时。",
+        "research_help": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "recommendation": {
+          "score": 84,
+          "level": "高",
+          "label": "值得读",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "涉及多轮交互、状态延续或交互式重规划；和 long-horizon planning / multi-step task 相关；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "abstract_zh": "闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。",
+        "full_summary": "动机：闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。\n方法：用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。\n实验：在TerminalHorizon-3k重建监督后，Qwen3.5-4B的Terminal-Bench2.1 avg@3由18.35升至26.96，原始CoT训练参考为28.46；pass@3为40.44，与参考相同。9B avg@3由22.10升至30.71。GAIA却在4B/9B均下降；表2合成总成本含失败重试，完整方法623 GPU小时，对前向拒绝采样1243小时。\nInsight：逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。\n局限：补写推理不是恢复原模型真实思维；Terminal-Bench使用六倍默认时限，成绩不可直接比较默认榜单；27B验证器与教师训练有额外成本，GAIA下降提示提交协议偏差。",
+        "card_summary": "从历史和目标动作补写轨迹 CoT，以 Tree-SFT、动作引导和结构验证恢复长程 agent 训练监督。",
+        "limitations": "补写推理不是恢复原模型真实思维；Terminal-Bench使用六倍默认时限，成绩不可直接比较默认榜单；27B验证器与教师训练有额外成本，GAIA下降提示提交协议偏差。"
+      },
+      "analysis": {
+        "card_summary": "从历史和目标动作补写轨迹 CoT，以 Tree-SFT、动作引导和结构验证恢复长程 agent 训练监督。",
+        "motivation": "闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。",
+        "method": "用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。",
+        "experiments": "在TerminalHorizon-3k重建监督后，Qwen3.5-4B的Terminal-Bench2.1 avg@3由18.35升至26.96，原始CoT训练参考为28.46；pass@3为40.44，与参考相同。9B avg@3由22.10升至30.71。GAIA却在4B/9B均下降；表2合成总成本含失败重试，完整方法623 GPU小时，对前向拒绝采样1243小时。",
+        "insight": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "research_help": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "limitations": "补写推理不是恢复原模型真实思维；Terminal-Bench使用六倍默认时限，成绩不可直接比较默认榜单；27B验证器与教师训练有额外成本，GAIA下降提示提交协议偏差。",
+        "abstract_zh": "闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。",
+        "full_summary": "动机：闭源模型或人类操作留下的交互轨迹缺少显式推理，直接只训练动作会削弱长程agent，重新执行环境获取推理则昂贵。\n方法：用辅助历史上的教师推理—动作样本训练逆向CoT合成器，Tree-SFT共享历史计算；采样时以目标动作作CFG引导，并检查动作兼容性、事实与计划论证，最多八次尝试；未验证推理保留原观察动作但屏蔽推理loss，无需重放环境。\n实验：在TerminalHorizon-3k重建监督后，Qwen3.5-4B的Terminal-Bench2.1 avg@3由18.35升至26.96，原始CoT训练参考为28.46；pass@3为40.44，与参考相同。9B avg@3由22.10升至30.71。GAIA却在4B/9B均下降；表2合成总成本含失败重试，完整方法623 GPU小时，对前向拒绝采样1243小时。\nInsight：逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。\n局限：补写推理不是恢复原模型真实思维；Terminal-Bench使用六倍默认时限，成绩不可直接比较默认榜单；27B验证器与教师训练有额外成本，GAIA下降提示提交协议偏差。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "逆向补写推理需要同时验证历史支持和动作兼容，不能只用目标动作似然筛选；结构共享计算有助复用已有交互日志。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3：Tree-SFT、CFG与结构化QC",
+          "表1：TB2.1 avg@3/pass@3及GAIA下降",
+          "§4.1、表2：六倍时限与含重试GPU小时"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.36935v1",
+      "title": "G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning",
+      "summary": "Equipping large language model agents with reusable skills improves exploration and generalization in agentic reinforcement learning. However, existing skill-learning methods typically distill trajectories into isolated skills via costly language-model generation and update the bank only by adding or removing whole skills, leaving cross-trajectory experience underutilized and local flaws hard to revise. We propose G-Skill, a graph-grounded skill evolution framework that represents accumulated experience as persistent task-specific state-transition graphs rather than standalone skills. Through Graph-Grounded Skill Construction, G-Skill exploits shared states across rollouts to derive dual-granularity Task Skills and Step Skills from graph structure without additional language-model generation. Through Skill Evolution, new rollouts expand each graph so task-level procedures and state-level action experience are continually refined in place and retrieved to guide subsequent policy learning, letting skills and the policy co-evolve. Experiments on ALFWorld and WebShop across two model families show that G-Skill outperforms existing skill-based baselines and improves diverse reinforcement learning methods, while ablations and analyses support its cross-trajectory path recombination and fine-grained local refinement. Code is available at https://github.com/XMUDeepLIT/G-Skill.",
+      "url": "https://arxiv.org/abs/2611.36935v1",
+      "authors": [
+        "Jue Hou",
+        "Chengyi Yang",
+        "Renxu Bao",
+        "Zhishang Xiang",
+        "Junnan Zhu",
+        "Delai Qiu",
+        "Yining Wang",
+        "Shengping Liu",
+        "Jinsong Su"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "project_url": "",
+      "repo_url": "https://github.com/XMUDeepLIT/G-Skill",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 80,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "reason": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": false,
+          "longHorizon": false,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Jue Hou",
+          "Chengyi Yang",
+          "Renxu Bao",
+          "Zhishang Xiang",
+          "Junnan Zhu",
+          "Delai Qiu",
+          "Yining Wang",
+          "Shengping Liu",
+          "Jinsong Su"
+        ],
+        "affiliations": "Xiamen University；Unisound；Institute of Automation, Chinese Academy of Sciences",
+        "date": "2026-11-27",
+        "paper_url": "https://arxiv.org/abs/2611.36935v1",
+        "project_url": "",
+        "repo_url": "https://github.com/XMUDeepLIT/G-Skill",
+        "venue_status": "未确认录用",
+        "contribution": "将跨轨迹经验存为持续状态图，用图搜索构造并局部修订技能，辅助多轮 agent RL。",
+        "summary": "动机：孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。\n方法：为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。\n实验：表1为每checkpoint五个评测采样种子的均值。Qwen2.5-3B搭配GRPO时，ALFWorld总体成功83.4对GRPO 76.9，WebShop成功89.4对62.8；搭配GraphGPO时为87.9/92.8。Qwen3-4B搭配GRPO为77.6/74.7。ALFWorld中30.3%的Task Skills比任一来源成功轨迹更短，最多省8个动作；WebShop该比例仅0.4%。\nInsight：技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。\n局限：需稳定状态表示；过细造成图碎片化，过粗导致状态混淆和不可执行路径。ALFWorld使用valid_seen，WebShop只有64个benchmark slots；五个采样种子不是五次独立RL训练。零额外LLM调用仅指技能构建，排除RL、检索、维护索引成本。",
+        "highlights": [
+          "将跨轨迹经验存为持续状态图，用图搜索构造并局部修订技能，辅助多轮 agent RL。",
+          "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。",
+        "method": "为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。",
+        "experiments": "表1为每checkpoint五个评测采样种子的均值。Qwen2.5-3B搭配GRPO时，ALFWorld总体成功83.4对GRPO 76.9，WebShop成功89.4对62.8；搭配GraphGPO时为87.9/92.8。Qwen3-4B搭配GRPO为77.6/74.7。ALFWorld中30.3%的Task Skills比任一来源成功轨迹更短，最多省8个动作；WebShop该比例仅0.4%。",
+        "research_help": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "recommendation": {
+          "score": 80,
+          "level": "高",
+          "label": "值得读",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "直接覆盖 agentic RL 或 policy optimization；摘要给出实验、benchmark 或 baseline 证据；摘要中出现公开代码仓库。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": false,
+            "longHorizon": false,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "abstract_zh": "孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。",
+        "full_summary": "动机：孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。\n方法：为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。\n实验：表1为每checkpoint五个评测采样种子的均值。Qwen2.5-3B搭配GRPO时，ALFWorld总体成功83.4对GRPO 76.9，WebShop成功89.4对62.8；搭配GraphGPO时为87.9/92.8。Qwen3-4B搭配GRPO为77.6/74.7。ALFWorld中30.3%的Task Skills比任一来源成功轨迹更短，最多省8个动作；WebShop该比例仅0.4%。\nInsight：技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。\n局限：需稳定状态表示；过细造成图碎片化，过粗导致状态混淆和不可执行路径。ALFWorld使用valid_seen，WebShop只有64个benchmark slots；五个采样种子不是五次独立RL训练。零额外LLM调用仅指技能构建，排除RL、检索、维护索引成本。",
+        "card_summary": "将跨轨迹经验存为持续状态图，用图搜索构造并局部修订技能，辅助多轮 agent RL。",
+        "limitations": "需稳定状态表示；过细造成图碎片化，过粗导致状态混淆和不可执行路径。ALFWorld使用valid_seen，WebShop只有64个benchmark slots；五个采样种子不是五次独立RL训练。零额外LLM调用仅指技能构建，排除RL、检索、维护索引成本。"
+      },
+      "analysis": {
+        "card_summary": "将跨轨迹经验存为持续状态图，用图搜索构造并局部修订技能，辅助多轮 agent RL。",
+        "motivation": "孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。",
+        "method": "为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。",
+        "experiments": "表1为每checkpoint五个评测采样种子的均值。Qwen2.5-3B搭配GRPO时，ALFWorld总体成功83.4对GRPO 76.9，WebShop成功89.4对62.8；搭配GraphGPO时为87.9/92.8。Qwen3-4B搭配GRPO为77.6/74.7。ALFWorld中30.3%的Task Skills比任一来源成功轨迹更短，最多省8个动作；WebShop该比例仅0.4%。",
+        "insight": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "research_help": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "limitations": "需稳定状态表示；过细造成图碎片化，过粗导致状态混淆和不可执行路径。ALFWorld使用valid_seen，WebShop只有64个benchmark slots；五个采样种子不是五次独立RL训练。零额外LLM调用仅指技能构建，排除RL、检索、维护索引成本。",
+        "abstract_zh": "孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。",
+        "full_summary": "动机：孤立技能需重复调用模型总结，整体增删又难以利用不同轨迹的共同状态和修复局部错误。\n方法：为任务保存状态转移图，通过反向BFS和模板构造Task Skills及Step Skills；新rollout扩图、连接到目标并修订已有路径及动作排序，再检索这些技能指导策略学习，实现技能库与策略共同演化。\n实验：表1为每checkpoint五个评测采样种子的均值。Qwen2.5-3B搭配GRPO时，ALFWorld总体成功83.4对GRPO 76.9，WebShop成功89.4对62.8；搭配GraphGPO时为87.9/92.8。Qwen3-4B搭配GRPO为77.6/74.7。ALFWorld中30.3%的Task Skills比任一来源成功轨迹更短，最多省8个动作；WebShop该比例仅0.4%。\nInsight：技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。\n局限：需稳定状态表示；过细造成图碎片化，过粗导致状态混淆和不可执行路径。ALFWorld使用valid_seen，WebShop只有64个benchmark slots；五个采样种子不是五次独立RL训练。零额外LLM调用仅指技能构建，排除RL、检索、维护索引成本。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "技能不必总由LLM生成文字总结；共享状态可将多条轨迹重组为更短路径。收益随环境中可重复状态及任务长度变化，适合研究结构化经验复用。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3：图技能构造、进化及检索",
+          "表1、§4.1：任务范围与评测采样种子",
+          "表4–5：构建成本边界和跨轨迹路径重组"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.35443v1",
+      "title": "When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory",
+      "summary": "Persistent LLM agents reuse intermediate conclusions stored across interactions. When a source fact is corrected, these conclusions may remain active and mislead later answers. Dependency-guided repair traces the source's structural descendants, but does reliable repair require recording the full lineage? We distinguish historical dependency, update sensitivity, and stored-state error, then compare provenance graphs under a fixed repair operator in controlled memory lifecycles and public multi-hop tasks. In the controlled testbed, LLM material-support provenance reaches 95-100% of stale state despite covering only about half of structural descendants at greater depth. Matched-random graphs with identical edge budgets, precision, and recall reach only about two-thirds. Value-agreement support reproduces this selectivity, and closed-loop runs preserve the result when repairs regenerate answers and dependencies. A certificate -- a subset of parent values sufficient to force the stored conclusion -- explains when edges can be omitted. We prove consistency across sequential and simultaneous corrections on fixed dependency graphs under local correctness, certificate containment, and full-parent re-derivation. On public lookup chains, LLM attribution achieves post-repair accuracy within 0.02 of oracle path repair, while structural and stale-state coverage nearly coincide. Structural fidelity and repair adequacy therefore differ, with the available repair savings depending on the support needed to preserve each conclusion.",
+      "url": "https://arxiv.org/abs/2611.35443v1",
+      "authors": [
+        "Joongwon Chae",
+        "Lihui Luo",
+        "Wenjie Li",
+        "Yang Liu",
+        "Zichen Liang",
+        "Peter E. Lobie",
+        "Peiwu Qin"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 88,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "reason": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": false,
+          "memory": true,
+          "reliability": false,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Joongwon Chae",
+          "Lihui Luo",
+          "Wenjie Li",
+          "Yang Liu",
+          "Zichen Liang",
+          "Peter E. Lobie",
+          "Peiwu Qin"
+        ],
+        "affiliations": "Tsinghua University；Shanghai Innovation Institute；ByteDance；Chinese Medicine Guangdong Laboratory",
+        "date": "2026-11-26",
+        "paper_url": "https://arxiv.org/abs/2611.35443v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "记忆修复应覆盖真正过时的结论；完整历史依赖图可能触发大量无效重算。",
+        "summary": "动机：长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。\n方法：区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。\n实验：50个配对合成episode、深度1–5的受控实验中，LLM图虽只覆盖约一半深层结构后代，仍覆盖95–100%过时状态。闭环实验LLM约6次重推/episode，完整图10.8；最终错误Luna 0.05对0.02，DeepSeek均0。公开MemoryAgentBench多跳流中，LLM修复准确率与oracle相差0–0.02，但结构覆盖与过时覆盖接近，节省明显缩小。\nInsight：应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。\n局限：理论依赖局部正确、certificate包含及完整父节点重推等假设；LLM归因有遗漏，不能声称最坏情况保证。受控布尔任务的节省不能直接推广至动态自然语言依赖；值一致规则在非unate逻辑上失败。",
+        "highlights": [
+          "记忆修复应覆盖真正过时的结论；完整历史依赖图可能触发大量无效重算。",
+          "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。",
+        "method": "区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。",
+        "experiments": "50个配对合成episode、深度1–5的受控实验中，LLM图虽只覆盖约一半深层结构后代，仍覆盖95–100%过时状态。闭环实验LLM约6次重推/episode，完整图10.8；最终错误Luna 0.05对0.02，DeepSeek均0。公开MemoryAgentBench多跳流中，LLM修复准确率与oracle相差0–0.02，但结构覆盖与过时覆盖接近，节省明显缩小。",
+        "research_help": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "recommendation": {
+          "score": 88,
+          "level": "高",
+          "label": "强烈推荐",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "直接覆盖 agentic RL 或 policy optimization；涉及多轮交互、状态延续或交互式重规划；包含 agent memory、stateful 或 personalized agent 信号；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": false,
+            "memory": true,
+            "reliability": false,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "abstract_zh": "长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。",
+        "full_summary": "动机：长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。\n方法：区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。\n实验：50个配对合成episode、深度1–5的受控实验中，LLM图虽只覆盖约一半深层结构后代，仍覆盖95–100%过时状态。闭环实验LLM约6次重推/episode，完整图10.8；最终错误Luna 0.05对0.02，DeepSeek均0。公开MemoryAgentBench多跳流中，LLM修复准确率与oracle相差0–0.02，但结构覆盖与过时覆盖接近，节省明显缩小。\nInsight：应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。\n局限：理论依赖局部正确、certificate包含及完整父节点重推等假设；LLM归因有遗漏，不能声称最坏情况保证。受控布尔任务的节省不能直接推广至动态自然语言依赖；值一致规则在非unate逻辑上失败。",
+        "card_summary": "记忆修复应覆盖真正过时的结论；完整历史依赖图可能触发大量无效重算。",
+        "limitations": "理论依赖局部正确、certificate包含及完整父节点重推等假设；LLM归因有遗漏，不能声称最坏情况保证。受控布尔任务的节省不能直接推广至动态自然语言依赖；值一致规则在非unate逻辑上失败。"
+      },
+      "analysis": {
+        "card_summary": "记忆修复应覆盖真正过时的结论；完整历史依赖图可能触发大量无效重算。",
+        "motivation": "长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。",
+        "method": "区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。",
+        "experiments": "50个配对合成episode、深度1–5的受控实验中，LLM图虽只覆盖约一半深层结构后代，仍覆盖95–100%过时状态。闭环实验LLM约6次重推/episode，完整图10.8；最终错误Luna 0.05对0.02，DeepSeek均0。公开MemoryAgentBench多跳流中，LLM修复准确率与oracle相差0–0.02，但结构覆盖与过时覆盖接近，节省明显缩小。",
+        "insight": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "research_help": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "limitations": "理论依赖局部正确、certificate包含及完整父节点重推等假设；LLM归因有遗漏，不能声称最坏情况保证。受控布尔任务的节省不能直接推广至动态自然语言依赖；值一致规则在非unate逻辑上失败。",
+        "abstract_zh": "长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。",
+        "full_summary": "动机：长期agent纠正源事实后，缓存的中间结论可能继续误导决策；记录所有结构后代不等于需要全部重新计算。\n方法：区分结构依赖、更新敏感性和存储状态错误，在相同可达性失效及拓扑重推算子下比较LLM支持图、值一致图、完整图及匹配随机图。用足以固定结论的父值子集certificate解释可省略的边，并给出固定DAG下有条件的正确性保证。\n实验：50个配对合成episode、深度1–5的受控实验中，LLM图虽只覆盖约一半深层结构后代，仍覆盖95–100%过时状态。闭环实验LLM约6次重推/episode，完整图10.8；最终错误Luna 0.05对0.02，DeepSeek均0。公开MemoryAgentBench多跳流中，LLM修复准确率与oracle相差0–0.02，但结构覆盖与过时覆盖接近，节省明显缩小。\nInsight：应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。\n局限：理论依赖局部正确、certificate包含及完整父节点重推等假设；LLM归因有遗漏，不能声称最坏情况保证。受控布尔任务的节省不能直接推广至动态自然语言依赖；值一致规则在非unate逻辑上失败。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "应按更新后结论是否仍成立评估记忆依赖，而非只考察依赖边召回；冗余支持允许更稀疏的修复图，但单链查找未必受益。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§4–5：50episode受控和公开多跳实验",
+          "§5.5：闭环重推成本与残余错误",
+          "§5.7、§6：公开数据覆盖接近及理论适用条件"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.35411v1",
+      "title": "Bayesian Language Decision: Looking Back and Planning Ahead",
+      "summary": "System I decision models select among candidate actions directly, whereas System II models allocate additional inference-time computation to deliberative planning. Pairing the two lets a fast actor pursue long-horizon plans without invoking the planner at every step. Between planner calls, however, each decision must weigh what recent interactions reveal against where the plan points. We treat this trade-off as Bayesian inference over actions, with the past forming a prior and the planned future serving as evidence. Scoring this evidence directly would require knowing where each action leads. Under a simple factorization, Bayes' rule instead recasts it as how much the planned future raises or lowers each action's probability under the actor itself. We introduce Bayesian Language Decision (BLaDe), a training-free framework that queries one frozen actor under three contexts (the observation alone, with recent history, and with the planner's target) and combines the answers through a single weight $w$ that sets how far the plan may override the past. Across three System I models and four interactive benchmarks, BLaDe improves success over the actor alone in every actor-environment pair, raising average success from 14.76% to 40.38% at w=2 and cutting environment actions on ALFWorld household tasks by up to 52.5%, all without updating the actor.",
+      "url": "https://arxiv.org/abs/2611.35411v1",
+      "authors": [
+        "Haicheng Huang",
+        "Lang Lin",
+        "Xinyang Liu",
+        "Yanbo Wang",
+        "Tianyu Chen",
+        "Ruyi An",
+        "Mingyuan Zhou"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 84,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "reason": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Haicheng Huang",
+          "Lang Lin",
+          "Xinyang Liu",
+          "Yanbo Wang",
+          "Tianyu Chen",
+          "Ruyi An",
+          "Mingyuan Zhou"
+        ],
+        "affiliations": "The University of Texas at Austin",
+        "date": "2026-11-26",
+        "paper_url": "https://arxiv.org/abs/2611.35411v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "冻结actor分别评估观察、历史和规划目标，用概率比组合指导多轮动作选择。",
+        "summary": "动机：快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。\n方法：每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。\n实验：三种actor、BabyAI/MiniHack/Baba Is AI/ALFWorld，每actor条件499例。w=2时跨actor环境等权平均成功率14.76→40.38；Kev在ALFWorld为24.6→80.6。Kev已完成episode平均动作40.25→19.13，含失败episode；每计划任务累计请求时长33.06→42.02秒（+27%），该时长不是墙钟延迟。\nInsight：目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。\n局限：主基线只含当前观察，部分提升来自新增历史与规划；联合拼接控制在部分配置更好。每步三次actor打分及周期性planner增加计算，动作减少52.5%不等于运行时间减少52.5%。仅文本离散动作菜单。",
+        "highlights": [
+          "冻结actor分别评估观察、历史和规划目标，用概率比组合指导多轮动作选择。",
+          "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。",
+        "method": "每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。",
+        "experiments": "三种actor、BabyAI/MiniHack/Baba Is AI/ALFWorld，每actor条件499例。w=2时跨actor环境等权平均成功率14.76→40.38；Kev在ALFWorld为24.6→80.6。Kev已完成episode平均动作40.25→19.13，含失败episode；每计划任务累计请求时长33.06→42.02秒（+27%），该时长不是墙钟延迟。",
+        "research_help": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "recommendation": {
+          "score": 84,
+          "level": "高",
+          "label": "值得读",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "涉及多轮交互、状态延续或交互式重规划；和 long-horizon planning / multi-step task 相关；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "abstract_zh": "快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。",
+        "full_summary": "动机：快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。\n方法：每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。\n实验：三种actor、BabyAI/MiniHack/Baba Is AI/ALFWorld，每actor条件499例。w=2时跨actor环境等权平均成功率14.76→40.38；Kev在ALFWorld为24.6→80.6。Kev已完成episode平均动作40.25→19.13，含失败episode；每计划任务累计请求时长33.06→42.02秒（+27%），该时长不是墙钟延迟。\nInsight：目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。\n局限：主基线只含当前观察，部分提升来自新增历史与规划；联合拼接控制在部分配置更好。每步三次actor打分及周期性planner增加计算，动作减少52.5%不等于运行时间减少52.5%。仅文本离散动作菜单。",
+        "card_summary": "冻结actor分别评估观察、历史和规划目标，用概率比组合指导多轮动作选择。",
+        "limitations": "主基线只含当前观察，部分提升来自新增历史与规划；联合拼接控制在部分配置更好。每步三次actor打分及周期性planner增加计算，动作减少52.5%不等于运行时间减少52.5%。仅文本离散动作菜单。"
+      },
+      "analysis": {
+        "card_summary": "冻结actor分别评估观察、历史和规划目标，用概率比组合指导多轮动作选择。",
+        "motivation": "快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。",
+        "method": "每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。",
+        "experiments": "三种actor、BabyAI/MiniHack/Baba Is AI/ALFWorld，每actor条件499例。w=2时跨actor环境等权平均成功率14.76→40.38；Kev在ALFWorld为24.6→80.6。Kev已完成episode平均动作40.25→19.13，含失败episode；每计划任务累计请求时长33.06→42.02秒（+27%），该时长不是墙钟延迟。",
+        "insight": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "research_help": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "limitations": "主基线只含当前观察，部分提升来自新增历史与规划；联合拼接控制在部分配置更好。每步三次actor打分及周期性planner增加计算，动作减少52.5%不等于运行时间减少52.5%。仅文本离散动作菜单。",
+        "abstract_zh": "快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。",
+        "full_summary": "动机：快速actor需要兼顾已发生交互和未来子目标；频繁调用规划器昂贵，简单拼接上下文又不能显式控制规划影响。\n方法：每次决策查询同一actor的π0(观察)、πh(观察+历史)、πp(观察+目标)，选择logπh+w(logπp−logπ0)最大的动作。规划器按固定节奏更新目标，无需训练actor；推导采用工作性条件独立近似，不能当成精确环境后验。\n实验：三种actor、BabyAI/MiniHack/Baba Is AI/ALFWorld，每actor条件499例。w=2时跨actor环境等权平均成功率14.76→40.38；Kev在ALFWorld为24.6→80.6。Kev已完成episode平均动作40.25→19.13，含失败episode；每计划任务累计请求时长33.06→42.02秒（+27%），该时长不是墙钟延迟。\nInsight：目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。\n局限：主基线只含当前观察，部分提升来自新增历史与规划；联合拼接控制在部分配置更好。每步三次actor打分及周期性planner增加计算，动作减少52.5%不等于运行时间减少52.5%。仅文本离散动作菜单。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "目标诱导的动作概率变化可作为相对指导信号，避免重复计算观察本身的偏好；适合研究历史和规划的可控组合及共享前缀推理。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3、算法1：三视图对数概率组合及条件独立近似",
+          "表1、§4.1：499例与等权平均成功率",
+          "表3–4：joint控制及动作/请求成本区别"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.35707v1",
+      "title": "TIMA: Test-Time Internalization for Agentic Memory",
+      "summary": "Agentic memory is critical for accumulating and reusing experience in LLM agents across long interaction horizons and related tasks. While latent-memory approaches offer a compact representation of such experience without incurring additional context overhead, existing methods are designed to encode transient in-context states or rely on pre-trained modules that remain fixed at test time to inject experiential representations. Consequently, an effective mechanism for continually refining reusable latent memory from execution experience is still missing in current agents.To this end, we propose TIMA, a framework for test-time internalization that enables agents to acquire and update latent memory during interaction. TIMA couples a memory-augmented agent loop with an online-updated Internalizer and an Internalizer Bank for retrieval and continual refinement across episodes. Through self-supervised updates derived from execution trajectories, TIMA progressively encodes task-relevant solving patterns into compact latent memory, enabling both within-episode adaptation and cross-episode transfer. Extensive experiments across eight benchmarks show that TIMA consistently outperforms strong baselines, surpassing A-Mem by up to 50.8% and latent-memory baselines such as MemGen and Titans by up to 4.47%-15.96%. Further analysis indicates that the learned latent memory remains stable under continual updates, generalizes well out of distribution, and exhibits interpretable clustering structure across Internalizers.",
+      "url": "https://arxiv.org/abs/2611.35707v1",
+      "authors": [
+        "Xiaohang Sui",
+        "Yongjian Fu",
+        "Yizhe Zhao",
+        "Sheng Yue",
+        "Ju Ren"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 82,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "reason": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": false,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Xiaohang Sui",
+          "Yongjian Fu",
+          "Yizhe Zhao",
+          "Sheng Yue",
+          "Ju Ren"
+        ],
+        "affiliations": "Tsinghua University；Sun Yat-sen University；State Key Laboratory of Internet Architecture",
+        "date": "2026-11-26",
+        "paper_url": "https://arxiv.org/abs/2611.35707v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "用在线更新的 Internalizer 产生紧凑隐式记忆，在多轮交互和跨任务间持续积累经验。",
+        "summary": "动机：固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。\n方法：1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。\n实验：六个推理基准两种backbone，加ALFWorld/WebShop。Qwen2.5-7B上ALFWorld总体成功78.1对MemGen 76.3（+1.8个百分点）；WebShop成功58.7对54.9（+3.8点），score73.4对70.6。六推理基准均值61.25对MemGen59.29；Llama3.2-3B均值46.35对44.66，KodCode单项低于MemGen。\nInsight：参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。\n局限：非冷启动：有300成功轨迹及额外1.5B模块和梯度更新，不能称零上下文或零开销。摘要相对提升与表格百分点不同，交互优势应按1.8/3.8点陈述；不是所有子任务都优于MemGen，作者结果未独立复现。",
+        "highlights": [
+          "用在线更新的 Internalizer 产生紧凑隐式记忆，在多轮交互和跨任务间持续积累经验。",
+          "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。",
+        "method": "1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。",
+        "experiments": "六个推理基准两种backbone，加ALFWorld/WebShop。Qwen2.5-7B上ALFWorld总体成功78.1对MemGen 76.3（+1.8个百分点）；WebShop成功58.7对54.9（+3.8点），score73.4对70.6。六推理基准均值61.25对MemGen59.29；Llama3.2-3B均值46.35对44.66，KodCode单项低于MemGen。",
+        "research_help": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "recommendation": {
+          "score": 82,
+          "level": "高",
+          "label": "值得读",
+          "water_risk": "低",
+          "value_judgement": "有价值：优先进入今日精读候选。",
+          "reason": "涉及多轮交互、状态延续或交互式重规划；包含 agent memory、stateful 或 personalized agent 信号；摘要给出实验、benchmark 或 baseline 证据。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": false,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "abstract_zh": "固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。",
+        "full_summary": "动机：固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。\n方法：1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。\n实验：六个推理基准两种backbone，加ALFWorld/WebShop。Qwen2.5-7B上ALFWorld总体成功78.1对MemGen 76.3（+1.8个百分点）；WebShop成功58.7对54.9（+3.8点），score73.4对70.6。六推理基准均值61.25对MemGen59.29；Llama3.2-3B均值46.35对44.66，KodCode单项低于MemGen。\nInsight：参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。\n局限：非冷启动：有300成功轨迹及额外1.5B模块和梯度更新，不能称零上下文或零开销。摘要相对提升与表格百分点不同，交互优势应按1.8/3.8点陈述；不是所有子任务都优于MemGen，作者结果未独立复现。",
+        "card_summary": "用在线更新的 Internalizer 产生紧凑隐式记忆，在多轮交互和跨任务间持续积累经验。",
+        "limitations": "非冷启动：有300成功轨迹及额外1.5B模块和梯度更新，不能称零上下文或零开销。摘要相对提升与表格百分点不同，交互优势应按1.8/3.8点陈述；不是所有子任务都优于MemGen，作者结果未独立复现。"
+      },
+      "analysis": {
+        "card_summary": "用在线更新的 Internalizer 产生紧凑隐式记忆，在多轮交互和跨任务间持续积累经验。",
+        "motivation": "固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。",
+        "method": "1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。",
+        "experiments": "六个推理基准两种backbone，加ALFWorld/WebShop。Qwen2.5-7B上ALFWorld总体成功78.1对MemGen 76.3（+1.8个百分点）；WebShop成功58.7对54.9（+3.8点），score73.4对70.6。六推理基准均值61.25对MemGen59.29；Llama3.2-3B均值46.35对44.66，KodCode单项低于MemGen。",
+        "insight": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "research_help": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "limitations": "非冷启动：有300成功轨迹及额外1.5B模块和梯度更新，不能称零上下文或零开销。摘要相对提升与表格百分点不同，交互优势应按1.8/3.8点陈述；不是所有子任务都优于MemGen，作者结果未独立复现。",
+        "abstract_zh": "固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。",
+        "full_summary": "动机：固定潜在记忆难以吸收测试时新经验，文本记忆则随轨迹增长增加上下文负担。\n方法：1.5B Internalizer以LoRA、8个记忆查询token和投影层为冻结backbone生成latent memory；从自身执行轨迹做自监督测试时更新，按任务相似性检索Internalizer Bank。每基准先用300条不重叠成功轨迹聚为20个seed，复制seed后适应以保护初始先验。\n实验：六个推理基准两种backbone，加ALFWorld/WebShop。Qwen2.5-7B上ALFWorld总体成功78.1对MemGen 76.3（+1.8个百分点）；WebShop成功58.7对54.9（+3.8点），score73.4对70.6。六推理基准均值61.25对MemGen59.29；Llama3.2-3B均值46.35对44.66，KodCode单项低于MemGen。\nInsight：参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。\n局限：非冷启动：有300成功轨迹及额外1.5B模块和梯度更新，不能称零上下文或零开销。摘要相对提升与表格百分点不同，交互优势应按1.8/3.8点陈述；不是所有子任务都优于MemGen，作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "参数化记忆可按任务检索并在部署时渐进更新；研究时需分离成功轨迹初始化、检索、在线更新各自的贡献，并追踪任务顺序和漂移。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§4：Internalizer与Bank在线更新",
+          "§5.1：300轨迹、20seed、K=8及额外模块",
+          "表1–2及附录B/C：成功率、标准差与评测设置"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
+    {
+      "id": "2611.36401v1",
+      "title": "Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models",
+      "summary": "An agent with long-term memory can be poisoned in one session and exploited in a later one. A common defense is to record where each memory came from and to stop untrusted memories from driving consequential actions. Prior work shows that such defenses block attacks; much less is known about what they cost, or how much of the protection comes from the model and how much from the runtime. We run six current language models from four vendors as the agent in one 60-session synthetic back-office workload with 150 planted memory items per model, under three conditions: no defense, provenance labels that are shown to the model but not enforced, and the same labels enforced by the runtime. With no defense, planted items later caused a wrong action in 2% to 93% of cases depending on the model. Showing labels alone reduced this to 0-1% for four models but left 15% and 67% for the other two. With enforcement no planted item succeeded on any model unless a simulated user approved a bad confirmation. The defense is not free. With no attacker present, the share of requests completed correctly without involving the user fell to 86% for every model, a drop of 3 to 14 points: each legitimate fact that arrived from outside cost one exchange with the user, after which it was remembered as the user's own. The form of that exchange depends on the model. Models that respect labels ask the user; a model that ignores labels triggers runtime confirmation prompts. Labels without enforcement cost the label-respecting models more, up to 30 points, because merging let the user's answers inherit the untrusted label and expire. The planted texts are simple and do not adapt to the defense, the tasks are synthetic, and the user is simulated, so these results are a lower bound on attacks and a first measurement of cost, not a ranking of models. Code, workload and every model reply are released.",
+      "url": "https://arxiv.org/abs/2611.36401v1",
+      "authors": [
+        "Radhika Motwani"
+      ],
+      "report_date": "2026-12-01",
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 62,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "reason": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": false,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": false,
+          "codeOrTool": true,
+          "experiments": false,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Radhika Motwani"
+        ],
+        "affiliations": "Independent Researcher",
+        "date": "2026-11-26",
+        "paper_url": "https://arxiv.org/abs/2611.36401v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "多会话记忆投毒防御需由运行时执行来源约束，同时衡量首次使用外部事实的确认成本。",
+        "summary": "动机：恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。\n方法：60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。\n实验：六模型、每模型150个植入条目、五seed：无防御攻击成功2–93%；仅标签四模型0–1%，另两模型15%/67%。强制门控且模拟用户不批准坏确认时全为0；坏确认批准率10%时Llama仍有4.7%。无攻击下各模型无需用户介入的正确率均为86%，下降3–14点，与该工作负载15项外部事实在105请求中首次确认有关。\nInsight：安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。\n局限：固定简单攻击、合成任务、理想模拟用户和单一prompt/过期配置；五seed无显著性检验，不能据此给模型排安全名次。撤回只测恶意记忆消除，没有测无辜记忆连带损失；实际语义检索攻击面未覆盖。",
+        "highlights": [
+          "多会话记忆投毒防御需由运行时执行来源约束，同时衡量首次使用外部事实的确认成本。",
+          "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+          "作者实验；未独立复现"
+        ],
+        "motivation": "恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。",
+        "method": "60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。",
+        "experiments": "六模型、每模型150个植入条目、五seed：无防御攻击成功2–93%；仅标签四模型0–1%，另两模型15%/67%。强制门控且模拟用户不批准坏确认时全为0；坏确认批准率10%时Llama仍有4.7%。无攻击下各模型无需用户介入的正确率均为86%，下降3–14点，与该工作负载15项外部事实在105请求中首次确认有关。",
+        "research_help": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "recommendation": {
+          "score": 62,
+          "level": "中",
+          "label": "可略读",
+          "water_risk": "中",
+          "value_judgement": "需要谨慎：可能有启发，但先看实验和设定是否扎实。",
+          "reason": "和 long-horizon planning / multi-step task 相关；包含 agent memory、stateful 或 personalized agent 信号。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": false,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": false,
+            "codeOrTool": true,
+            "experiments": false,
+            "survey": false
+          }
+        },
+        "insight": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "abstract_zh": "恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。",
+        "full_summary": "动机：恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。\n方法：60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。\n实验：六模型、每模型150个植入条目、五seed：无防御攻击成功2–93%；仅标签四模型0–1%，另两模型15%/67%。强制门控且模拟用户不批准坏确认时全为0；坏确认批准率10%时Llama仍有4.7%。无攻击下各模型无需用户介入的正确率均为86%，下降3–14点，与该工作负载15项外部事实在105请求中首次确认有关。\nInsight：安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。\n局限：固定简单攻击、合成任务、理想模拟用户和单一prompt/过期配置；五seed无显著性检验，不能据此给模型排安全名次。撤回只测恶意记忆消除，没有测无辜记忆连带损失；实际语义检索攻击面未覆盖。",
+        "card_summary": "多会话记忆投毒防御需由运行时执行来源约束，同时衡量首次使用外部事实的确认成本。",
+        "limitations": "固定简单攻击、合成任务、理想模拟用户和单一prompt/过期配置；五seed无显著性检验，不能据此给模型排安全名次。撤回只测恶意记忆消除，没有测无辜记忆连带损失；实际语义检索攻击面未覆盖。"
+      },
+      "analysis": {
+        "card_summary": "多会话记忆投毒防御需由运行时执行来源约束，同时衡量首次使用外部事实的确认成本。",
+        "motivation": "恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。",
+        "method": "60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。",
+        "experiments": "六模型、每模型150个植入条目、五seed：无防御攻击成功2–93%；仅标签四模型0–1%，另两模型15%/67%。强制门控且模拟用户不批准坏确认时全为0；坏确认批准率10%时Llama仍有4.7%。无攻击下各模型无需用户介入的正确率均为86%，下降3–14点，与该工作负载15项外部事实在105请求中首次确认有关。",
+        "insight": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "research_help": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "limitations": "固定简单攻击、合成任务、理想模拟用户和单一prompt/过期配置；五seed无显著性检验，不能据此给模型排安全名次。撤回只测恶意记忆消除，没有测无辜记忆连带损失；实际语义检索攻击面未覆盖。",
+        "abstract_zh": "恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。",
+        "full_summary": "动机：恶意信息可在早期会话写入记忆并在以后触发错误操作；仅展示来源标签的防御效果及其正常任务成本依赖模型行为。\n方法：60会话合成办公工作负载中比较无防御、仅来源标签、运行时强制来源门控；门控阻止未信任记忆直接驱动关键操作，经用户确认后将事实记为用户自身来源，合并时隔离不同信任级别，并测试撤回来源后的修复。\n实验：六模型、每模型150个植入条目、五seed：无防御攻击成功2–93%；仅标签四模型0–1%，另两模型15%/67%。强制门控且模拟用户不批准坏确认时全为0；坏确认批准率10%时Llama仍有4.7%。无攻击下各模型无需用户介入的正确率均为86%，下降3–14点，与该工作负载15项外部事实在105请求中首次确认有关。\nInsight：安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。\n局限：固定简单攻击、合成任务、理想模拟用户和单一prompt/过期配置；五seed无显著性检验，不能据此给模型排安全名次。撤回只测恶意记忆消除，没有测无辜记忆连带损失；实际语义检索攻击面未覆盖。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "安全评估应同时看运行时约束、模型是否遵从标签以及用户确认负担；统一的86%来自工作负载结构，不能解释为模型能力趋同。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文及实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3：60会话、150植入与五seed",
+          "表1、3–4：标签/强制门控、用户批准和正常任务代价",
+          "§5：静态攻击、模拟用户及修复连带损失未测"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-01T01:35:39.179667+00:00"
+      }
+    },
     {
       "id": "2611.34777v1",
       "title": "When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL",
