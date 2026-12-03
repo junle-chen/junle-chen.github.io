@@ -74,7 +74,7 @@ def render(data, lang):
         r"\titleformat{\section}{\fontsize{11.5}{15}\selectfont\bfseries}{}{0pt}{}[\vspace{1.5pt}\titlerule]" + '\n'
         + r"\titlespacing*{\section}{0pt}{6pt}{4pt}"
         if lang == 'zh' else
-        r"\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-4pt}\titlerule]" + '\n'
+        r"\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{1.5pt}\titlerule]" + '\n'
         + r"\titlespacing*{\section}{0pt}{6pt}{3pt}"
     )
     return template.replace('@@TITLE@@', tex(title)).replace('@@SECTION_FORMAT@@', section_format).replace('@@CONTENT@@', '\n'.join(lines))
