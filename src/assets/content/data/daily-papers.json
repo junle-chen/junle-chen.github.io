@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-03T03:01:47.308901+00:00",
+  "updated_at": "2026-12-04T01:36:40.790065+00:00",
   "source": "arxiv",
-  "analysis_method": "Codex direct arXiv v1 full-text review with experiment-table verification.",
+  "analysis_method": "Codex direct arXiv v1 full-text review with rendered experiment-table verification.",
   "query_focus": "多轮交互式 agent planning、long-horizon planning、stateful/personalized planning、agent memory、planning reliability、agentic RL",
   "query_terms": [
     "agentic reinforcement learning",
@@ -37,37 +37,30 @@
     "codex_reader": "Downloads arXiv PDFs, extracts text with pdftotext or bundled Python PDF libraries, then calls codex exec to write Chinese motivation/method/experiment/research-help fields."
   },
   "digest": {
-    "title": "2026-12-03 Daily Paper",
-    "report_date": "2026-12-03",
+    "title": "2026-12-04 Daily Paper",
+    "report_date": "2026-12-04",
     "focus": "多轮交互式 agent planning、long-horizon planning、stateful/personalized planning、agent memory、planning reliability、agentic RL",
-    "summary": "今日核读并保留9篇强相关论文，覆盖长程 agentic RL 的压缩奖励与局部自蒸馏、决策关键记忆、可逆上下文管理、跨会话个性化、在线规划及跨步监测；实验结果均来自作者报告，未独立复现。",
+    "summary": "今日核读并保留2篇强相关论文：CALICO研究异构世界模型组合后规划搜索的风险校准，STEM研究长时程稀疏观测中的主动证据检索与记忆修订。STEM评测检索式推理而非环境执行规划；所有实验结果来自作者报告，未独立复现。",
     "top_recommendations": [
-      "2611.41420v1",
-      "2611.40408v1",
-      "2612.01503v1"
+      "2612.03945v1",
+      "2612.03803v1"
     ],
     "low_priority": [],
     "no_news_policy": "如果没有新的高相关论文，自动化应返回“今日无高相关新增论文”，不写邮件正文文件，也不发送邮件。",
-    "email_body": "2026-12-03 Daily Paper\n\n今日核读并保留9篇强相关论文，覆盖长程 agentic RL 的压缩奖励与局部自蒸馏、决策关键记忆、可逆上下文管理、跨会话个性化、在线规划及跨步监测；实验结果均来自作者报告，未独立复现。\n\nSuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation\n动机：长程 agent 的终局奖励无法区分摘要丢失信息和后续决策本身出错，导致压缩与行动联合训练时摘要难以冷启动。\n方法：SuffiCE 生成摘要后，先在原上下文继续三轮以收集参考后缀，再应用摘要并保留这段后缀。以相同动作在压缩前后上下文中的平均 token 对数似然差作为局部兼容奖励，另加摘要长度惩罚；摘要获得局部优势加终局优势，普通动作只用终局优势。推理时保留延后压缩，关闭兼容性打分。\n实验：作者在 Qwen3-4B、Qwen2.5-7B-Instruct 和 ALFWorld、WebShop、SciWorld 上训练150步。表1/2中两模型的 ALFWorld 成功率为87.6%/97.1%，WebShop 分数84.4/89.0，SciWorld 分数79.6/85.1；对带压缩 GRPO 的这三项提升为2.6–7.3点。WebShop 成功率另为74.0%/79.3%，不能与分数混用。论文报告三seed统计及特定实验单步训练耗时增加5.7%。\nInsight：可把记忆或摘要质量定义为对后续策略行为的影响，并在任务失败时仍提供局部学习信号；长度约束用于阻止直接复制历史这一平凡解。\n局限：参考后缀来自当前策略，其兼容性不保证动作正确或更远未来的信息完整；实际奖励使用有限窗口和归一化 token 似然，并非精确整轨迹 KL。额外打分增加训练计算，5.7%依赖该配置；实验是三个交互基准，作者结果未独立复现。\nhttps://arxiv.org/abs/2611.41420v1\n\nPushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation\n动机：终局奖励难以指出长程交互卡在哪一步，整段密集蒸馏又可能把已掌握前缀或无关后缀一并监督；教学位置应随能力改变。\n方法：先用 GLM-5.3 标注做规则生成 SFT。在线每任务八条无指导 rollout，以动作熵召回候选，再比较八次动作重采样的支持度定位前沿；同一策略根据已记录的局部后续、结果及可选成功轨迹写 hindsight 规则。共享权重的有规则分支作停止梯度教师，在规则确有影响的自适应区间蒸馏，并与全轨迹 GRPO 联合更新；测试不提供规则。\n实验：作者在 Qwen3-1.7B/4B、WebShop、ALFWorld、MiniHack、ScienceWorld 评测。表1中4B的 WebShop 成功78.0%对 OCSD 73.7%，ALFWorld seen 成功93.6%对82.8%，分别高4.3/10.8个百分点；MiniHack为88.0%对81.0%。另报告 ALFWorld unseen 91.8%。4B ScienceWorld成功45.3%低于 SDAR 的46.4%，不能称所有指标最优。\nInsight：自蒸馏的关键可从教师规模转向何处开始教、何时停止教；重定位当前瓶颈可能比沿整段轨迹均匀施加 hindsight 更有效。\n局限：并非无外部监督的从零自进化：有初始教师标注 SFT。定位最多额外40次短生成/轨迹，虽不做环境分叉仍有模型计算。三seed是固定 checkpoint 的重复评测，基线沿用各自报告协议；前沿移动是代理指标，不证明真实因果瓶颈，作者结果未独立复现。\nhttps://arxiv.org/abs/2611.40408v1\n\nDC-Bench: Does Agent Memory Keep What Decisions Depend On?\n动机：单条轨迹做对可能只是默认动作恰好正确；记得过去的信息，也不等于决策会使用它。需要反事实地检验哪些历史细节真正影响下一动作。\n方法：DC-Bench在八个合成领域构造800对固定轨迹，局部改变早期观察或动作结果，保持任务、当前观察和动作空间相同，但正确下一动作不同。L1由固定 reader 回答记忆问题，L2由固定 policy 选动作；一对两边都对才计分。无训练 DC-Ledger 按可能改变决策的字段维护账本，配事件日志和最近八步原文。\n实验：作者比较12种记忆方法，memory writer及policy为Qwen3.8-27B，L1 reader为Qwen3.5-9B。表2中 DC-Ledger 的L1/L2配对准确率64.6%/37.5%，最佳已有方法分别57.5%/27.9%；完整历史参考仍更高，为76.0%/41.7%。其决策提示中位数5.7K tokens，对完整历史17.6K，但不含记忆写入/搜索成本；tool-use单域L2也低于Magentic-One。\nInsight：评估应要求记忆变化带来正确决策变化，并分别测信息可恢复与行动是否正确；反事实配对能揭露默认策略获得的虚高单轨迹分数。\n局限：是模仿真实基准格式的合成、固定离线轨迹和多选决策，不是直接运行WebArena等完整任务。L1与L2模型和提示不同，分差不能直接量化记住但未使用的比例；只测一个主agent模型，提示长度不等于总成本。作者结果未独立复现。\nhttps://arxiv.org/abs/2612.01503v1\n\nSelf-Context: Graph-Based Context Self-Management for Long-Horizon Agents\n动机：把关键发现留在不断增长的历史中并不足以支持后续决策；噪声会积累，单向摘要压缩又可能永久丢失探索证据。\n方法：Self-Context 插在模型和原生 harness 之间，解析模型生成的历史与图操作。图管理允许增删改节点、连接多父关系，显式组织目标、子目标、计划、发现及失败；历史管理通过 fold 用笔记替代轮次，unfold 从保存的原始历史恢复。下一轮输入由关键历史与当前工作图拼接，运行时验证操作结构而不验证事实。\n实验：作者在两个27B Qwen backbone、BrowseComp-Plus、Terminal-Bench2.1、QwenClawBench上做三次运行。表1中 Qwen3.8-27B 宏平均分69.8对原生64.1，平均交互轮20.6对27.0；Terminal成功82.0%对74.2%，轮数33.6对49.3。Qwen3.6-27B宏分51.4对47.8，但搜索准确率47.3%低于Context-Folding的49.8%。\nInsight：长期工作上下文既需要可修订的抽象探索结构，也需要能按需回看的原始证据；可分别研究组织发现和减少噪声的作用。\n局限：交互轮数未计图维护、管理请求和修复调用的全部推理成本，历史改写还可能损失前缀缓存。错误发现可能持续存在，恢复仍受上下文容量限制；两backbone均来自同一模型家族，框架适配差异和基准规模限制泛化。作者结果未独立复现。\nhttps://arxiv.org/abs/2612.01681v1\n\nWorld Decision Model: Decision-Aware World Modeling for Reliable Long-Horizon Agents\n动机：长程 coding/computer-use 中多个单独无害的动作可组合成数据泄露或范围越界；逐步重读历史和频繁人工审批都难以扩展。\n方法：WDM以actor独立sidecar维护 Decision-Sufficient State，记录任务实体、来源、授权范围和观察证据；类型化并行查询预测候选动作后果，再做行为判断。Chain-of-Decision跨步传递状态及工具结果，分别训练4B/27B监测器。离线评测按因果前缀逐步评分，27B用EMA-Max聚合风险，当前动作结果只在下一步可见。\n实验：作者在四个冻结轨迹集合 CUA-SHADE-Arena、SLEIGHT-Bench、BashArena、Rogue Eval 上评测。图4按基准等权宏平均，WDM-27B的AUROC91.03%、TPR@FPR≤5%为73.81%，六项宏指标均领先所选基线；WDM-4B并未全面领先。消融表明显式状态和从记录提取额外证据有帮助。\nInsight：长程安全判断也依赖工作记忆：监测器需要跟踪实体来源和授权的变化，并区分缺证据与低风险；环境证据接口可能比单纯增大模型更关键。\n局限：主要证据来自离线记录，不证明真实在线阻断效果或环境探测收益。阈值在各评测cohort上选取，聚合系数参考低FPR表现；基线接口和逐步/全轨迹协议不同，收益同时包含训练与scaffold。尚需独立校准集、在线延迟/误拦成本及端到端干预评估；作者结果未独立复现。\nhttps://arxiv.org/abs/2612.00802v1\n\nOmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory\n动机：长期多模态会话记忆缺少统一评测；只看最终回答，难以判断信息是存储时丢失、检索时没找到，还是找到了但推理错。\n方法：OmniMemBench 构造103角色、多会话合成对话，覆盖八类问答，128K基础层有2719题，四个上下文层合计6655题。通过加入无关会话扩展到1M tokens而保持证据及答案不变；过滤仅凭文本可回答的媒体问题。Clue Coverage和Entry Relevance以检索内容而非条目ID判分，支持改写/合并记忆与普通RAG比较。\n实验：作者比较13种管线配置及七个全上下文模型，默认存储Qwen3.5-35B-A3B、回答Gemini-3-Flash、judge GLM-5.2。表2在128K下NaiveRAG得分0.606，最佳记忆AUGUSTUS-caption为0.520；支持两模式的四种方法均是caption优于raw。另测原生全模态模型，Gemini-3.1-Pro总体0.750，但精确单跳仍有检索优势。检索深度增加提高QA和覆盖，同时降低条目相关度。\nInsight：应把证据覆盖、检索噪声与利用证据的回答能力分开记录；更大记忆构建模型或更复杂记忆结构不一定优于简单检索。\n局限：6655是四层总题数，不是基础层独立问题数；合成会话、固定证据加干扰也不等同持续真实交互。Gemini参与生成且同家族模型领先，补充跨生成器检查未完全排除家族偏差；judge人审仅覆盖样本。该任务测长期记忆问答，不直接测执行规划成功率，作者结果未独立复现。\nhttps://arxiv.org/abs/2611.41580v1\n\nPRISM: A Personalized Dual-Memory Self-Evolving Framework\n动机：静态存取记忆难以跟踪变化的用户需求，也缺少能指导检索和回应的策略经验；长期个性化需要区分用户信息与agent自身经验。\n方法：PRISM 用图保存用户语义/事件记忆，用向量库保存agent交互案例及主题级策略。先检索经验与策略，再并行探索用户图生成回答；按时间效用、重要性和可学习性筛选经验。PRISMRL在本地Qwen2.5-7B上结合任务与persona奖励做GRPO，200步并按验证集选择checkpoint；GPT-5-mini版本只比较推理时记忆。\n实验：作者以Mem-PAL与KnowMeBench、GPT-4o judge评测。表1中GPT-5-mini的Mem-PAL平均J1为49.25，Mem0为40.25；Qwen版本PRISM/PRISMRL为33.59/37.65，对Mem-α(RL)29.54。表2的Qwen KnowMeBench Overall为43.38/50.91，对Mem-α41.00；GPT版本62.51。表1与组件消融给出的无RL基线不同，不将两者混算。\nInsight：用户记忆解决要知道什么，agent经验解决怎样找、怎样回应；研究时可分别衡量结构化记忆、策略检索和策略参数更新的贡献。\n局限：主要是个性化记忆与多轮问答分数，不是开放环境长程任务完成率。依赖用户反馈的频率与可靠性；judge分数和心理特征推断不等于真实用户长期效用。主表未提供重复训练不确定性，消融基线与主表不同应谨慎解释；作者结果未独立复现。\nhttps://arxiv.org/abs/2611.41123v1\n\nUNMAKE: Language-Agent Planning over Structured World States for Adaptive Dual-arm Robotic Disassembly\n动机：固定拆解顺序在螺丝未移除或初始部件缺失时仍继续执行，容易把局部失败传播为后续连锁失败。\n方法：UNMAKE以场景检测、紧固件定位和动作后验证更新结构化世界状态，GPT-5.1 ReAct agent据此选择三种预编程技能及目标；不提供设备身份、完整顺序或显式拆除先后约束。低层控制及状态写入由常规模块负责，每次技能执行后验证结果并重新选择下一动作。\n实验：作者在三种设备各10次UNMAKE、5次脚本基线，共45次不配对实机试验。表IV设备等权目标步完成率89.7%对58.1%，周期315.3秒对258.0秒；三设备30次UNMAKE中只有8次完成全部目标。另一个未用于感知训练的HDD做10次，目标步完成率90.9%，没有该设备的脚本对照。\nInsight：闭环规划的收益需要通过已验证的真实执行结果反馈给状态，而非让语言模型自行假定动作成功；应同时评价局部恢复、整任务完成和时间。\n局限：89.7%是目标步比例，不能当整机全自主成功率。基线是固定任务顺序加同目标重试，并非强自适应规划器；三对比实物也用于收集感知训练数据。有限设备和三技能，控制器各部分贡献未单独隔离；新HDD不构成广泛跨设备泛化。作者结果未独立复现。\nhttps://arxiv.org/abs/2611.41012v1\n\nSwitchback: A Long-Horizon Agent System for Ultrarunning Training\n动机：持续数月的计划要在目标、疲劳、疾病和数据噪声之间反复调整，短对话建议难以保留来源明确的长期状态与开放问题。\n方法：Switchback将紧凑决策规范、用户自有版本化记忆、任务技能、运动科学知识和穿戴数据工具组成scaffold。每轮先读个人状态、检索相关依据再拟定行动；记忆保存带来源与日期的观察及不确定性，计划变更由用户确认。UltraBench用可执行工具和合成档案检验三轮交互中的适应、规划、记忆与工具操作。\n实验：作者自用部署174天、102次跑步，是单一跑者案例。UltraBench共60场景，12开发、48保留测试；六模型每条件每场景一次，三judge评分。表3跨模型均分从73.4升至79.6，差6.2分，按场景bootstrap的95%CI为4.2–8.2；Sonnet和Argon的单模型区间包含零。工具/记忆操作仅提升1.8分，所有模型延迟增加。\nInsight：长期agent应把目标、证据和行动状态保存在可查验的外部记忆里；建议更好不代表工具读写更可靠，短期受控测试与长期部署要分别报告。\n局限：合成情景、LLM judge、每单元一次生成及单跑者自用部署，不能证明临床或训练效果。bootstrap反映场景变化而非生成随机性；scaffold同时加入规范、技能和知识，未隔离记忆贡献，48测试情景未公开。作者结果未独立复现。\nhttps://arxiv.org/abs/2611.41099v1"
+    "email_body": "2026-12-04 Daily Paper\n\n今日核读并保留2篇强相关论文：CALICO研究异构世界模型组合后规划搜索的风险校准，STEM研究长时程稀疏观测中的主动证据检索与记忆修订。STEM评测检索式推理而非环境执行规划；所有实验结果来自作者报告，未独立复现。\n\nCALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models\n动机：多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。\n方法：CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。\n实验：作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。\nInsight：更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。\n局限：有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。\nhttps://arxiv.org/abs/2612.03945v1\n\nSTEM: Active Abductive Reasoning for Long-Horizon Sparse State Evolution via Spatio-Temporal Episodic Memory\n动机：跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。\n方法：STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。\n实验：HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。\nInsight：长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。\n局限：评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。\nhttps://arxiv.org/abs/2612.03803v1"
   },
   "latest_item_ids": [
-    "2611.41420v1",
-    "2611.40408v1",
-    "2612.01503v1",
-    "2612.01681v1",
-    "2612.00802v1",
-    "2611.41580v1",
-    "2611.41123v1",
-    "2611.41012v1",
-    "2611.41099v1"
+    "2612.03945v1",
+    "2612.03803v1"
   ],
   "archive": {
     "policy": "append_or_update_by_arxiv_id",
-    "fresh_items": 9,
-    "total_items": 666,
-    "previous_items": 657,
-    "latest_items": 9,
+    "fresh_items": 2,
+    "total_items": 668,
+    "previous_items": 666,
+    "latest_items": 2,
     "source_report_dates": {
+      "2026-12-04": 2,
       "2026-12-03": 9,
       "2026-12-01": 9,
       "2026-11-27": 7,
@@ -146,27 +139,24 @@
       "undefined": 39
     },
     "filtered_candidate_ids": [
-      "2611.41420v1",
-      "2611.40408v1",
-      "2612.01503v1",
-      "2612.01681v1",
-      "2612.00802v1",
-      "2611.41580v1",
-      "2611.41123v1",
-      "2611.41012v1",
-      "2611.41099v1"
+      "2612.03945v1",
+      "2612.03803v1"
     ],
-    "filtered_today": 9,
+    "filtered_today": 2,
     "rejected_candidate_ids": [
-      "2611.37673v1",
-      "2611.36756v1",
-      "2611.35475v1",
-      "2611.35520v1",
-      "2611.35704v1",
-      "2611.36330v1",
-      "2611.35619v1"
+      "2612.04188v1",
+      "2612.03064v1",
+      "2612.01134v1",
+      "2612.00913v1",
+      "2612.00936v1",
+      "2612.01143v1",
+      "2612.01380v1",
+      "2611.41909v2",
+      "2611.40914v2"
     ],
     "excluded_candidate_ids": [
+      "2612.04188v1",
+      "2612.03064v1",
       "2612.01134v1",
       "2612.00913v1",
       "2612.00936v1",
@@ -177,6 +167,234 @@
     ]
   },
   "items": [
+    {
+      "id": "2612.03945v1",
+      "title": "CALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models",
+      "summary": "The real world involves many mechanisms that are difficult for a single world model to capture comprehensively. Consequently, planning agents increasingly compose separately trained heterogeneous world models, each specialising in a different mechanism. However, composing these models through point predictions makes the planner overconfident. Point predictions ignore the residual errors that remain even between accurate models, so search selects exactly the plans whose failure risk is most underestimated. We propose pairwise-calibrated distributional composition (CALICO), which composes error distributions instead of point predictions. It calibrates the error of each connection from pairwise data alone. By propagating these errors through the frozen experts, it predicts each plan's expected return and failure probability. Thus, its risk estimates include these residual errors, so search no longer favours underestimated plans and regret grows only logarithmically in the number of candidates. Experiments on simulated composites and real production-line and wind-farm data show that it largely removes overconfidence and lowers regret on every data set. Code is available at https://github.com/Nihe404/CALICO.",
+      "url": "https://arxiv.org/abs/2612.03945v1",
+      "authors": [
+        "Hengjie Xie",
+        "Qiang Chen",
+        "Hui Liu",
+        "Yi Xu",
+        "Hao Guo",
+        "Xiu Su",
+        "Yi Chen"
+      ],
+      "report_date": "2026-12-04",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "project_url": "",
+      "repo_url": "https://github.com/Nihe404/CALICO",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 96,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "reason": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": false,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Hengjie Xie",
+          "Qiang Chen",
+          "Hui Liu",
+          "Yi Xu",
+          "Hao Guo",
+          "Xiu Su",
+          "Yi Chen"
+        ],
+        "affiliations": "Huazhong University of Science and Technology；The Hong Kong University of Science and Technology；University of New South Wales；Central South University",
+        "date": "2026-12-02",
+        "paper_url": "https://arxiv.org/abs/2612.03945v1",
+        "project_url": "",
+        "repo_url": "https://github.com/Nihe404/CALICO",
+        "venue_status": "未确认录用",
+        "contribution": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "summary": "动机：多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。\n方法：CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。\n实验：作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。\nInsight：更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。\n局限：有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。",
+        "highlights": [
+          "校准异构世界模型连接处的残差分布，避免规划搜索挑中风险被低估的高分方案。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。"
+        ],
+        "motivation": "多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。",
+        "method": "CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。",
+        "experiments": "作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。",
+        "research_help": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "recommendation": {
+          "score": 96,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+          "reason": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": false,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "abstract_zh": "多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。",
+        "full_summary": "动机：多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。\n方法：CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。\n实验：作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。\nInsight：更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。\n局限：有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。",
+        "card_summary": "校准异构世界模型连接处的残差分布，避免规划搜索挑中风险被低估的高分方案。"
+      },
+      "analysis": {
+        "motivation": "多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。",
+        "method": "CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。",
+        "experiments": "作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。",
+        "insight": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "limitations": "有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。",
+        "card_summary": "校准异构世界模型连接处的残差分布，避免规划搜索挑中风险被低估的高分方案。",
+        "research_help": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "abstract_zh": "多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。",
+        "full_summary": "动机：多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。\n方法：CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。\n实验：作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。\nInsight：更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。\n局限：有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。",
+        "source_scope": "full_text",
+        "source_note": "直接核读 arXiv v1 PDF 正文，并渲染核对实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3、Theorem 2、Proposition 2及附录B：有限样本界与相关性识别的条件",
+          "§4、式2–8：成对数据、交叉拟合残差、相关误差与Monte Carlo组合",
+          "表4/6、附录C/D/I/J：LLM规划指标、200任务/seed、区间、开销及实证边界"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-04T01:36:40.790065+00:00"
+      }
+    },
+    {
+      "id": "2612.03803v1",
+      "title": "STEM: Active Abductive Reasoning for Long-Horizon Sparse State Evolution via Spatio-Temporal Episodic Memory",
+      "summary": "Long-horizon sparse state evolution reasoning seeks to explain how environments, infrastructure, and biological states evolve from sparse, asynchronous observations. Unlike dense video understanding, this setting provides fragmented snapshots separated by long temporal gaps and acquired under varying conditions, requiring models to distinguish genuine state evolution from observation-induced pseudo-change. Existing Video-LLMs, long-context VLMs, and retrieval-based memory systems remain limited because they assume temporal continuity, accumulate context indiscriminately, or retrieve evidence using generic semantic similarity. We propose Spatio-Temporal Episodic Memory (STEM), a training-free active abductive reasoning framework that separates evidence acquisition from report generation using uncertainty-triggered memory access, scale-decoupled spatio-temporal memory nodes, anchor-constrained retrieval, physics-aware gating, and retroactive consolidation. We further introduce Historical Abductive Spatio-Temporal Evolution (HASTE), a trajectory-level benchmark spanning remote sensing and longitudinal medical imaging, in which models must retrieve, validate, and integrate historical evidence into grounded evolution reports. Across three open-weight and two closed-API backbones and representative long-context, retrieval, graph-memory, and agentic-memory baselines, STEM improves temporal grounding, semantic alignment, key-event coverage, and logical coherence while generally reducing severe hallucinations and Inference Peak VRAM on open-weight backbones.",
+      "url": "https://arxiv.org/abs/2612.03803v1",
+      "authors": [
+        "Han Wu",
+        "Hongyu Chen",
+        "Hongyan Zhang"
+      ],
+      "report_date": "2026-12-04",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "未确认录用",
+      "recommendation": {
+        "score": 91,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "reason": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Han Wu",
+          "Hongyu Chen",
+          "Hongyan Zhang"
+        ],
+        "affiliations": "School of Computer Science, China University of Geosciences, Wuhan, China",
+        "date": "2026-12-02",
+        "paper_url": "https://arxiv.org/abs/2612.03803v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "未确认录用",
+        "contribution": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "summary": "动机：跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。\n方法：STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。\n实验：HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。\nInsight：长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。\n局限：评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。",
+        "highlights": [
+          "以证据不足触发历史检索，结合时空锚点、物理条件门控和可回溯修订，支持长时程多模态记忆推理。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。"
+        ],
+        "motivation": "跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。",
+        "method": "STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。",
+        "experiments": "HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。",
+        "research_help": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "recommendation": {
+          "score": 91,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+          "reason": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "abstract_zh": "跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。",
+        "full_summary": "动机：跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。\n方法：STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。\n实验：HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。\nInsight：长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。\n局限：评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。",
+        "card_summary": "以证据不足触发历史检索，结合时空锚点、物理条件门控和可回溯修订，支持长时程多模态记忆推理。"
+      },
+      "analysis": {
+        "motivation": "跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。",
+        "method": "STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。",
+        "experiments": "HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。",
+        "insight": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "limitations": "评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。",
+        "card_summary": "以证据不足触发历史检索，结合时空锚点、物理条件门控和可回溯修订，支持长时程多模态记忆推理。",
+        "research_help": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "abstract_zh": "跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。",
+        "full_summary": "动机：跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。\n方法：STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。\n实验：HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。\nInsight：长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。\n局限：评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。",
+        "source_scope": "full_text",
+        "source_note": "直接核读 arXiv v1 PDF 正文，并渲染核对实验表格；作者结果未独立复现。",
+        "source_evidence": [
+          "§3.1–3.6、式1–6：主动检索、非校准不足分数、门控与不改原始证据的修订",
+          "主表1、§4.1–4.3、补充表11/17：基线、指标、累计token与显著性边界",
+          "附录E/F/H及Limitations：轨迹构建、人工质检、judge、执行失败与领域边界"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-04T01:36:40.790065+00:00"
+      }
+    },
     {
       "id": "2611.41420v1",
       "title": "SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation",
