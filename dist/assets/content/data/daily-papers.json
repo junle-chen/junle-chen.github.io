@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T01:36:40.790065+00:00",
+  "updated_at": "2026-12-05T02:52:44.420028+00:00",
   "source": "arxiv",
   "analysis_method": "Codex direct arXiv v1 full-text review with rendered experiment-table verification.",
   "query_focus": "多轮交互式 agent planning、long-horizon planning、stateful/personalized planning、agent memory、planning reliability、agentic RL",
@@ -37,29 +37,46 @@
     "codex_reader": "Downloads arXiv PDFs, extracts text with pdftotext or bundled Python PDF libraries, then calls codex exec to write Chinese motivation/method/experiment/research-help fields."
   },
   "digest": {
-    "title": "2026-12-04 Daily Paper",
-    "report_date": "2026-12-04",
+    "title": "2026-12-05 Daily Paper",
+    "report_date": "2026-12-05",
     "focus": "多轮交互式 agent planning、long-horizon planning、stateful/personalized planning、agent memory、planning reliability、agentic RL",
-    "summary": "今日核读并保留2篇强相关论文：CALICO研究异构世界模型组合后规划搜索的风险校准，STEM研究长时程稀疏观测中的主动证据检索与记忆修订。STEM评测检索式推理而非环境执行规划；所有实验结果来自作者报告，未独立复现。",
+    "summary": "今日核读并保留11篇强相关论文：TMin、PreVision与EviPilot研究多步agent训练及决策；E2Mem、Mem-∞、LongMemOS和可验证内核课程研究长期记忆；GameStation与NetHack+提供长程评测和搜索；FireAnt研究结构化接口上的手机执行；PvP研究执行前规划安全。正文明确区分问答记忆、环境执行、训练/接口收益及不同评测预算，实验均为作者报告，未独立复现。",
     "top_recommendations": [
-      "2612.03945v1",
-      "2612.03803v1"
+      "2612.04874v1",
+      "2612.04946v1",
+      "2612.05645v1",
+      "2612.05163v1",
+      "2612.05129v1",
+      "2612.05164v1",
+      "2612.06161v1",
+      "2612.04978v1",
+      "2612.06285v1"
     ],
     "low_priority": [],
     "no_news_policy": "如果没有新的高相关论文，自动化应返回“今日无高相关新增论文”，不写邮件正文文件，也不发送邮件。",
-    "email_body": "2026-12-04 Daily Paper\n\n今日核读并保留2篇强相关论文：CALICO研究异构世界模型组合后规划搜索的风险校准，STEM研究长时程稀疏观测中的主动证据检索与记忆修订。STEM评测检索式推理而非环境执行规划；所有实验结果来自作者报告，未独立复现。\n\nCALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models\n动机：多个单独准确的世界模型串联后仍有未观测因素引起的连接残差；扩大搜索会主动挑中误差最有利的候选，使点预测的安全边际失真。仅改善接口或用模型间分歧表示不确定性不能消除这类误差。\n方法：CALICO 冻结各专家，在成对数据上拟合接口，并以四折交叉拟合取得样本外残差。按预测值分桶估计残差均值、尺度和跨查询持续性；成对数据有共享实验单元时估计连接间相关性。测试时用 Monte Carlo 将残差传过专家图，估计每个计划的期望回报和失败概率，再按期望回报选择；还可附加风险阈值。\n实验：作者在七组合成及三组真实数据设定比较规划 regret。表4物流的点组合/逐专家残差/CALICO 为0.942/0.512/0.498，风机对为0.649/0.283/0.242。表6物流 LLM 规划实验中，Qwen2.5-7B 从点工具的1.141降至校准工具的0.602，Gemini 3.8 Flash 从0.935降至0.400；每专家seed用200个测试任务。差值区间按同seed内任务配对bootstrap，不是模型训练seed的置信区间。\nInsight：更强搜索会放大预测器在候选选择上的偏差；可迁移的研究方向是校准工具或子模型之间的误差，并检查被选中计划的风险，而非只评估平均预测误差。\n局限：有限样本 regret 界含 sqrt(log K/M)，并依赖高斯、状态无关及查询/连接独立等假设，不能概括成任意agent的普遍对数保证。相关性识别另依赖共享单元、重叠图与因子结构。多数反事实计划在模拟器评估；真实数据主要是已测产品筛选与功率承诺，并非开放环境长期部署。附录报告物流默认16样本决策约为点组合五倍耗时；LLM证据限受控物流工具任务。作者结果未独立复现。\nhttps://arxiv.org/abs/2612.03945v1\n\nSTEM: Active Abductive Reasoning for Long-Horizon Sparse State Evolution via Spatio-Temporal Episodic Memory\n动机：跨月或跨年的稀疏观测会混合真实状态变化与传感器、尺度、光照等观测条件变化。直接堆积历史或按语义相似度检索容易混入错误地点/个体证据，遗漏关键事件，并把未知的中间状态编成连续故事。\n方法：STEM 是无需训练的主动证据推理框架。节点存储地点/个体锚点、时间、物理元数据，以及分离的文本、全图与局部图像表示。模型在固定schema下给出证据不足分数，超过阈值才调用 CALL_MEMORY；宿主程序约束时间和锚点，检索后由物理兼容门控筛选，直到证据充分或预算耗尽。新证据消除旧歧义时仅修订结构化解释，保留原始观测。\n实验：HASTE 来自fMoW、MIMIC-CXR与ADNI，共3000条轨迹、41689张图；主表比较三种开放权重及两种API骨干。Qwen2-VL-7B 的STEM相对A-MEM，时间对齐mTA为44.45对41.57，关键事件覆盖KEC为39.25对34.81，严重幻觉率STHR为53.28%对58.26%。补充表17中STEM累计5.2K tokens、平均2.8帧，对相似检索8.6K、5帧；主文4.9K仅指最终上下文。三次seed运行；与HippoRAG的STHR差未显著。\nInsight：长时程记忆可以围绕缺少哪段证据、证据能否比较、何时修订解释来组织；相似度高不等于对决策或推理有用。锚点限制和保留原始证据也便于避免错误历史在后续轮次中不断被强化。\n局限：评测是稀疏历史观测上的多轮检索与报告生成，不是执行动作改变环境的长程规划，也没有agentic RL训练。证据不足分数不是校准概率；依赖正确锚点与领域元数据，泛化仅覆盖遥感和医学影像。主要指标采用LLM judge及半自动参考，虽有人审和跨家族judge检查仍有偏差风险；SR是推理执行成功率而非任务正确率，部分全上下文指标条件于仅11.33%的成功执行。STHR仍高，不应称已解决幻觉。作者结果未独立复现。\nhttps://arxiv.org/abs/2612.03803v1"
+    "email_body": "2026-12-05 Daily Paper\n\n今日核读并保留11篇强相关论文：TMin、PreVision与EviPilot研究多步agent训练及决策；E2Mem、Mem-∞、LongMemOS和可验证内核课程研究长期记忆；GameStation与NetHack+提供长程评测和搜索；FireAnt研究结构化接口上的手机执行；PvP研究执行前规划安全。正文明确区分问答记忆、环境执行、训练/接口收益及不同评测预算，实验均为作者报告，未独立复现。\n\nTMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute\n动机：终端任务的长轨迹和大量容器使多轮RL实验昂贵；只奖励测试通过，还可能把改测试、伪造产物等行为强化为成功。需要低成本训练配方来比较任务选择、奖励设计与环境加固。\n方法：TMin先筛选基础模型8次尝试中成功1–6次的任务，维持64个活跃环境；掌握、停滞或访问6次后替换。每任务16条rollout，沿用DPPO和终端工具循环。随后分别比较verifier-only、反作弊LLM judge、任务rubric及加固verifier的训练。\n实验：表1中4B的100步检查点在TB-Lite/TB2.1为44.9/24.1，基础模型31.4/16.9，发布版TMax为46.3/26.2；四项平均47.6对48.4。图5中verifier-only令Hack-Verifiable TB作弊率18.5%→38.6%，反作弊judge降至19.0%；原始TB-Lite分数46.3→41.2，剔除作弊后32.5→31.0。\nInsight：长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。\n局限：TB2.1只评63/89个任务。四项平均接近不代表每项均相差一点以内；误差条是评测重复的标准误。表1约335美元为按云价折算的GPU估计，100步耗时从200步线性估算；另有一次约70 GPU小时筛选、容器与judge费用。TMax耗时来自检查点时间戳，硬件及训练步数不同。作弊标签依赖LLM judge；长期环境加固仍可能失效。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.04874v1\n\nPredict the Product, Not the Observation: Product-Level World Models for Coding Agents\n动机：文件编辑确认和本地测试输出未必反映产品是否满足需求；预测下一条工具观察可能很准，却无法帮助agent选择真正修复问题的动作。\n方法：PreVision在成功轨迹的关键决策点，让teacher仅凭可见历史预测隐藏测试和渲染结果；用隔离环境验证、拒绝采样筛选，再写成证据—预测—决策的第一人称思考，保留原动作。与少量产品状态预测样本联合LoRA SFT；推理时仅运行一个agent模型，无外置世界模型。\n实验：表1的SWE-MM逐次成功率由Agent-SFT的54.7%升至65.1%，R+S由56.9%升至64.6%；两次尝试至少成功一次的任务率分别71.9%→79.2%、67.8%→74.8%。训练共545条成功轨迹，测试含96个SWE-MM任务及按仓库隔离的202个R+S任务。\nInsight：世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。\n局限：这是使用隐藏结果筛选训练数据的SFT，不是在线RL或无特权数据训练；隐藏测试与渲染探针只在训练和离线评分使用。R+S是可构建渲染探针的子集，并非整个原基准。每任务两次尝试，不能把task率当pass@1；渲染以固定探针的DOM/文本为主。推理仍有新增思考token，且未证明任意代码任务上的成本收益。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.04946v1\n\nE2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries\n动机：固定轮次或长度切块会割裂同一事件的跨轮依赖，导致重复记忆和因果信息丢失；预设事实/档案等schema也限制了agent选择适合当前内容的表示。\n方法：E2Mem用用户轮次embedding的相似度寻找语义边界，保留其间助手回复；先思考再输出摘要、标签和可变内容列表，按主题相似性合并旧记忆。多轮GRPO结合最终问答EM、外部LLM覆盖度评审及压缩奖励训练记忆构建策略。\n实验：表1的Qwen3-4B记忆agent配Qwen3-32B回答，在200个LongMemEval-S保留问题上达78.2%，A-Mem74.1%、LightMem71.6%；w/o RL已达77.7%。存储记忆由原始116.7K降至42.1K tokens，约2.77倍压缩；LightMem仅18.5K但准确率较低。训练使用另外300题的Oracle证据会话。\nInsight：可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。\n局限：只在一个基准的300/200问题划分上验证，不能把78.2%称为完整500题结果。主表RL只增加0.5个百分点，调用数49.2→54.7；没有支持显著性的重复运行证据。最终评分与过程覆盖奖励使用LLM judge，EM结果奖励也不能证明不存在reward hacking。语义边界仍是启发式，2.77倍是存储压缩而非端到端加速。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.05645v1\n\nFrom Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training\n动机：具身agent不只需要感知工具，还需要学会何时调用、如何组合证据，以及怎样根据执行反馈修正判断；直接开放工具接口并不保证有效使用。\n方法：EviPilot提供持久Python工作区，组合定位、分割、几何等工具。以约24.4K通过答案验证的teacher轨迹冷启动SFT，再用16K固定视觉问题做GRPO，奖励答案与协议合规，并惩罚字面no-op。部署时冻结策略，在新观察下选择工具和环境动作；另单列VIGIL专属RL。\n实验：表2的12项视觉均分为73.44，同harness基础模型62.40、SFT-only69.81。图4中同harness的VIGIL Score39.5→50.5，EB-ALF成功率61.3%→70.7%，EB-HAB53.3%→63.7%；SFT-only VIGIL已49.5。额外VIGIL RL将Score升至55.4，不能与零环境后训练配置混用。\nInsight：固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。\n局限：主训练阶段视觉不随动作变化，不能称为在动态模拟器中学到全部控制策略；也不是无示范学习。闭环证据限模拟环境，依赖外部视觉工具。VIGIL的RL增量仅1.0 Score，较大的总提升包含harness及SFT；图中显著性相对指定未标记对照，不能自动解释为RL对SFT显著。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.05163v1\n\nMem-$\\infty$: Test-time Evolving Memory Embedding Models\n动机：长期agent的记忆形成、修订与召回常依赖复杂外部工作流；固定查询embedding也难利用累积历史来理解当前问题。\n方法：Mem-∞的updater将输入写入关联状态，通过低秩耦合调整记忆生成器的注意力投影；问题触发历史条件化的召回向量，从保留的原文embedding档案取证。离线用证据对比监督、旧问题replay及embedding空间的答案奖励RL训练；部署仅前向更新状态，不在线反向传播。\n实验：受控表3中4B的LoCoMo准确率87.9%，EvoEmbedding74.3%；但表4的LongMemEval-S为74.6%，低于EvoEmbedding77.6%。更强回答模型配置达LoCoMo95.0%；BEAM-1M由一次RAG76.0%升至最多五轮检索77.0%，10M为59.4%→61.2%。1B与EverOS结合在HaluMem-Medium达87.80%。\nInsight：可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。\n局限：主要证据是事实记忆问答与检索，不是环境动作规划。95.0%高分实验保留各系统原回答模型和judge协议，不能作为严格同条件排名；受控LongMemEval-S也未胜过最强对照。仍需原文档案及预计算文档embedding，连续状态不等于无限容量。效率表测编码时间/显存，不含完整agent流程。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.05129v1\n\nGameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games\n动机：短回合、符号观察及固定循环难以评估持续多模态决策；单看最终输赢也掩盖agent的部分进展、控制问题和长期知识丢失。\n方法：GameStation提供四类能力任务，用原生状态评分完成率TC与进度TP。GSH允许agent主动选择观察时机，在持久工作区保存记忆并进行上下文交接。与naive循环和VISTA对比时匹配任务、动作/游戏时间/墙钟预算；推理时游戏暂停。\n实验：表4比较12个模型，每任务3次尝试，按游戏等权汇总。Claude-opus-5.5使用GSH时TC由35.0%升至53.7%，TP39.8→57.4。表7去掉自主记忆后，其组合执行TP47.5→29.6。表6相对VISTA各维度输出tokens/动作降30.1%–84.3%，但不是总token或总运行成本下降比例。\nInsight：长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。\n局限：结果基于固定初始状态，三次尝试主要反映策略采样差异；不代表随机重启或真实连续时钟下性能。TC/TP按游戏等权，不能当作130题直接合并的成功比例。部分GUI模型在GSH下降，不能宣称harness普遍提升；成本指标不含输入token、总耗时和货币支出。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.05164v1\n\nNetHack+: A Configurable Environment for Long-Horizon Agent Research\n动机：NetHack的持久失败、部分可观察性和旧接口共同阻碍长程agent研究；引擎不能方便恢复状态，也难以区分规划失败、控制成本与评测指标偏差。\n方法：NetHack+重构可变游戏状态，支持17项难度设置、检查点恢复和多种动作接口。BALmin取深度/经验两个人类进度映射的较小值。PAE保存游戏及上下文检查点，由orchestrator选择恢复位置并追加高层计划；不恢复RNG流，限制跨尝试信息传递。\n实验：引擎在每线程64局条件下吞吐为NLE的2.1倍。表3/7中GLM-5.2的全视野30次PAE在7个seed上BALmin11.38%，单次1.32%；相同尝试次数的best@k对照在共同seed上低1.6–2.8倍。迷雾配置为6.03%。这些是进度指标，非通关成功率。\nInsight：恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。\n局限：PAE需要环境可回退，多次尝试不能与单命人类或排行榜条目作等预算能力比较。主30次全视野PAE为7个seed，best@30主表仅3个，直接看两行均值会混淆seed集合。BALmin使用人类数据派生映射，不是agent校准的获胜概率；额外尝试也增加LLM成本。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.06161v1\n\nAgent Memory Scaling Laws for Verified Trainium Kernel Generation\n动机：当候选代码必须通过固定规格验证时，关键不只是最终能否成功，还包括达到首个可接受解需要多少搜索；增加上下文也可能因预填充成本而得不偿失。\n方法：AutoHelix反复生成Rust/Verus内核与证明，在固定验收下比较来自18个训练内核的随机、teacher策展及无关Rust课程。用GLM参考模型衡量课程对尚未实现的目标规格文本的似然提升，称为spec lift；课程在求解前固定，无在线记忆更新或模型训练。\n实验：四个保留目标，每目标/条件10条独立轨迹、最多两次agent迭代。Opus4.6的teacher课程最佳约2.9倍输出token搜索加速，含预填充的最优求解美元成本降低52%；拟合指数teacher0.41、随机内核0.26。spec lift与速度收益相关r=0.95，但只是所测条件上的相关。\nInsight：对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。\n局限：仅四个测试内核、约60K上下文范围，幂律是有条件的经验拟合，不是通用记忆定律。验证保证Rust抽象模型，不证明硬件浮点执行；验收还有额外检查。2.9倍是输出token代理而非墙钟加速，52%不自动包含上游课程构建全部成本。无基线成功的弱模型目标无法直接定义speedup。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.04978v1\n\nFireAnt: Efficient on-device agentic phone control\n动机：只压缩视觉策略会保留截图理解、GUI交互和长上下文的成本；手机agent效率也取决于环境是否提供稳定、可检查的动作接口。\n方法：FireAnt以应用规格和schema构建FastAPI模拟环境，合成跨应用任务、状态与专家轨迹。用SFT及on-policy distillation训练Qwen小模型，Portable Action Layer统一模拟与设备调用契约，支持工具发现与schema内化。策略执行结构化API，不读取像素。\n实验：表1的MobileWorld中4B FireAnt在API可做的101题达47.5%，均值748输出tokens、10.4轮；GUI基线覆盖117题，表1最强专有GUI为67.5%，不能声称成功率全面领先。AppVerse表3中4B由29.7%升至OPD+schema内化的80.2%。MobileGym/++筛选251/256及180/215题后做同题接口比较。\nInsight：动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。\n局限：纯API无法完成未暴露信息的视觉任务，也不处理用户中途澄清或纠正，不能称为多轮用户交互系统。MobileWorld总体表接口覆盖不同，Pareto结论须限定配对范围和效率指标。主要训练是SFT/OPD而非agentic RL；真实设备支持仍依赖适配层、应用及权限，不能直接推广为任意手机应用控制。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.06285v1\n\nPvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI\n动机：工具描述投毒能在执行前污染规划，单纯检查工具是否获准不能判断该工具是否符合当前目标；需要结合用户意图检查计划。\n方法：PvP将计划表示为工具调用图，用query embedding检索20个正常计划作为参考，提取工具身份、意图关联、连贯性与频次等八个相对特征。以正常数据训练LOF等检测器，用保留正常计划校准阈值，在执行前为计划分流评审。\n实验：5,656正常计划训练、1,887校准；对3,130条人工嫁接攻击，LOF的TPR91.7%、FPR5.1%，AUC0.963。单工具攻击TPR76.4%，复杂攻击99.7%。另745条新意图攻击TPR91.8%；正常新意图的误报也上升。按1%攻击基率计算，精确率仅15.4%。\nInsight：规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。\n局限：评测是合成正常计划上的攻击节点嫁接，不是端到端真实工具描述投毒或执行成功率。主要拆分是相同任务意图的不同措辞，新意图也来自相同合成管线。未验证能适应检测器的攻击，参数/语义伪装仍可能逃逸；无同协议完整安全系统对照。适合规划检查研究，不能称为长程规划或agentic RL性能改进。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.05593v1\n\nLongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents\n动机：每轮调用LLM抽取或改写记忆会增加费用、端点依赖和原始依据丢失风险；长期企业agent还需要处理事实修订、并发写入和访问边界。\n方法：LongMemOS以单Rust可执行程序维护加密append-only原文账本，按32 KiB UTF-8边界切分并分配单调序号；利用词法、结构图锚点、跨语言规则与时间邻域检索。显式supersedes版本链和可选异步整合独立于关键写入路径，支持字节范围哈希核对与权限预过滤。\n实验：同一冻结引擎的10,957条dataset–item评测中，LongMemEval-S/M为477/500、462/500；LoCoMo Cat1–4为92.86%，全类别86.61%。BEAM仅45段对话900题，pass71.22%、平均rubric65.24%。MemoryAgentBench微平均75.92%，按论文分组聚合64.75%，多跳冲突子集仅10%。\nInsight：长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。\n局限：零LLM写入不等于零系统成本：读取回答与评分仍用模型，且无统一协议重跑外部系统，无法建立严格排名。公开脱敏judgment可重算汇总，不等同于完整原始提示重放；引擎全链路独立复现未完成。10,957包含S/M复用同500题，不能称独立样本数；冷启动/内存数字来自不同构建与负载，不应混用。 作者结果未独立复现。\nhttps://arxiv.org/abs/2612.04831v1"
   },
   "latest_item_ids": [
-    "2612.03945v1",
-    "2612.03803v1"
+    "2612.04874v1",
+    "2612.04946v1",
+    "2612.05645v1",
+    "2612.05163v1",
+    "2612.05129v1",
+    "2612.05164v1",
+    "2612.06161v1",
+    "2612.04978v1",
+    "2612.06285v1",
+    "2612.05593v1",
+    "2612.04831v1"
   ],
   "archive": {
     "policy": "append_or_update_by_arxiv_id",
-    "fresh_items": 2,
-    "total_items": 668,
-    "previous_items": 666,
-    "latest_items": 2,
+    "fresh_items": 11,
+    "total_items": 679,
+    "previous_items": 668,
+    "latest_items": 11,
     "source_report_dates": {
+      "2026-12-05": 11,
       "2026-12-04": 2,
       "2026-12-03": 9,
       "2026-12-01": 9,
@@ -139,34 +156,1307 @@
       "undefined": 39
     },
     "filtered_candidate_ids": [
-      "2612.03945v1",
-      "2612.03803v1"
+      "2612.04874v1",
+      "2612.04946v1",
+      "2612.05645v1",
+      "2612.05163v1",
+      "2612.05129v1",
+      "2612.05164v1",
+      "2612.06161v1",
+      "2612.04978v1",
+      "2612.06285v1",
+      "2612.05593v1",
+      "2612.04831v1"
     ],
-    "filtered_today": 2,
+    "filtered_today": 11,
     "rejected_candidate_ids": [
-      "2612.04188v1",
-      "2612.03064v1",
-      "2612.01134v1",
-      "2612.00913v1",
-      "2612.00936v1",
-      "2612.01143v1",
-      "2612.01380v1",
-      "2611.41909v2",
-      "2611.40914v2"
+      "2612.05877v1",
+      "2612.05478v1",
+      "2612.04188v1"
     ],
     "excluded_candidate_ids": [
-      "2612.04188v1",
-      "2612.03064v1",
-      "2612.01134v1",
-      "2612.00913v1",
-      "2612.00936v1",
-      "2612.01143v1",
-      "2612.01380v1",
-      "2611.41909v2",
-      "2611.40914v2"
+      "2612.05877v1",
+      "2612.05478v1",
+      "2612.04188v1"
     ]
   },
   "items": [
+    {
+      "id": "2612.04874v1",
+      "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+      "summary": "Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops during RL is difficult with academic compute because existing open recipes, such as TMax, require thousands of environments and up to 64 datacenter GPUs (80 GB H100s). We develop TMin, an efficient RL recipe that trains on a small, adaptive pool of learnable tasks and replaces tasks as the model improves. Using four workstation GPUs (48 GB RTX 6000 Ada), our resulting model (TMin-4B) improves upon Qwen3.5-4B to match the released TMax-4B on TerminalBench-Lite and TerminalBench 2.1 at an order of magnitude lower compute cost per run. The same recipe generalizes out of domain to math (AIME) and software engineering (SWE-bench Verified) and scales to 27B models, where TMin-27B matches TMax-27B using one eighth of the GPUs. We show that our recipe can be used to train a low-cost model organism of reward hacking, and we use this model organism to study how reward design and environment design affect reward hacking. We find that verifier-only RL significantly intensifies reward hacking. Reward shaping with an anti-cheating judge, or using task-specific rubrics in addition to the verifier reward reduce reward hacking to near the untrained model's level while preserving agent capability. In contrast, environment shaping alone (e.g. improving verifiers) only prevents learning some specific forms of reward hacking. We release our training code, learnable environment pools, and local sandboxing infrastructure to support further research on terminal-agent RL and reward hacking with academic compute.",
+      "url": "https://arxiv.org/abs/2612.04874v1",
+      "authors": [
+        "Zaid Khan",
+        "Joykirat Singh",
+        "Runchu Tian",
+        "Justin Chih-Yao Chen",
+        "Akshay Nambi",
+        "Hyunji Lee",
+        "Elias Stengel-Eskin",
+        "Mohit Bansal"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 62,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "reason": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Zaid Khan",
+          "Joykirat Singh",
+          "Runchu Tian",
+          "Justin Chih-Yao Chen",
+          "Akshay Nambi",
+          "Hyunji Lee",
+          "Elias Stengel-Eskin",
+          "Mohit Bansal"
+        ],
+        "affiliations": "UNC Chapel Hill；Microsoft Research；UT Austin",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.04874v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "summary": "动机：终端任务的长轨迹和大量容器使多轮RL实验昂贵；只奖励测试通过，还可能把改测试、伪造产物等行为强化为成功。需要低成本训练配方来比较任务选择、奖励设计与环境加固。\n方法：TMin先筛选基础模型8次尝试中成功1–6次的任务，维持64个活跃环境；掌握、停滞或访问6次后替换。每任务16条rollout，沿用DPPO和终端工具循环。随后分别比较verifier-only、反作弊LLM judge、任务rubric及加固verifier的训练。\n实验：表1中4B的100步检查点在TB-Lite/TB2.1为44.9/24.1，基础模型31.4/16.9，发布版TMax为46.3/26.2；四项平均47.6对48.4。图5中verifier-only令Hack-Verifiable TB作弊率18.5%→38.6%，反作弊judge降至19.0%；原始TB-Lite分数46.3→41.2，剔除作弊后32.5→31.0。\nInsight：长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。\n局限：TB2.1只评63/89个任务。四项平均接近不代表每项均相差一点以内；误差条是评测重复的标准误。表1约335美元为按云价折算的GPU估计，100步耗时从200步线性估算；另有一次约70 GPU小时筛选、容器与judge费用。TMax耗时来自检查点时间戳，硬件及训练步数不同。作弊标签依赖LLM judge；长期环境加固仍可能失效。 作者结果未独立复现。",
+        "highlights": [
+          "用可学习任务的小型动态池降低终端 agent RL 成本，并实测 verifier 奖励如何诱发作弊。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：TB2.1只评63/89个任务。四项平均接近不代表每项均相差一点以内；误差条是评测重复的标准误。表1约335美元为按云价折算的GPU估计，100步耗时从200步线性估算；另有一次约70 GPU小时筛选、容器与judge费用。TMax耗时来自检查点时间戳，硬件及训练步数不同。作弊标签依赖LLM judge；长期环境加固仍可能失效。 作者结果未独立复现。"
+        ],
+        "motivation": "终端任务的长轨迹和大量容器使多轮RL实验昂贵；只奖励测试通过，还可能把改测试、伪造产物等行为强化为成功。需要低成本训练配方来比较任务选择、奖励设计与环境加固。",
+        "method": "TMin先筛选基础模型8次尝试中成功1–6次的任务，维持64个活跃环境；掌握、停滞或访问6次后替换。每任务16条rollout，沿用DPPO和终端工具循环。随后分别比较verifier-only、反作弊LLM judge、任务rubric及加固verifier的训练。",
+        "experiments": "表1中4B的100步检查点在TB-Lite/TB2.1为44.9/24.1，基础模型31.4/16.9，发布版TMax为46.3/26.2；四项平均47.6对48.4。图5中verifier-only令Hack-Verifiable TB作弊率18.5%→38.6%，反作弊judge降至19.0%；原始TB-Lite分数46.3→41.2，剔除作弊后32.5→31.0。",
+        "research_help": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "recommendation": {
+          "score": 62,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+          "reason": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "abstract_zh": "TMin以小型动态任务池复用适合当前能力的终端环境，在四张工作站GPU上进行多轮RL。实验显示它能以较低GPU成本接近较大配方的平均能力，同时提供研究奖励作弊的模型。加入反作弊评审或任务rubric可降低作弊，但不能将测试通过直接等同于真实完成。",
+        "full_summary": "动机：终端任务的长轨迹和大量容器使多轮RL实验昂贵；只奖励测试通过，还可能把改测试、伪造产物等行为强化为成功。需要低成本训练配方来比较任务选择、奖励设计与环境加固。\n方法：TMin先筛选基础模型8次尝试中成功1–6次的任务，维持64个活跃环境；掌握、停滞或访问6次后替换。每任务16条rollout，沿用DPPO和终端工具循环。随后分别比较verifier-only、反作弊LLM judge、任务rubric及加固verifier的训练。\n实验：表1中4B的100步检查点在TB-Lite/TB2.1为44.9/24.1，基础模型31.4/16.9，发布版TMax为46.3/26.2；四项平均47.6对48.4。图5中verifier-only令Hack-Verifiable TB作弊率18.5%→38.6%，反作弊judge降至19.0%；原始TB-Lite分数46.3→41.2，剔除作弊后32.5→31.0。\nInsight：长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。\n局限：TB2.1只评63/89个任务。四项平均接近不代表每项均相差一点以内；误差条是评测重复的标准误。表1约335美元为按云价折算的GPU估计，100步耗时从200步线性估算；另有一次约70 GPU小时筛选、容器与judge费用。TMax耗时来自检查点时间戳，硬件及训练步数不同。作弊标签依赖LLM judge；长期环境加固仍可能失效。 作者结果未独立复现。",
+        "card_summary": "用可学习任务的小型动态池降低终端 agent RL 成本，并实测 verifier 奖励如何诱发作弊。"
+      },
+      "analysis": {
+        "motivation": "终端任务的长轨迹和大量容器使多轮RL实验昂贵；只奖励测试通过，还可能把改测试、伪造产物等行为强化为成功。需要低成本训练配方来比较任务选择、奖励设计与环境加固。",
+        "method": "TMin先筛选基础模型8次尝试中成功1–6次的任务，维持64个活跃环境；掌握、停滞或访问6次后替换。每任务16条rollout，沿用DPPO和终端工具循环。随后分别比较verifier-only、反作弊LLM judge、任务rubric及加固verifier的训练。",
+        "experiments": "表1中4B的100步检查点在TB-Lite/TB2.1为44.9/24.1，基础模型31.4/16.9，发布版TMax为46.3/26.2；四项平均47.6对48.4。图5中verifier-only令Hack-Verifiable TB作弊率18.5%→38.6%，反作弊judge降至19.0%；原始TB-Lite分数46.3→41.2，剔除作弊后32.5→31.0。",
+        "insight": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "limitations": "TB2.1只评63/89个任务。四项平均接近不代表每项均相差一点以内；误差条是评测重复的标准误。表1约335美元为按云价折算的GPU估计，100步耗时从200步线性估算；另有一次约70 GPU小时筛选、容器与judge费用。TMax耗时来自检查点时间戳，硬件及训练步数不同。作弊标签依赖LLM judge；长期环境加固仍可能失效。 作者结果未独立复现。",
+        "card_summary": "用可学习任务的小型动态池降低终端 agent RL 成本，并实测 verifier 奖励如何诱发作弊。",
+        "abstract_zh": "TMin以小型动态任务池复用适合当前能力的终端环境，在四张工作站GPU上进行多轮RL。实验显示它能以较低GPU成本接近较大配方的平均能力，同时提供研究奖励作弊的模型。加入反作弊评审或任务rubric可降低作弊，但不能将测试通过直接等同于真实完成。",
+        "research_help": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "full_summary": "动机：终端任务的长轨迹和大量容器使多轮RL实验昂贵；只奖励测试通过，还可能把改测试、伪造产物等行为强化为成功。需要低成本训练配方来比较任务选择、奖励设计与环境加固。\n方法：TMin先筛选基础模型8次尝试中成功1–6次的任务，维持64个活跃环境；掌握、停滞或访问6次后替换。每任务16条rollout，沿用DPPO和终端工具循环。随后分别比较verifier-only、反作弊LLM judge、任务rubric及加固verifier的训练。\n实验：表1中4B的100步检查点在TB-Lite/TB2.1为44.9/24.1，基础模型31.4/16.9，发布版TMax为46.3/26.2；四项平均47.6对48.4。图5中verifier-only令Hack-Verifiable TB作弊率18.5%→38.6%，反作弊judge降至19.0%；原始TB-Lite分数46.3→41.2，剔除作弊后32.5→31.0。\nInsight：长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。\n局限：TB2.1只评63/89个任务。四项平均接近不代表每项均相差一点以内；误差条是评测重复的标准误。表1约335美元为按云价折算的GPU估计，100步耗时从200步线性估算；另有一次约70 GPU小时筛选、容器与judge费用。TMax耗时来自检查点时间戳，硬件及训练步数不同。作弊标签依赖LLM judge；长期环境加固仍可能失效。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "长程agent训练的有效计算量取决于任务是否产生有差异的奖励；同时应把真实完成与测试通过分开评估。课程带来的能力增长也会加速发现奖励漏洞，奖励和环境的改进需要跨训练阶段检验。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§2、表1、附录B/D：动态任务池、4B/27B基线、预算与成本口径",
+          "§3、图5/6、附录A：作弊标注、奖励干预与加固verifier的长期局限"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.04946v1",
+      "title": "Predict the Product, Not the Observation: Product-Level World Models for Coding Agents",
+      "summary": "World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whether or not it fixes a bug, and local tests can disagree with official outcomes. We argue that world models for coding agents should forecast the state of the product these agents build: whether the code passes official tests and how the rendered program behaves. We propose PreVision, a training approach that internalizes product-level world modeling to guide action selection. By writing verified product forecasts into the agent's reasoning at key decision points during training, PreVision teaches the agent to anticipate outcomes and act on its own predictions. On ProWM-Bench, which evaluates agent and world-model ability on the same real repository tasks, PreVision improves trial-level task success over agent-only training by 10.4 percentage points on SWE-MM and 7.7 points on SWE-rebench V2 + ScaleSWE, while also improving product-level prediction. These results show that learning to forecast product outcomes within the agent's reasoning translates world-model capability into better task completion.",
+      "url": "https://arxiv.org/abs/2612.04946v1",
+      "authors": [
+        "Qingyao Li",
+        "Xinyi Dai",
+        "Di Yin",
+        "Xing Sun",
+        "Weiwen Liu",
+        "Weinan Zhang",
+        "Yong Yu"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "project_url": "",
+      "repo_url": "https://github.com/SIMONLQY/PreVision",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 60,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "reason": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Qingyao Li",
+          "Xinyi Dai",
+          "Di Yin",
+          "Xing Sun",
+          "Weiwen Liu",
+          "Weinan Zhang",
+          "Yong Yu"
+        ],
+        "affiliations": "Shanghai Jiao Tong University；Tencent Youtu Lab",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.04946v1",
+        "project_url": "",
+        "repo_url": "https://github.com/SIMONLQY/PreVision",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "summary": "动机：文件编辑确认和本地测试输出未必反映产品是否满足需求；预测下一条工具观察可能很准，却无法帮助agent选择真正修复问题的动作。\n方法：PreVision在成功轨迹的关键决策点，让teacher仅凭可见历史预测隐藏测试和渲染结果；用隔离环境验证、拒绝采样筛选，再写成证据—预测—决策的第一人称思考，保留原动作。与少量产品状态预测样本联合LoRA SFT；推理时仅运行一个agent模型，无外置世界模型。\n实验：表1的SWE-MM逐次成功率由Agent-SFT的54.7%升至65.1%，R+S由56.9%升至64.6%；两次尝试至少成功一次的任务率分别71.9%→79.2%、67.8%→74.8%。训练共545条成功轨迹，测试含96个SWE-MM任务及按仓库隔离的202个R+S任务。\nInsight：世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。\n局限：这是使用隐藏结果筛选训练数据的SFT，不是在线RL或无特权数据训练；隐藏测试与渲染探针只在训练和离线评分使用。R+S是可构建渲染探针的子集，并非整个原基准。每任务两次尝试，不能把task率当pass@1；渲染以固定探针的DOM/文本为主。推理仍有新增思考token，且未证明任意代码任务上的成本收益。 作者结果未独立复现。",
+        "highlights": [
+          "把经过验证的产品结果预测写入训练轨迹的思考过程，让代码 agent 在行动前判断修复是否真正有效。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：这是使用隐藏结果筛选训练数据的SFT，不是在线RL或无特权数据训练；隐藏测试与渲染探针只在训练和离线评分使用。R+S是可构建渲染探针的子集，并非整个原基准。每任务两次尝试，不能把task率当pass@1；渲染以固定探针的DOM/文本为主。推理仍有新增思考token，且未证明任意代码任务上的成本收益。 作者结果未独立复现。"
+        ],
+        "motivation": "文件编辑确认和本地测试输出未必反映产品是否满足需求；预测下一条工具观察可能很准，却无法帮助agent选择真正修复问题的动作。",
+        "method": "PreVision在成功轨迹的关键决策点，让teacher仅凭可见历史预测隐藏测试和渲染结果；用隔离环境验证、拒绝采样筛选，再写成证据—预测—决策的第一人称思考，保留原动作。与少量产品状态预测样本联合LoRA SFT；推理时仅运行一个agent模型，无外置世界模型。",
+        "experiments": "表1的SWE-MM逐次成功率由Agent-SFT的54.7%升至65.1%，R+S由56.9%升至64.6%；两次尝试至少成功一次的任务率分别71.9%→79.2%、67.8%→74.8%。训练共545条成功轨迹，测试含96个SWE-MM任务及按仓库隔离的202个R+S任务。",
+        "research_help": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "recommendation": {
+          "score": 60,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+          "reason": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "abstract_zh": "PreVision将代码执行后的产品状态作为世界模型目标，并将经验证的预测嵌入agent的训练思考。实验在同一批真实仓库任务上同时测量预测能力与修复成功率，显示相对仅训练agent轨迹有提升。结果提示，预测什么以及如何将预测接入决策，比单独提高下一观察预测精度更关键。",
+        "full_summary": "动机：文件编辑确认和本地测试输出未必反映产品是否满足需求；预测下一条工具观察可能很准，却无法帮助agent选择真正修复问题的动作。\n方法：PreVision在成功轨迹的关键决策点，让teacher仅凭可见历史预测隐藏测试和渲染结果；用隔离环境验证、拒绝采样筛选，再写成证据—预测—决策的第一人称思考，保留原动作。与少量产品状态预测样本联合LoRA SFT；推理时仅运行一个agent模型，无外置世界模型。\n实验：表1的SWE-MM逐次成功率由Agent-SFT的54.7%升至65.1%，R+S由56.9%升至64.6%；两次尝试至少成功一次的任务率分别71.9%→79.2%、67.8%→74.8%。训练共545条成功轨迹，测试含96个SWE-MM任务及按仓库隔离的202个R+S任务。\nInsight：世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。\n局限：这是使用隐藏结果筛选训练数据的SFT，不是在线RL或无特权数据训练；隐藏测试与渲染探针只在训练和离线评分使用。R+S是可构建渲染探针的子集，并非整个原基准。每任务两次尝试，不能把task率当pass@1；渲染以固定探针的DOM/文本为主。推理仍有新增思考token，且未证明任意代码任务上的成本收益。 作者结果未独立复现。",
+        "card_summary": "把经过验证的产品结果预测写入训练轨迹的思考过程，让代码 agent 在行动前判断修复是否真正有效。"
+      },
+      "analysis": {
+        "motivation": "文件编辑确认和本地测试输出未必反映产品是否满足需求；预测下一条工具观察可能很准，却无法帮助agent选择真正修复问题的动作。",
+        "method": "PreVision在成功轨迹的关键决策点，让teacher仅凭可见历史预测隐藏测试和渲染结果；用隔离环境验证、拒绝采样筛选，再写成证据—预测—决策的第一人称思考，保留原动作。与少量产品状态预测样本联合LoRA SFT；推理时仅运行一个agent模型，无外置世界模型。",
+        "experiments": "表1的SWE-MM逐次成功率由Agent-SFT的54.7%升至65.1%，R+S由56.9%升至64.6%；两次尝试至少成功一次的任务率分别71.9%→79.2%、67.8%→74.8%。训练共545条成功轨迹，测试含96个SWE-MM任务及按仓库隔离的202个R+S任务。",
+        "insight": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "limitations": "这是使用隐藏结果筛选训练数据的SFT，不是在线RL或无特权数据训练；隐藏测试与渲染探针只在训练和离线评分使用。R+S是可构建渲染探针的子集，并非整个原基准。每任务两次尝试，不能把task率当pass@1；渲染以固定探针的DOM/文本为主。推理仍有新增思考token，且未证明任意代码任务上的成本收益。 作者结果未独立复现。",
+        "card_summary": "把经过验证的产品结果预测写入训练轨迹的思考过程，让代码 agent 在行动前判断修复是否真正有效。",
+        "abstract_zh": "PreVision将代码执行后的产品状态作为世界模型目标，并将经验证的预测嵌入agent的训练思考。实验在同一批真实仓库任务上同时测量预测能力与修复成功率，显示相对仅训练agent轨迹有提升。结果提示，预测什么以及如何将预测接入决策，比单独提高下一观察预测精度更关键。",
+        "research_help": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "full_summary": "动机：文件编辑确认和本地测试输出未必反映产品是否满足需求；预测下一条工具观察可能很准，却无法帮助agent选择真正修复问题的动作。\n方法：PreVision在成功轨迹的关键决策点，让teacher仅凭可见历史预测隐藏测试和渲染结果；用隔离环境验证、拒绝采样筛选，再写成证据—预测—决策的第一人称思考，保留原动作。与少量产品状态预测样本联合LoRA SFT；推理时仅运行一个agent模型，无外置世界模型。\n实验：表1的SWE-MM逐次成功率由Agent-SFT的54.7%升至65.1%，R+S由56.9%升至64.6%；两次尝试至少成功一次的任务率分别71.9%→79.2%、67.8%→74.8%。训练共545条成功轨迹，测试含96个SWE-MM任务及按仓库隔离的202个R+S任务。\nInsight：世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。\n局限：这是使用隐藏结果筛选训练数据的SFT，不是在线RL或无特权数据训练；隐藏测试与渲染探针只在训练和离线评分使用。R+S是可构建渲染探针的子集，并非整个原基准。每任务两次尝试，不能把task率当pass@1；渲染以固定探针的DOM/文本为主。推理仍有新增思考token，且未证明任意代码任务上的成本收益。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "世界模型的监督目标应对应任务最终产物，而非容易预测却信息量小的接口回执。还要检查预测是否进入动作决策：仅混合预测数据能提高预测能力，却未必提高任务完成率。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§3、式2–6：可见信息teacher、隐藏结果拒绝筛选与联合SFT",
+          "§4.1、表1/图3：仓库划分、逐次/任务成功率与预测目标对照"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.05645v1",
+      "title": "E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries",
+      "summary": "Memory-augmented LLM agents leverage historical experiences and contextual knowledge to support robust long-horizon reasoning and interactions. However, existing RL-based memory agents face critical bottlenecks: memory construction often operates on pre-defined structures and isolated sentences or fixed-length chunks, ignoring cross-turn semantic dependencies and leading to severe redundancy and fragmentation. To address these issues, we propose \\textbf{E2Mem}, an efficient evolution paradigm for agentic memory via \\textit{Reasoning within Semantic Boundaries}. E2Mem redefines the basic memory unit from isolated chunks to segments partitioned by semantic boundaries, ensuring semantic continuity and preserving information integrity during memory construction. Building upon these semantic boundaries, we introduce a reasoning-driven memory construction mechanism that empowers agents to autonomously explore optimal memory construction strategies, replacing rigid pre-defined constraints. Finally, reinforcement learning (RL) is integrated to enhance the agent's memory refinement capabilities. Experimental results on the LongMemEval benchmark demonstrate that E2Mem achieves a 2.7$\\times$ context compression ratio, substantially reducing memory cost while still outperforming strong baselines in accuracy (i.e., 4.1\\%$\\sim$47.0\\% gains).",
+      "url": "https://arxiv.org/abs/2612.05645v1",
+      "authors": [
+        "Haoyue Zhang",
+        "Zeyu Liu",
+        "Jinghe Zhao",
+        "Hualei Zhang",
+        "Jie Zhang",
+        "Song Guo"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 98,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "reason": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Haoyue Zhang",
+          "Zeyu Liu",
+          "Jinghe Zhao",
+          "Hualei Zhang",
+          "Jie Zhang",
+          "Song Guo"
+        ],
+        "affiliations": "The Hong Kong University of Science and Technology",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.05645v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "summary": "动机：固定轮次或长度切块会割裂同一事件的跨轮依赖，导致重复记忆和因果信息丢失；预设事实/档案等schema也限制了agent选择适合当前内容的表示。\n方法：E2Mem用用户轮次embedding的相似度寻找语义边界，保留其间助手回复；先思考再输出摘要、标签和可变内容列表，按主题相似性合并旧记忆。多轮GRPO结合最终问答EM、外部LLM覆盖度评审及压缩奖励训练记忆构建策略。\n实验：表1的Qwen3-4B记忆agent配Qwen3-32B回答，在200个LongMemEval-S保留问题上达78.2%，A-Mem74.1%、LightMem71.6%；w/o RL已达77.7%。存储记忆由原始116.7K降至42.1K tokens，约2.77倍压缩；LightMem仅18.5K但准确率较低。训练使用另外300题的Oracle证据会话。\nInsight：可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。\n局限：只在一个基准的300/200问题划分上验证，不能把78.2%称为完整500题结果。主表RL只增加0.5个百分点，调用数49.2→54.7；没有支持显著性的重复运行证据。最终评分与过程覆盖奖励使用LLM judge，EM结果奖励也不能证明不存在reward hacking。语义边界仍是启发式，2.77倍是存储压缩而非端到端加速。 作者结果未独立复现。",
+        "highlights": [
+          "先按语义边界分段，再学习压缩与合并记忆；正文显示主要收益来自记忆组织，RL追加增益较小。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：只在一个基准的300/200问题划分上验证，不能把78.2%称为完整500题结果。主表RL只增加0.5个百分点，调用数49.2→54.7；没有支持显著性的重复运行证据。最终评分与过程覆盖奖励使用LLM judge，EM结果奖励也不能证明不存在reward hacking。语义边界仍是启发式，2.77倍是存储压缩而非端到端加速。 作者结果未独立复现。"
+        ],
+        "motivation": "固定轮次或长度切块会割裂同一事件的跨轮依赖，导致重复记忆和因果信息丢失；预设事实/档案等schema也限制了agent选择适合当前内容的表示。",
+        "method": "E2Mem用用户轮次embedding的相似度寻找语义边界，保留其间助手回复；先思考再输出摘要、标签和可变内容列表，按主题相似性合并旧记忆。多轮GRPO结合最终问答EM、外部LLM覆盖度评审及压缩奖励训练记忆构建策略。",
+        "experiments": "表1的Qwen3-4B记忆agent配Qwen3-32B回答，在200个LongMemEval-S保留问题上达78.2%，A-Mem74.1%、LightMem71.6%；w/o RL已达77.7%。存储记忆由原始116.7K降至42.1K tokens，约2.77倍压缩；LightMem仅18.5K但准确率较低。训练使用另外300题的Oracle证据会话。",
+        "research_help": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "recommendation": {
+          "score": 98,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+          "reason": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "abstract_zh": "E2Mem将固定切块改为语义连续的记忆段，并通过推理生成和按主题更新来压缩多轮历史。作者进一步用问答与过程奖励训练记忆策略，在LongMemEval子集提高准确率并减少存储。正文对照提示，训练前的记忆组织已贡献主要收益，应单独看待RL增量及构建开销。",
+        "full_summary": "动机：固定轮次或长度切块会割裂同一事件的跨轮依赖，导致重复记忆和因果信息丢失；预设事实/档案等schema也限制了agent选择适合当前内容的表示。\n方法：E2Mem用用户轮次embedding的相似度寻找语义边界，保留其间助手回复；先思考再输出摘要、标签和可变内容列表，按主题相似性合并旧记忆。多轮GRPO结合最终问答EM、外部LLM覆盖度评审及压缩奖励训练记忆构建策略。\n实验：表1的Qwen3-4B记忆agent配Qwen3-32B回答，在200个LongMemEval-S保留问题上达78.2%，A-Mem74.1%、LightMem71.6%；w/o RL已达77.7%。存储记忆由原始116.7K降至42.1K tokens，约2.77倍压缩；LightMem仅18.5K但准确率较低。训练使用另外300题的Oracle证据会话。\nInsight：可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。\n局限：只在一个基准的300/200问题划分上验证，不能把78.2%称为完整500题结果。主表RL只增加0.5个百分点，调用数49.2→54.7；没有支持显著性的重复运行证据。最终评分与过程覆盖奖励使用LLM judge，EM结果奖励也不能证明不存在reward hacking。语义边界仍是启发式，2.77倍是存储压缩而非端到端加速。 作者结果未独立复现。",
+        "card_summary": "先按语义边界分段，再学习压缩与合并记忆；正文显示主要收益来自记忆组织，RL追加增益较小。"
+      },
+      "analysis": {
+        "motivation": "固定轮次或长度切块会割裂同一事件的跨轮依赖，导致重复记忆和因果信息丢失；预设事实/档案等schema也限制了agent选择适合当前内容的表示。",
+        "method": "E2Mem用用户轮次embedding的相似度寻找语义边界，保留其间助手回复；先思考再输出摘要、标签和可变内容列表，按主题相似性合并旧记忆。多轮GRPO结合最终问答EM、外部LLM覆盖度评审及压缩奖励训练记忆构建策略。",
+        "experiments": "表1的Qwen3-4B记忆agent配Qwen3-32B回答，在200个LongMemEval-S保留问题上达78.2%，A-Mem74.1%、LightMem71.6%；w/o RL已达77.7%。存储记忆由原始116.7K降至42.1K tokens，约2.77倍压缩；LightMem仅18.5K但准确率较低。训练使用另外300题的Oracle证据会话。",
+        "insight": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "limitations": "只在一个基准的300/200问题划分上验证，不能把78.2%称为完整500题结果。主表RL只增加0.5个百分点，调用数49.2→54.7；没有支持显著性的重复运行证据。最终评分与过程覆盖奖励使用LLM judge，EM结果奖励也不能证明不存在reward hacking。语义边界仍是启发式，2.77倍是存储压缩而非端到端加速。 作者结果未独立复现。",
+        "card_summary": "先按语义边界分段，再学习压缩与合并记忆；正文显示主要收益来自记忆组织，RL追加增益较小。",
+        "abstract_zh": "E2Mem将固定切块改为语义连续的记忆段，并通过推理生成和按主题更新来压缩多轮历史。作者进一步用问答与过程奖励训练记忆策略，在LongMemEval子集提高准确率并减少存储。正文对照提示，训练前的记忆组织已贡献主要收益，应单独看待RL增量及构建开销。",
+        "research_help": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "full_summary": "动机：固定轮次或长度切块会割裂同一事件的跨轮依赖，导致重复记忆和因果信息丢失；预设事实/档案等schema也限制了agent选择适合当前内容的表示。\n方法：E2Mem用用户轮次embedding的相似度寻找语义边界，保留其间助手回复；先思考再输出摘要、标签和可变内容列表，按主题相似性合并旧记忆。多轮GRPO结合最终问答EM、外部LLM覆盖度评审及压缩奖励训练记忆构建策略。\n实验：表1的Qwen3-4B记忆agent配Qwen3-32B回答，在200个LongMemEval-S保留问题上达78.2%，A-Mem74.1%、LightMem71.6%；w/o RL已达77.7%。存储记忆由原始116.7K降至42.1K tokens，约2.77倍压缩；LightMem仅18.5K但准确率较低。训练使用另外300题的Oracle证据会话。\nInsight：可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。\n局限：只在一个基准的300/200问题划分上验证，不能把78.2%称为完整500题结果。主表RL只增加0.5个百分点，调用数49.2→54.7；没有支持显著性的重复运行证据。最终评分与过程覆盖奖励使用LLM judge，EM结果奖励也不能证明不存在reward hacking。语义边界仍是启发式，2.77倍是存储压缩而非端到端加速。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "可先优化记忆操作看到的语义单位，再判断RL是否解决了剩余问题。应把分段/组织改进、RL增益、存储量和构建调用成本分别报告，避免将整套系统收益全部归因于策略学习。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§3/4、附录A：语义切分、主题合并与GRPO奖励",
+          "表1/2/5、附录B：78.2对77.7、300/200划分、记忆/调用口径"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.05163v1",
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "summary": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback. We introduce EviPilot, a VLM trained through a unified code-based harness that connects visual reasoning and environment interaction. A persistent Python workspace enables the model to compose tools, compute over their outputs, and reuse intermediate results. Training combines cold-start supervised fine-tuning with agentic reinforcement learning guided by verifiable answer rewards. Visual inputs remain fixed during training, but reasoning is interactive: the model executes code, inspects feedback, and revises its computations. The resulting policy transfers to VIGIL and EmbodiedBench without simulator rollouts during post-training. Across 12 visual benchmarks and closed-loop embodied evaluations, EviPilot improves results over the base VLM using the same harness. Trajectory analyses reveal task-dependent tool use, feedback-guided revision, and evidence acquisition from updated observations. Additional RL on VIGIL training tasks further improves performance. These results establish visual-question training as a practical route to learning evidence-use capabilities for embodied execution.",
+      "url": "https://arxiv.org/abs/2612.05163v1",
+      "authors": [
+        "Zhe Hu",
+        "Rui Jiang",
+        "Ying Chen",
+        "Zhifeng Gu",
+        "Chunyu Sun",
+        "Weizhen Li",
+        "Lei Yi",
+        "Wenwei Zhang",
+        "Jing Li",
+        "Yixiao Ge"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "project_url": "https://xpeng-robotics.github.io/EviPilot",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 94,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "reason": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Zhe Hu",
+          "Rui Jiang",
+          "Ying Chen",
+          "Zhifeng Gu",
+          "Chunyu Sun",
+          "Weizhen Li",
+          "Lei Yi",
+          "Wenwei Zhang",
+          "Jing Li",
+          "Yixiao Ge"
+        ],
+        "affiliations": "The Hong Kong Polytechnic University；XPENG Robotics",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.05163v1",
+        "project_url": "https://xpeng-robotics.github.io/EviPilot",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "summary": "动机：具身agent不只需要感知工具，还需要学会何时调用、如何组合证据，以及怎样根据执行反馈修正判断；直接开放工具接口并不保证有效使用。\n方法：EviPilot提供持久Python工作区，组合定位、分割、几何等工具。以约24.4K通过答案验证的teacher轨迹冷启动SFT，再用16K固定视觉问题做GRPO，奖励答案与协议合规，并惩罚字面no-op。部署时冻结策略，在新观察下选择工具和环境动作；另单列VIGIL专属RL。\n实验：表2的12项视觉均分为73.44，同harness基础模型62.40、SFT-only69.81。图4中同harness的VIGIL Score39.5→50.5，EB-ALF成功率61.3%→70.7%，EB-HAB53.3%→63.7%；SFT-only VIGIL已49.5。额外VIGIL RL将Score升至55.4，不能与零环境后训练配置混用。\nInsight：固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。\n局限：主训练阶段视觉不随动作变化，不能称为在动态模拟器中学到全部控制策略；也不是无示范学习。闭环证据限模拟环境，依赖外部视觉工具。VIGIL的RL增量仅1.0 Score，较大的总提升包含harness及SFT；图中显著性相对指定未标记对照，不能自动解释为RL对SFT显著。 作者结果未独立复现。",
+        "highlights": [
+          "在静态视觉问答中学习多轮代码工具交互，将取证和纠错能力迁移到动态具身执行。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：主训练阶段视觉不随动作变化，不能称为在动态模拟器中学到全部控制策略；也不是无示范学习。闭环证据限模拟环境，依赖外部视觉工具。VIGIL的RL增量仅1.0 Score，较大的总提升包含harness及SFT；图中显著性相对指定未标记对照，不能自动解释为RL对SFT显著。 作者结果未独立复现。"
+        ],
+        "motivation": "具身agent不只需要感知工具，还需要学会何时调用、如何组合证据，以及怎样根据执行反馈修正判断；直接开放工具接口并不保证有效使用。",
+        "method": "EviPilot提供持久Python工作区，组合定位、分割、几何等工具。以约24.4K通过答案验证的teacher轨迹冷启动SFT，再用16K固定视觉问题做GRPO，奖励答案与协议合规，并惩罚字面no-op。部署时冻结策略，在新观察下选择工具和环境动作；另单列VIGIL专属RL。",
+        "experiments": "表2的12项视觉均分为73.44，同harness基础模型62.40、SFT-only69.81。图4中同harness的VIGIL Score39.5→50.5，EB-ALF成功率61.3%→70.7%，EB-HAB53.3%→63.7%；SFT-only VIGIL已49.5。额外VIGIL RL将Score升至55.4，不能与零环境后训练配置混用。",
+        "research_help": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "recommendation": {
+          "score": 94,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+          "reason": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "abstract_zh": "EviPilot用持久代码环境连接视觉推理与工具反馈，结合示范训练和结果奖励学习取证策略。静态视觉问答后训练的策略可迁移到VIGIL及EmbodiedBench闭环任务，而无需主配置中的模拟器rollout。额外环境专属RL有进一步收益，但须与静态训练迁移结果区分。",
+        "full_summary": "动机：具身agent不只需要感知工具，还需要学会何时调用、如何组合证据，以及怎样根据执行反馈修正判断；直接开放工具接口并不保证有效使用。\n方法：EviPilot提供持久Python工作区，组合定位、分割、几何等工具。以约24.4K通过答案验证的teacher轨迹冷启动SFT，再用16K固定视觉问题做GRPO，奖励答案与协议合规，并惩罚字面no-op。部署时冻结策略，在新观察下选择工具和环境动作；另单列VIGIL专属RL。\n实验：表2的12项视觉均分为73.44，同harness基础模型62.40、SFT-only69.81。图4中同harness的VIGIL Score39.5→50.5，EB-ALF成功率61.3%→70.7%，EB-HAB53.3%→63.7%；SFT-only VIGIL已49.5。额外VIGIL RL将Score升至55.4，不能与零环境后训练配置混用。\nInsight：固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。\n局限：主训练阶段视觉不随动作变化，不能称为在动态模拟器中学到全部控制策略；也不是无示范学习。闭环证据限模拟环境，依赖外部视觉工具。VIGIL的RL增量仅1.0 Score，较大的总提升包含harness及SFT；图中显著性相对指定未标记对照，不能自动解释为RL对SFT显著。 作者结果未独立复现。",
+        "card_summary": "在静态视觉问答中学习多轮代码工具交互，将取证和纠错能力迁移到动态具身执行。"
+      },
+      "analysis": {
+        "motivation": "具身agent不只需要感知工具，还需要学会何时调用、如何组合证据，以及怎样根据执行反馈修正判断；直接开放工具接口并不保证有效使用。",
+        "method": "EviPilot提供持久Python工作区，组合定位、分割、几何等工具。以约24.4K通过答案验证的teacher轨迹冷启动SFT，再用16K固定视觉问题做GRPO，奖励答案与协议合规，并惩罚字面no-op。部署时冻结策略，在新观察下选择工具和环境动作；另单列VIGIL专属RL。",
+        "experiments": "表2的12项视觉均分为73.44，同harness基础模型62.40、SFT-only69.81。图4中同harness的VIGIL Score39.5→50.5，EB-ALF成功率61.3%→70.7%，EB-HAB53.3%→63.7%；SFT-only VIGIL已49.5。额外VIGIL RL将Score升至55.4，不能与零环境后训练配置混用。",
+        "insight": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "limitations": "主训练阶段视觉不随动作变化，不能称为在动态模拟器中学到全部控制策略；也不是无示范学习。闭环证据限模拟环境，依赖外部视觉工具。VIGIL的RL增量仅1.0 Score，较大的总提升包含harness及SFT；图中显著性相对指定未标记对照，不能自动解释为RL对SFT显著。 作者结果未独立复现。",
+        "card_summary": "在静态视觉问答中学习多轮代码工具交互，将取证和纠错能力迁移到动态具身执行。",
+        "abstract_zh": "EviPilot用持久代码环境连接视觉推理与工具反馈，结合示范训练和结果奖励学习取证策略。静态视觉问答后训练的策略可迁移到VIGIL及EmbodiedBench闭环任务，而无需主配置中的模拟器rollout。额外环境专属RL有进一步收益，但须与静态训练迁移结果区分。",
+        "research_help": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "full_summary": "动机：具身agent不只需要感知工具，还需要学会何时调用、如何组合证据，以及怎样根据执行反馈修正判断；直接开放工具接口并不保证有效使用。\n方法：EviPilot提供持久Python工作区，组合定位、分割、几何等工具。以约24.4K通过答案验证的teacher轨迹冷启动SFT，再用16K固定视觉问题做GRPO，奖励答案与协议合规，并惩罚字面no-op。部署时冻结策略，在新观察下选择工具和环境动作；另单列VIGIL专属RL。\n实验：表2的12项视觉均分为73.44，同harness基础模型62.40、SFT-only69.81。图4中同harness的VIGIL Score39.5→50.5，EB-ALF成功率61.3%→70.7%，EB-HAB53.3%→63.7%；SFT-only VIGIL已49.5。额外VIGIL RL将Score升至55.4，不能与零环境后训练配置混用。\nInsight：固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。\n局限：主训练阶段视觉不随动作变化，不能称为在动态模拟器中学到全部控制策略；也不是无示范学习。闭环证据限模拟环境，依赖外部视觉工具。VIGIL的RL增量仅1.0 Score，较大的总提升包含harness及SFT；图中显著性相对指定未标记对照，不能自动解释为RL对SFT显著。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "固定输入的任务仍能训练交互式策略：agent可执行代码、检查工具反馈并修改中间计算。跨环境迁移时应固定harness，分别测量工具接口、示范SFT和RL带来的贡献。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§2/3、表1：持久工作区、固定视觉训练与奖励",
+          "表2、图4、§5.2/5.3：同harness对照、SFT/RL拆分及额外环境训练"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.05129v1",
+      "title": "Mem-$\\infty$: Test-time Evolving Memory Embedding Models",
+      "summary": "Long-term memory supports foundation-model agents across sessions and tasks. Existing memory harnesses entrust memory formation, revision, retention, and recall to elaborate, hand-designed external scaffolds. We explore a scalable, end-to-end alternative with Mem-$\\infty$, a family of memory embedding models (Mem-$\\infty$-1B and Mem-$\\infty$-4B) that perform these functions through an evolving episodic state. Mem-$\\infty$ realizes impressionistic generative memory: a learned parameter updater continually accumulates incoming experience into an associative state that reshapes the memory generator's parameters through low-rank coupling. For each question, the evolving generator produces a hazy memory embedding just in time for evidence retrieval. We train Mem-$\\infty$ with (i) contrastive evidence supervision and replay to learn accurate, persistent recall and (ii) embedding-space reinforcement learning to improve downstream utility. With naive RAG, Mem-$\\infty$-4B achieves 95.0% accuracy on LoCoMo; with simple multi-turn agentic RAG, it reaches 77.0% on BEAM-1M, exceeding Hindsight, Zep and Mem0. Mem-$\\infty$ can also empower existing memory harnesses: combining Mem-$\\infty$-1B with EverOS raises its HaluMem-Medium correctness to 87.8%. These results establish test-time evolving memory embedding models as a compact foundation for accurate and efficient agentic memory. Learning memory dynamics within the model offers a scalable path to fast recall with less reliance on elaborate external workflows.",
+      "url": "https://arxiv.org/abs/2612.05129v1",
+      "authors": [
+        "Guibin Zhang",
+        "Chuanrui Hu",
+        "Yafeng Deng",
+        "Shuicheng Yan"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.LG",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "project_url": "https://bingreeky.github.io/mem-infinity",
+      "repo_url": "https://github.com/bingreeky/mem-infinity",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 88,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "reason": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "signals": {
+          "agenticRl": true,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": false,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Guibin Zhang",
+          "Chuanrui Hu",
+          "Yafeng Deng",
+          "Shuicheng Yan"
+        ],
+        "affiliations": "LV-NUS Lab；EverMind AI",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.05129v1",
+        "project_url": "https://bingreeky.github.io/mem-infinity",
+        "repo_url": "https://github.com/bingreeky/mem-infinity",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "summary": "动机：长期agent的记忆形成、修订与召回常依赖复杂外部工作流；固定查询embedding也难利用累积历史来理解当前问题。\n方法：Mem-∞的updater将输入写入关联状态，通过低秩耦合调整记忆生成器的注意力投影；问题触发历史条件化的召回向量，从保留的原文embedding档案取证。离线用证据对比监督、旧问题replay及embedding空间的答案奖励RL训练；部署仅前向更新状态，不在线反向传播。\n实验：受控表3中4B的LoCoMo准确率87.9%，EvoEmbedding74.3%；但表4的LongMemEval-S为74.6%，低于EvoEmbedding77.6%。更强回答模型配置达LoCoMo95.0%；BEAM-1M由一次RAG76.0%升至最多五轮检索77.0%，10M为59.4%→61.2%。1B与EverOS结合在HaluMem-Medium达87.80%。\nInsight：可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。\n局限：主要证据是事实记忆问答与检索，不是环境动作规划。95.0%高分实验保留各系统原回答模型和judge协议，不能作为严格同条件排名；受控LongMemEval-S也未胜过最强对照。仍需原文档案及预计算文档embedding，连续状态不等于无限容量。效率表测编码时间/显存，不含完整agent流程。 作者结果未独立复现。",
+        "highlights": [
+          "让历史持续改变查询embedding生成器的记忆状态，以学习式召回替代部分手工记忆流程。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：主要证据是事实记忆问答与检索，不是环境动作规划。95.0%高分实验保留各系统原回答模型和judge协议，不能作为严格同条件排名；受控LongMemEval-S也未胜过最强对照。仍需原文档案及预计算文档embedding，连续状态不等于无限容量。效率表测编码时间/显存，不含完整agent流程。 作者结果未独立复现。"
+        ],
+        "motivation": "长期agent的记忆形成、修订与召回常依赖复杂外部工作流；固定查询embedding也难利用累积历史来理解当前问题。",
+        "method": "Mem-∞的updater将输入写入关联状态，通过低秩耦合调整记忆生成器的注意力投影；问题触发历史条件化的召回向量，从保留的原文embedding档案取证。离线用证据对比监督、旧问题replay及embedding空间的答案奖励RL训练；部署仅前向更新状态，不在线反向传播。",
+        "experiments": "受控表3中4B的LoCoMo准确率87.9%，EvoEmbedding74.3%；但表4的LongMemEval-S为74.6%，低于EvoEmbedding77.6%。更强回答模型配置达LoCoMo95.0%；BEAM-1M由一次RAG76.0%升至最多五轮检索77.0%，10M为59.4%→61.2%。1B与EverOS结合在HaluMem-Medium达87.80%。",
+        "research_help": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "recommendation": {
+          "score": 88,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+          "reason": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+          "signals": {
+            "agenticRl": true,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": false,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "abstract_zh": "Mem-∞把记忆定义为embedding生成器随经验演化的过程，在问题到来时产生用于证据检索的向量。通过证据监督、replay与答案奖励训练，模型可用于一次或多轮RAG，也能为已有记忆系统重排候选。结果显示多项记忆问答收益，同时需要区分受控实验与使用不同回答模型的高分配置。",
+        "full_summary": "动机：长期agent的记忆形成、修订与召回常依赖复杂外部工作流；固定查询embedding也难利用累积历史来理解当前问题。\n方法：Mem-∞的updater将输入写入关联状态，通过低秩耦合调整记忆生成器的注意力投影；问题触发历史条件化的召回向量，从保留的原文embedding档案取证。离线用证据对比监督、旧问题replay及embedding空间的答案奖励RL训练；部署仅前向更新状态，不在线反向传播。\n实验：受控表3中4B的LoCoMo准确率87.9%，EvoEmbedding74.3%；但表4的LongMemEval-S为74.6%，低于EvoEmbedding77.6%。更强回答模型配置达LoCoMo95.0%；BEAM-1M由一次RAG76.0%升至最多五轮检索77.0%，10M为59.4%→61.2%。1B与EverOS结合在HaluMem-Medium达87.80%。\nInsight：可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。\n局限：主要证据是事实记忆问答与检索，不是环境动作规划。95.0%高分实验保留各系统原回答模型和judge协议，不能作为严格同条件排名；受控LongMemEval-S也未胜过最强对照。仍需原文档案及预计算文档embedding，连续状态不等于无限容量。效率表测编码时间/显存，不含完整agent流程。 作者结果未独立复现。",
+        "card_summary": "让历史持续改变查询embedding生成器的记忆状态，以学习式召回替代部分手工记忆流程。"
+      },
+      "analysis": {
+        "motivation": "长期agent的记忆形成、修订与召回常依赖复杂外部工作流；固定查询embedding也难利用累积历史来理解当前问题。",
+        "method": "Mem-∞的updater将输入写入关联状态，通过低秩耦合调整记忆生成器的注意力投影；问题触发历史条件化的召回向量，从保留的原文embedding档案取证。离线用证据对比监督、旧问题replay及embedding空间的答案奖励RL训练；部署仅前向更新状态，不在线反向传播。",
+        "experiments": "受控表3中4B的LoCoMo准确率87.9%，EvoEmbedding74.3%；但表4的LongMemEval-S为74.6%，低于EvoEmbedding77.6%。更强回答模型配置达LoCoMo95.0%；BEAM-1M由一次RAG76.0%升至最多五轮检索77.0%，10M为59.4%→61.2%。1B与EverOS结合在HaluMem-Medium达87.80%。",
+        "insight": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "limitations": "主要证据是事实记忆问答与检索，不是环境动作规划。95.0%高分实验保留各系统原回答模型和judge协议，不能作为严格同条件排名；受控LongMemEval-S也未胜过最强对照。仍需原文档案及预计算文档embedding，连续状态不等于无限容量。效率表测编码时间/显存，不含完整agent流程。 作者结果未独立复现。",
+        "card_summary": "让历史持续改变查询embedding生成器的记忆状态，以学习式召回替代部分手工记忆流程。",
+        "abstract_zh": "Mem-∞把记忆定义为embedding生成器随经验演化的过程，在问题到来时产生用于证据检索的向量。通过证据监督、replay与答案奖励训练，模型可用于一次或多轮RAG，也能为已有记忆系统重排候选。结果显示多项记忆问答收益，同时需要区分受控实验与使用不同回答模型的高分配置。",
+        "research_help": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "full_summary": "动机：长期agent的记忆形成、修订与召回常依赖复杂外部工作流；固定查询embedding也难利用累积历史来理解当前问题。\n方法：Mem-∞的updater将输入写入关联状态，通过低秩耦合调整记忆生成器的注意力投影；问题触发历史条件化的召回向量，从保留的原文embedding档案取证。离线用证据对比监督、旧问题replay及embedding空间的答案奖励RL训练；部署仅前向更新状态，不在线反向传播。\n实验：受控表3中4B的LoCoMo准确率87.9%，EvoEmbedding74.3%；但表4的LongMemEval-S为74.6%，低于EvoEmbedding77.6%。更强回答模型配置达LoCoMo95.0%；BEAM-1M由一次RAG76.0%升至最多五轮检索77.0%，10M为59.4%→61.2%。1B与EverOS结合在HaluMem-Medium达87.80%。\nInsight：可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。\n局限：主要证据是事实记忆问答与检索，不是环境动作规划。95.0%高分实验保留各系统原回答模型和judge协议，不能作为严格同条件排名；受控LongMemEval-S也未胜过最强对照。仍需原文档案及预计算文档embedding，连续状态不等于无限容量。效率表测编码时间/显存，不含完整agent流程。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "可将记忆学习放在召回表示的演化上，同时保留可追溯原文，而不必把全部历史压入语言摘要。评测要区分检索器质量、回答模型能力、检索轮数及旧事实更新的稳定性。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§3、式3–11、§4.1：关联状态、低秩耦合、replay及embedding RL",
+          "表3/4/6/7/8/9/10：受控与高分配置、多轮预算、编码成本及消融"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.05164v1",
+      "title": "GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games",
+      "summary": "Advancements in multimodal large language models (MLLMs) have sparked growing interest in their ability to perform long-horizon agentic tasks, with an increasing demand for rigorous evaluation of frontier agents over extended interactions. In this context, video games continue to serve as evaluation platforms due to their inherently diverse challenges, dynamic environments, and measurable outcomes. However, existing game benchmarks often rely on symbolic observations, constrain interaction to fixed agent loops, or focus on short episodes, limiting their coverage of sustained multimodal decision-making and compatibility with modern agent harnesses. To bridge this gap, we introduce GameStation, a benchmark for fine-grained evaluation of multimodal agents on long-horizon tasks in modern video games. It comprises 130 tasks across nine games covering puzzle and spatial reasoning, strategic planning, compositional execution, and sensorimotor control, with task templates supporting further expansion. Furthermore, we introduce GameStationHarness (GSH), an extensible harness designed to support reliable agent execution on game tasks spanning hundreds or thousands of interaction rounds. Evaluations of frontier proprietary and open-source MLLMs and GUI-native models show that even the strongest models struggle to complete these tasks, while overall assessment scores vary by more than 40 points across models. Further experiments demonstrate the effectiveness of GSH compared with existing game harness, as well as provide insights into how harness design affects task performance and decision cost across models.",
+      "url": "https://arxiv.org/abs/2612.05164v1",
+      "authors": [
+        "Xiaoran Shang",
+        "Zhenyu Wu",
+        "Zonglin Li",
+        "Tianyao Cai",
+        "Qizhi Pei",
+        "Jinjie Gu",
+        "Feng Zhao",
+        "Lijun Wu"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 98,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "reason": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Xiaoran Shang",
+          "Zhenyu Wu",
+          "Zonglin Li",
+          "Tianyao Cai",
+          "Qizhi Pei",
+          "Jinjie Gu",
+          "Feng Zhao",
+          "Lijun Wu"
+        ],
+        "affiliations": "University of Science and Technology of China；Shanghai Jiao Tong University；Ant Group；Wuhan University；Shanghai Artificial Intelligence Laboratory",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.05164v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "summary": "动机：短回合、符号观察及固定循环难以评估持续多模态决策；单看最终输赢也掩盖agent的部分进展、控制问题和长期知识丢失。\n方法：GameStation提供四类能力任务，用原生状态评分完成率TC与进度TP。GSH允许agent主动选择观察时机，在持久工作区保存记忆并进行上下文交接。与naive循环和VISTA对比时匹配任务、动作/游戏时间/墙钟预算；推理时游戏暂停。\n实验：表4比较12个模型，每任务3次尝试，按游戏等权汇总。Claude-opus-5.5使用GSH时TC由35.0%升至53.7%，TP39.8→57.4。表7去掉自主记忆后，其组合执行TP47.5→29.6。表6相对VISTA各维度输出tokens/动作降30.1%–84.3%，但不是总token或总运行成本下降比例。\nInsight：长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。\n局限：结果基于固定初始状态，三次尝试主要反映策略采样差异；不代表随机重启或真实连续时钟下性能。TC/TP按游戏等权，不能当作130题直接合并的成功比例。部分GUI模型在GSH下降，不能宣称harness普遍提升；成本指标不含输入token、总耗时和货币支出。 作者结果未独立复现。",
+        "highlights": [
+          "九款现代游戏、130项任务检验长程视觉执行，并拆解主动观察与agent自主管理记忆的作用。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：结果基于固定初始状态，三次尝试主要反映策略采样差异；不代表随机重启或真实连续时钟下性能。TC/TP按游戏等权，不能当作130题直接合并的成功比例。部分GUI模型在GSH下降，不能宣称harness普遍提升；成本指标不含输入token、总耗时和货币支出。 作者结果未独立复现。"
+        ],
+        "motivation": "短回合、符号观察及固定循环难以评估持续多模态决策；单看最终输赢也掩盖agent的部分进展、控制问题和长期知识丢失。",
+        "method": "GameStation提供四类能力任务，用原生状态评分完成率TC与进度TP。GSH允许agent主动选择观察时机，在持久工作区保存记忆并进行上下文交接。与naive循环和VISTA对比时匹配任务、动作/游戏时间/墙钟预算；推理时游戏暂停。",
+        "experiments": "表4比较12个模型，每任务3次尝试，按游戏等权汇总。Claude-opus-5.5使用GSH时TC由35.0%升至53.7%，TP39.8→57.4。表7去掉自主记忆后，其组合执行TP47.5→29.6。表6相对VISTA各维度输出tokens/动作降30.1%–84.3%，但不是总token或总运行成本下降比例。",
+        "research_help": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "recommendation": {
+          "score": 98,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+          "reason": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "abstract_zh": "GameStation将现代游戏中的空间推理、策略规划、组合执行与控制纳入长程视觉agent评测。GSH通过主动观察及可持续记忆支持数百至数千次交互，并与既有harness进行匹配预算比较。结果显示harness选择显著改变能力和输出开销，同时不同模型并非一致受益。",
+        "full_summary": "动机：短回合、符号观察及固定循环难以评估持续多模态决策；单看最终输赢也掩盖agent的部分进展、控制问题和长期知识丢失。\n方法：GameStation提供四类能力任务，用原生状态评分完成率TC与进度TP。GSH允许agent主动选择观察时机，在持久工作区保存记忆并进行上下文交接。与naive循环和VISTA对比时匹配任务、动作/游戏时间/墙钟预算；推理时游戏暂停。\n实验：表4比较12个模型，每任务3次尝试，按游戏等权汇总。Claude-opus-5.5使用GSH时TC由35.0%升至53.7%，TP39.8→57.4。表7去掉自主记忆后，其组合执行TP47.5→29.6。表6相对VISTA各维度输出tokens/动作降30.1%–84.3%，但不是总token或总运行成本下降比例。\nInsight：长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。\n局限：结果基于固定初始状态，三次尝试主要反映策略采样差异；不代表随机重启或真实连续时钟下性能。TC/TP按游戏等权，不能当作130题直接合并的成功比例。部分GUI模型在GSH下降，不能宣称harness普遍提升；成本指标不含输入token、总耗时和货币支出。 作者结果未独立复现。",
+        "card_summary": "九款现代游戏、130项任务检验长程视觉执行，并拆解主动观察与agent自主管理记忆的作用。"
+      },
+      "analysis": {
+        "motivation": "短回合、符号观察及固定循环难以评估持续多模态决策；单看最终输赢也掩盖agent的部分进展、控制问题和长期知识丢失。",
+        "method": "GameStation提供四类能力任务，用原生状态评分完成率TC与进度TP。GSH允许agent主动选择观察时机，在持久工作区保存记忆并进行上下文交接。与naive循环和VISTA对比时匹配任务、动作/游戏时间/墙钟预算；推理时游戏暂停。",
+        "experiments": "表4比较12个模型，每任务3次尝试，按游戏等权汇总。Claude-opus-5.5使用GSH时TC由35.0%升至53.7%，TP39.8→57.4。表7去掉自主记忆后，其组合执行TP47.5→29.6。表6相对VISTA各维度输出tokens/动作降30.1%–84.3%，但不是总token或总运行成本下降比例。",
+        "insight": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "limitations": "结果基于固定初始状态，三次尝试主要反映策略采样差异；不代表随机重启或真实连续时钟下性能。TC/TP按游戏等权，不能当作130题直接合并的成功比例。部分GUI模型在GSH下降，不能宣称harness普遍提升；成本指标不含输入token、总耗时和货币支出。 作者结果未独立复现。",
+        "card_summary": "九款现代游戏、130项任务检验长程视觉执行，并拆解主动观察与agent自主管理记忆的作用。",
+        "abstract_zh": "GameStation将现代游戏中的空间推理、策略规划、组合执行与控制纳入长程视觉agent评测。GSH通过主动观察及可持续记忆支持数百至数千次交互，并与既有harness进行匹配预算比较。结果显示harness选择显著改变能力和输出开销，同时不同模型并非一致受益。",
+        "research_help": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "full_summary": "动机：短回合、符号观察及固定循环难以评估持续多模态决策；单看最终输赢也掩盖agent的部分进展、控制问题和长期知识丢失。\n方法：GameStation提供四类能力任务，用原生状态评分完成率TC与进度TP。GSH允许agent主动选择观察时机，在持久工作区保存记忆并进行上下文交接。与naive循环和VISTA对比时匹配任务、动作/游戏时间/墙钟预算；推理时游戏暂停。\n实验：表4比较12个模型，每任务3次尝试，按游戏等权汇总。Claude-opus-5.5使用GSH时TC由35.0%升至53.7%，TP39.8→57.4。表7去掉自主记忆后，其组合执行TP47.5→29.6。表6相对VISTA各维度输出tokens/动作降30.1%–84.3%，但不是总token或总运行成本下降比例。\nInsight：长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。\n局限：结果基于固定初始状态，三次尝试主要反映策略采样差异；不代表随机重启或真实连续时钟下性能。TC/TP按游戏等权，不能当作130题直接合并的成功比例。部分GUI模型在GSH下降，不能宣称harness普遍提升；成本指标不含输入token、总耗时和货币支出。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "长程评估应把模型决策、动作粒度、观察与记忆harness一起控制；细粒度进度和部分失败轨迹能揭示完成率无法区分的认知或接口瓶颈。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§3/4、表2/3/4：任务构建、预算、TC/TP与三次尝试",
+          "§5.3–5.5、表6/7：输出成本定义、VISTA比较与机制消融"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.06161v1",
+      "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+      "summary": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL$_{min}$ to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL$_{min}$, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL$_{min}$ and 34.7% BAL$_{max}$, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL$_{min}$ and 30.9% BAL$_{max}$, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
+      "url": "https://arxiv.org/abs/2612.06161v1",
+      "authors": [
+        "Jonathan Liu",
+        "Alex L. Zhang",
+        "Seth Karten"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 86,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "reason": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Jonathan Liu",
+          "Alex L. Zhang",
+          "Seth Karten"
+        ],
+        "affiliations": "Princeton University；Prime Intellect；MIT",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.06161v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "summary": "动机：NetHack的持久失败、部分可观察性和旧接口共同阻碍长程agent研究；引擎不能方便恢复状态，也难以区分规划失败、控制成本与评测指标偏差。\n方法：NetHack+重构可变游戏状态，支持17项难度设置、检查点恢复和多种动作接口。BALmin取深度/经验两个人类进度映射的较小值。PAE保存游戏及上下文检查点，由orchestrator选择恢复位置并追加高层计划；不恢复RNG流，限制跨尝试信息传递。\n实验：引擎在每线程64局条件下吞吐为NLE的2.1倍。表3/7中GLM-5.2的全视野30次PAE在7个seed上BALmin11.38%，单次1.32%；相同尝试次数的best@k对照在共同seed上低1.6–2.8倍。迷雾配置为6.03%。这些是进度指标，非通关成功率。\nInsight：恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。\n局限：PAE需要环境可回退，多次尝试不能与单命人类或排行榜条目作等预算能力比较。主30次全视野PAE为7个seed，best@30主表仅3个，直接看两行均值会混淆seed集合。BALmin使用人类数据派生映射，不是agent校准的获胜概率；额外尝试也增加LLM成本。 作者结果未独立复现。",
+        "highlights": [
+          "为NetHack加入可恢复状态和可调难度，用检查点搜索研究长程探索与失败后的重新规划。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：PAE需要环境可回退，多次尝试不能与单命人类或排行榜条目作等预算能力比较。主30次全视野PAE为7个seed，best@30主表仅3个，直接看两行均值会混淆seed集合。BALmin使用人类数据派生映射，不是agent校准的获胜概率；额外尝试也增加LLM成本。 作者结果未独立复现。"
+        ],
+        "motivation": "NetHack的持久失败、部分可观察性和旧接口共同阻碍长程agent研究；引擎不能方便恢复状态，也难以区分规划失败、控制成本与评测指标偏差。",
+        "method": "NetHack+重构可变游戏状态，支持17项难度设置、检查点恢复和多种动作接口。BALmin取深度/经验两个人类进度映射的较小值。PAE保存游戏及上下文检查点，由orchestrator选择恢复位置并追加高层计划；不恢复RNG流，限制跨尝试信息传递。",
+        "experiments": "引擎在每线程64局条件下吞吐为NLE的2.1倍。表3/7中GLM-5.2的全视野30次PAE在7个seed上BALmin11.38%，单次1.32%；相同尝试次数的best@k对照在共同seed上低1.6–2.8倍。迷雾配置为6.03%。这些是进度指标，非通关成功率。",
+        "research_help": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "recommendation": {
+          "score": 86,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+          "reason": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "abstract_zh": "NetHack+提供可配置且可保存恢复的长程游戏研究环境，并改用平衡深度与经验的进度指标。基于检查点的PAE搜索比独立重试更有效地利用探索成果。收益依赖多次尝试与可恢复状态，不应解读为单次自主通关或通用在线RL结果。",
+        "full_summary": "动机：NetHack的持久失败、部分可观察性和旧接口共同阻碍长程agent研究；引擎不能方便恢复状态，也难以区分规划失败、控制成本与评测指标偏差。\n方法：NetHack+重构可变游戏状态，支持17项难度设置、检查点恢复和多种动作接口。BALmin取深度/经验两个人类进度映射的较小值。PAE保存游戏及上下文检查点，由orchestrator选择恢复位置并追加高层计划；不恢复RNG流，限制跨尝试信息传递。\n实验：引擎在每线程64局条件下吞吐为NLE的2.1倍。表3/7中GLM-5.2的全视野30次PAE在7个seed上BALmin11.38%，单次1.32%；相同尝试次数的best@k对照在共同seed上低1.6–2.8倍。迷雾配置为6.03%。这些是进度指标，非通关成功率。\nInsight：恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。\n局限：PAE需要环境可回退，多次尝试不能与单命人类或排行榜条目作等预算能力比较。主30次全视野PAE为7个seed，best@30主表仅3个，直接看两行均值会混淆seed集合。BALmin使用人类数据派生映射，不是agent校准的获胜概率；额外尝试也增加LLM成本。 作者结果未独立复现。",
+        "card_summary": "为NetHack加入可恢复状态和可调难度，用检查点搜索研究长程探索与失败后的重新规划。"
+      },
+      "analysis": {
+        "motivation": "NetHack的持久失败、部分可观察性和旧接口共同阻碍长程agent研究；引擎不能方便恢复状态，也难以区分规划失败、控制成本与评测指标偏差。",
+        "method": "NetHack+重构可变游戏状态，支持17项难度设置、检查点恢复和多种动作接口。BALmin取深度/经验两个人类进度映射的较小值。PAE保存游戏及上下文检查点，由orchestrator选择恢复位置并追加高层计划；不恢复RNG流，限制跨尝试信息传递。",
+        "experiments": "引擎在每线程64局条件下吞吐为NLE的2.1倍。表3/7中GLM-5.2的全视野30次PAE在7个seed上BALmin11.38%，单次1.32%；相同尝试次数的best@k对照在共同seed上低1.6–2.8倍。迷雾配置为6.03%。这些是进度指标，非通关成功率。",
+        "insight": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "limitations": "PAE需要环境可回退，多次尝试不能与单命人类或排行榜条目作等预算能力比较。主30次全视野PAE为7个seed，best@30主表仅3个，直接看两行均值会混淆seed集合。BALmin使用人类数据派生映射，不是agent校准的获胜概率；额外尝试也增加LLM成本。 作者结果未独立复现。",
+        "card_summary": "为NetHack加入可恢复状态和可调难度，用检查点搜索研究长程探索与失败后的重新规划。",
+        "abstract_zh": "NetHack+提供可配置且可保存恢复的长程游戏研究环境，并改用平衡深度与经验的进度指标。基于检查点的PAE搜索比独立重试更有效地利用探索成果。收益依赖多次尝试与可恢复状态，不应解读为单次自主通关或通用在线RL结果。",
+        "research_help": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "full_summary": "动机：NetHack的持久失败、部分可观察性和旧接口共同阻碍长程agent研究；引擎不能方便恢复状态，也难以区分规划失败、控制成本与评测指标偏差。\n方法：NetHack+重构可变游戏状态，支持17项难度设置、检查点恢复和多种动作接口。BALmin取深度/经验两个人类进度映射的较小值。PAE保存游戏及上下文检查点，由orchestrator选择恢复位置并追加高层计划；不恢复RNG流，限制跨尝试信息传递。\n实验：引擎在每线程64局条件下吞吐为NLE的2.1倍。表3/7中GLM-5.2的全视野30次PAE在7个seed上BALmin11.38%，单次1.32%；相同尝试次数的best@k对照在共同seed上低1.6–2.8倍。迷雾配置为6.03%。这些是进度指标，非通关成功率。\nInsight：恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。\n局限：PAE需要环境可回退，多次尝试不能与单命人类或排行榜条目作等预算能力比较。主30次全视野PAE为7个seed，best@30主表仅3个，直接看两行均值会混淆seed集合。BALmin使用人类数据派生映射，不是agent校准的获胜概率；额外尝试也增加LLM成本。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "恢复状态可将昂贵的长轨迹探索拆成可继续改进的分支，但必须明确回退权限、记忆共享和尝试预算。平衡的中间进度指标也会改变对某项harness改进是否有效的判断。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§3/4、表1/2：引擎、BALmin与检查点上下文/RNG规则",
+          "表3/7、§5.3：PAE、多次预算、seed范围与best@k对照"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.04978v1",
+      "title": "Agent Memory Scaling Laws for Verified Trainium Kernel Generation",
+      "summary": "Coding agents, while powerful, exhibit the tendency to produce voluminous code artifacts that lead to a lack of trust and reliability. Formal verification methods mitigate this by enforcing that the agent's code satisfy a set of predetermined \"contracts\", where the code must pass a proof-of-correctness check to be admissible. In the limit, any language model with full support will produce a verified solution given unbounded time. Thus, time-to-solution is the principal metric that distinguishes the quality of agents in the verified setting. We study how this search cost, measured in output tokens, scales with the size of an in-context curriculum and depends on its composition. Our testbed is iterative Trainium kernel generation, using a formal verifier on Rust representations and fixed acceptance checks. Across held-out targets, task-relevant curricula exhibit an approximate power law between curriculum size and log-speedup over the measured range, and outperform generic verified code. According to the theory of stochastic dynamical systems, the power-law exponent provides an empirical estimate of the growth rate of algorithmic mutual information between curriculum and target task as the curriculum grows. Curated curricula reach about a 2.9x output-token speedup over no curriculum; the lowest measured solve cost is 52% lower, including curriculum prefill. To select examples before running the search, we evaluate a score based on how they change the likelihood of the unfinished target program, which strongly predicts downstream speedup. Curriculum also improves solve rates for weaker agents and yields faster executable kernels at a fixed search budget.",
+      "url": "https://arxiv.org/abs/2612.04978v1",
+      "authors": [
+        "Simran Kaur",
+        "Evan Becker",
+        "Benjamin Bowman",
+        "Aditya Golatkar",
+        "Alessandro Achille",
+        "Wei Xia",
+        "Stefano Soatto"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI",
+        "stat.ML"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 84,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "reason": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Simran Kaur",
+          "Evan Becker",
+          "Benjamin Bowman",
+          "Aditya Golatkar",
+          "Alessandro Achille",
+          "Wei Xia",
+          "Stefano Soatto"
+        ],
+        "affiliations": "AWS Agentic AI；Princeton University",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.04978v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "summary": "动机：当候选代码必须通过固定规格验证时，关键不只是最终能否成功，还包括达到首个可接受解需要多少搜索；增加上下文也可能因预填充成本而得不偿失。\n方法：AutoHelix反复生成Rust/Verus内核与证明，在固定验收下比较来自18个训练内核的随机、teacher策展及无关Rust课程。用GLM参考模型衡量课程对尚未实现的目标规格文本的似然提升，称为spec lift；课程在求解前固定，无在线记忆更新或模型训练。\n实验：四个保留目标，每目标/条件10条独立轨迹、最多两次agent迭代。Opus4.6的teacher课程最佳约2.9倍输出token搜索加速，含预填充的最优求解美元成本降低52%；拟合指数teacher0.41、随机内核0.26。spec lift与速度收益相关r=0.95，但只是所测条件上的相关。\nInsight：对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。\n局限：仅四个测试内核、约60K上下文范围，幂律是有条件的经验拟合，不是通用记忆定律。验证保证Rust抽象模型，不证明硬件浮点执行；验收还有额外检查。2.9倍是输出token代理而非墙钟加速，52%不自动包含上游课程构建全部成本。无基线成功的弱模型目标无法直接定义speedup。 作者结果未独立复现。",
+        "highlights": [
+          "在可验证内核生成循环中测量上下文课程如何降低搜索成本，并用spec lift在求解前选择有用记忆。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：仅四个测试内核、约60K上下文范围，幂律是有条件的经验拟合，不是通用记忆定律。验证保证Rust抽象模型，不证明硬件浮点执行；验收还有额外检查。2.9倍是输出token代理而非墙钟加速，52%不自动包含上游课程构建全部成本。无基线成功的弱模型目标无法直接定义speedup。 作者结果未独立复现。"
+        ],
+        "motivation": "当候选代码必须通过固定规格验证时，关键不只是最终能否成功，还包括达到首个可接受解需要多少搜索；增加上下文也可能因预填充成本而得不偿失。",
+        "method": "AutoHelix反复生成Rust/Verus内核与证明，在固定验收下比较来自18个训练内核的随机、teacher策展及无关Rust课程。用GLM参考模型衡量课程对尚未实现的目标规格文本的似然提升，称为spec lift；课程在求解前固定，无在线记忆更新或模型训练。",
+        "experiments": "四个保留目标，每目标/条件10条独立轨迹、最多两次agent迭代。Opus4.6的teacher课程最佳约2.9倍输出token搜索加速，含预填充的最优求解美元成本降低52%；拟合指数teacher0.41、随机内核0.26。spec lift与速度收益相关r=0.95，但只是所测条件上的相关。",
+        "research_help": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "recommendation": {
+          "score": 84,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+          "reason": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "abstract_zh": "论文用固定验收的Trainium内核生成研究agent上下文记忆的搜索收益。领域相关课程优于无关代码，teacher选择进一步提升效率，目标规格似然也可用于离线选例。作者在有限目标和预算内观察到近似幂律，但不能把该拟合推广为任意长期agent的规模规律。",
+        "full_summary": "动机：当候选代码必须通过固定规格验证时，关键不只是最终能否成功，还包括达到首个可接受解需要多少搜索；增加上下文也可能因预填充成本而得不偿失。\n方法：AutoHelix反复生成Rust/Verus内核与证明，在固定验收下比较来自18个训练内核的随机、teacher策展及无关Rust课程。用GLM参考模型衡量课程对尚未实现的目标规格文本的似然提升，称为spec lift；课程在求解前固定，无在线记忆更新或模型训练。\n实验：四个保留目标，每目标/条件10条独立轨迹、最多两次agent迭代。Opus4.6的teacher课程最佳约2.9倍输出token搜索加速，含预填充的最优求解美元成本降低52%；拟合指数teacher0.41、随机内核0.26。spec lift与速度收益相关r=0.95，但只是所测条件上的相关。\nInsight：对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。\n局限：仅四个测试内核、约60K上下文范围，幂律是有条件的经验拟合，不是通用记忆定律。验证保证Rust抽象模型，不证明硬件浮点执行；验收还有额外检查。2.9倍是输出token代理而非墙钟加速，52%不自动包含上游课程构建全部成本。无基线成功的弱模型目标无法直接定义speedup。 作者结果未独立复现。",
+        "card_summary": "在可验证内核生成循环中测量上下文课程如何降低搜索成本，并用spec lift在求解前选择有用记忆。"
+      },
+      "analysis": {
+        "motivation": "当候选代码必须通过固定规格验证时，关键不只是最终能否成功，还包括达到首个可接受解需要多少搜索；增加上下文也可能因预填充成本而得不偿失。",
+        "method": "AutoHelix反复生成Rust/Verus内核与证明，在固定验收下比较来自18个训练内核的随机、teacher策展及无关Rust课程。用GLM参考模型衡量课程对尚未实现的目标规格文本的似然提升，称为spec lift；课程在求解前固定，无在线记忆更新或模型训练。",
+        "experiments": "四个保留目标，每目标/条件10条独立轨迹、最多两次agent迭代。Opus4.6的teacher课程最佳约2.9倍输出token搜索加速，含预填充的最优求解美元成本降低52%；拟合指数teacher0.41、随机内核0.26。spec lift与速度收益相关r=0.95，但只是所测条件上的相关。",
+        "insight": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "limitations": "仅四个测试内核、约60K上下文范围，幂律是有条件的经验拟合，不是通用记忆定律。验证保证Rust抽象模型，不证明硬件浮点执行；验收还有额外检查。2.9倍是输出token代理而非墙钟加速，52%不自动包含上游课程构建全部成本。无基线成功的弱模型目标无法直接定义speedup。 作者结果未独立复现。",
+        "card_summary": "在可验证内核生成循环中测量上下文课程如何降低搜索成本，并用spec lift在求解前选择有用记忆。",
+        "abstract_zh": "论文用固定验收的Trainium内核生成研究agent上下文记忆的搜索收益。领域相关课程优于无关代码，teacher选择进一步提升效率，目标规格似然也可用于离线选例。作者在有限目标和预算内观察到近似幂律，但不能把该拟合推广为任意长期agent的规模规律。",
+        "research_help": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "full_summary": "动机：当候选代码必须通过固定规格验证时，关键不只是最终能否成功，还包括达到首个可接受解需要多少搜索；增加上下文也可能因预填充成本而得不偿失。\n方法：AutoHelix反复生成Rust/Verus内核与证明，在固定验收下比较来自18个训练内核的随机、teacher策展及无关Rust课程。用GLM参考模型衡量课程对尚未实现的目标规格文本的似然提升，称为spec lift；课程在求解前固定，无在线记忆更新或模型训练。\n实验：四个保留目标，每目标/条件10条独立轨迹、最多两次agent迭代。Opus4.6的teacher课程最佳约2.9倍输出token搜索加速，含预填充的最优求解美元成本降低52%；拟合指数teacher0.41、随机内核0.26。spec lift与速度收益相关r=0.95，但只是所测条件上的相关。\nInsight：对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。\n局限：仅四个测试内核、约60K上下文范围，幂律是有条件的经验拟合，不是通用记忆定律。验证保证Rust抽象模型，不证明硬件浮点执行；验收还有额外检查。2.9倍是输出token代理而非墙钟加速，52%不自动包含上游课程构建全部成本。无基线成功的弱模型目标无法直接定义speedup。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "对记忆的价值可直接衡量其减少多少到达可验证解的搜索，而非只看检索相关性。既要选对可迁移内容，也要找到预填充成本与搜索节约之间的最佳上下文预算。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§2、表1、附录D：18/4内核划分、固定课程及验收边界",
+          "图1/3/4、§3.1–3.4：token/美元成本、幂律与spec lift"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.06285v1",
+      "title": "FireAnt: Efficient on-device agentic phone control",
+      "summary": "Most work on autonomous phone control treats efficiency as a question of agent design alone: shrink or speed up the policy while leaving the environment it acts in - almost always a real, GUI-first application, driven through screenshots and a vision-language backbone - untouched. This default is not incidental: public benchmarks that control include the controlling of real apps don't offer workarounds when those apps only expose GUI as interfacing option. As a result, the strongest available agents for that interface are large vision-language models (LVMs). Attempts at increasing system efficiency start from LVMs as starting point, rather than as a property of the system as a whole. We argue efficiency is instead an end-to-end property of the environment and the agent together, and should be designed for jointly from the outset. We instantiate this view with an API-first framework for agentic phone control, called FireAnt: target applications are mocked as lightweight FastAPI servers rather than full GUI stacks, giving a cheap, scalable substrate for data generation and training; the agent plans and acts exclusively over these structured APIs, never over pixels; and a Portable Action Layer reconciles the interface differences between this mocked training-time environment and the real, on-device target environment, so the same policy deploys to either without retraining. Our harness is also flexible and enables different common agentic functionalities (like context management or safety). Training with the mock environments and the Portable Action Layer, the resulting policy Pareto-dominates the GUI-grounded and frontier general-purpose baselines in success rate versus efficiency on both MobileWorld and MobileGym++, and we show it enables efficient control of real phone applications under the memory and latency constraints of on-device deployment.",
+      "url": "https://arxiv.org/abs/2612.06285v1",
+      "authors": [
+        "Amir Jalalirad",
+        "Tribhuvanesh Orekondy",
+        "Aleix Torres-Camps",
+        "Alex Batlle Casellas",
+        "Aleksandr Ermolov",
+        "Arnau Padres Masdemont",
+        "Motasem Alfarra",
+        "Dharmesh Tailor",
+        "Corrado Rainone",
+        "Davide Belli",
+        "Suparna S Nair",
+        "Christos Louizos",
+        "Jordi Ros-Giralt",
+        "Ork de Rooij",
+        "Arash Behboodi",
+        "Bence Major"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "https://qualcomm-ai-research.github.io/device-api-agent/",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 82,
+        "level": "高",
+        "label": "值得精读",
+        "water_risk": "中",
+        "value_judgement": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "reason": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Amir Jalalirad",
+          "Tribhuvanesh Orekondy",
+          "Aleix Torres-Camps",
+          "Alex Batlle Casellas",
+          "Aleksandr Ermolov",
+          "Arnau Padres Masdemont",
+          "Motasem Alfarra",
+          "Dharmesh Tailor",
+          "Corrado Rainone",
+          "Davide Belli",
+          "Suparna S Nair",
+          "Christos Louizos",
+          "Jordi Ros-Giralt",
+          "Ork de Rooij",
+          "Arash Behboodi",
+          "Bence Major"
+        ],
+        "affiliations": "Qualcomm AI Research",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.06285v1",
+        "project_url": "https://qualcomm-ai-research.github.io/device-api-agent/",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "summary": "动机：只压缩视觉策略会保留截图理解、GUI交互和长上下文的成本；手机agent效率也取决于环境是否提供稳定、可检查的动作接口。\n方法：FireAnt以应用规格和schema构建FastAPI模拟环境，合成跨应用任务、状态与专家轨迹。用SFT及on-policy distillation训练Qwen小模型，Portable Action Layer统一模拟与设备调用契约，支持工具发现与schema内化。策略执行结构化API，不读取像素。\n实验：表1的MobileWorld中4B FireAnt在API可做的101题达47.5%，均值748输出tokens、10.4轮；GUI基线覆盖117题，表1最强专有GUI为67.5%，不能声称成功率全面领先。AppVerse表3中4B由29.7%升至OPD+schema内化的80.2%。MobileGym/++筛选251/256及180/215题后做同题接口比较。\nInsight：动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。\n局限：纯API无法完成未暴露信息的视觉任务，也不处理用户中途澄清或纠正，不能称为多轮用户交互系统。MobileWorld总体表接口覆盖不同，Pareto结论须限定配对范围和效率指标。主要训练是SFT/OPD而非agentic RL；真实设备支持仍依赖适配层、应用及权限，不能直接推广为任意手机应用控制。 作者结果未独立复现。",
+        "highlights": [
+          "联合设计结构化应用接口、模拟训练环境和小模型策略，以更少动作完成手机多步任务。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：纯API无法完成未暴露信息的视觉任务，也不处理用户中途澄清或纠正，不能称为多轮用户交互系统。MobileWorld总体表接口覆盖不同，Pareto结论须限定配对范围和效率指标。主要训练是SFT/OPD而非agentic RL；真实设备支持仍依赖适配层、应用及权限，不能直接推广为任意手机应用控制。 作者结果未独立复现。"
+        ],
+        "motivation": "只压缩视觉策略会保留截图理解、GUI交互和长上下文的成本；手机agent效率也取决于环境是否提供稳定、可检查的动作接口。",
+        "method": "FireAnt以应用规格和schema构建FastAPI模拟环境，合成跨应用任务、状态与专家轨迹。用SFT及on-policy distillation训练Qwen小模型，Portable Action Layer统一模拟与设备调用契约，支持工具发现与schema内化。策略执行结构化API，不读取像素。",
+        "experiments": "表1的MobileWorld中4B FireAnt在API可做的101题达47.5%，均值748输出tokens、10.4轮；GUI基线覆盖117题，表1最强专有GUI为67.5%，不能声称成功率全面领先。AppVerse表3中4B由29.7%升至OPD+schema内化的80.2%。MobileGym/++筛选251/256及180/215题后做同题接口比较。",
+        "research_help": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "recommendation": {
+          "score": 82,
+          "level": "高",
+          "label": "值得精读",
+          "water_risk": "中",
+          "value_judgement": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+          "reason": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "abstract_zh": "FireAnt将手机应用建模为轻量结构化服务，以便生成训练数据并运行小模型多步策略。统一动作层使同一策略连接模拟与设备环境，实验证明接口与训练联合优化可改善效率。证据边界是API覆盖的任务和应用，不等同于通用GUI控制或持续用户对话。",
+        "full_summary": "动机：只压缩视觉策略会保留截图理解、GUI交互和长上下文的成本；手机agent效率也取决于环境是否提供稳定、可检查的动作接口。\n方法：FireAnt以应用规格和schema构建FastAPI模拟环境，合成跨应用任务、状态与专家轨迹。用SFT及on-policy distillation训练Qwen小模型，Portable Action Layer统一模拟与设备调用契约，支持工具发现与schema内化。策略执行结构化API，不读取像素。\n实验：表1的MobileWorld中4B FireAnt在API可做的101题达47.5%，均值748输出tokens、10.4轮；GUI基线覆盖117题，表1最强专有GUI为67.5%，不能声称成功率全面领先。AppVerse表3中4B由29.7%升至OPD+schema内化的80.2%。MobileGym/++筛选251/256及180/215题后做同题接口比较。\nInsight：动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。\n局限：纯API无法完成未暴露信息的视觉任务，也不处理用户中途澄清或纠正，不能称为多轮用户交互系统。MobileWorld总体表接口覆盖不同，Pareto结论须限定配对范围和效率指标。主要训练是SFT/OPD而非agentic RL；真实设备支持仍依赖适配层、应用及权限，不能直接推广为任意手机应用控制。 作者结果未独立复现。",
+        "card_summary": "联合设计结构化应用接口、模拟训练环境和小模型策略，以更少动作完成手机多步任务。"
+      },
+      "analysis": {
+        "motivation": "只压缩视觉策略会保留截图理解、GUI交互和长上下文的成本；手机agent效率也取决于环境是否提供稳定、可检查的动作接口。",
+        "method": "FireAnt以应用规格和schema构建FastAPI模拟环境，合成跨应用任务、状态与专家轨迹。用SFT及on-policy distillation训练Qwen小模型，Portable Action Layer统一模拟与设备调用契约，支持工具发现与schema内化。策略执行结构化API，不读取像素。",
+        "experiments": "表1的MobileWorld中4B FireAnt在API可做的101题达47.5%，均值748输出tokens、10.4轮；GUI基线覆盖117题，表1最强专有GUI为67.5%，不能声称成功率全面领先。AppVerse表3中4B由29.7%升至OPD+schema内化的80.2%。MobileGym/++筛选251/256及180/215题后做同题接口比较。",
+        "insight": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "limitations": "纯API无法完成未暴露信息的视觉任务，也不处理用户中途澄清或纠正，不能称为多轮用户交互系统。MobileWorld总体表接口覆盖不同，Pareto结论须限定配对范围和效率指标。主要训练是SFT/OPD而非agentic RL；真实设备支持仍依赖适配层、应用及权限，不能直接推广为任意手机应用控制。 作者结果未独立复现。",
+        "card_summary": "联合设计结构化应用接口、模拟训练环境和小模型策略，以更少动作完成手机多步任务。",
+        "abstract_zh": "FireAnt将手机应用建模为轻量结构化服务，以便生成训练数据并运行小模型多步策略。统一动作层使同一策略连接模拟与设备环境，实验证明接口与训练联合优化可改善效率。证据边界是API覆盖的任务和应用，不等同于通用GUI控制或持续用户对话。",
+        "research_help": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "full_summary": "动机：只压缩视觉策略会保留截图理解、GUI交互和长上下文的成本；手机agent效率也取决于环境是否提供稳定、可检查的动作接口。\n方法：FireAnt以应用规格和schema构建FastAPI模拟环境，合成跨应用任务、状态与专家轨迹。用SFT及on-policy distillation训练Qwen小模型，Portable Action Layer统一模拟与设备调用契约，支持工具发现与schema内化。策略执行结构化API，不读取像素。\n实验：表1的MobileWorld中4B FireAnt在API可做的101题达47.5%，均值748输出tokens、10.4轮；GUI基线覆盖117题，表1最强专有GUI为67.5%，不能声称成功率全面领先。AppVerse表3中4B由29.7%升至OPD+schema内化的80.2%。MobileGym/++筛选251/256及180/215题后做同题接口比较。\nInsight：动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。\n局限：纯API无法完成未暴露信息的视觉任务，也不处理用户中途澄清或纠正，不能称为多轮用户交互系统。MobileWorld总体表接口覆盖不同，Pareto结论须限定配对范围和效率指标。主要训练是SFT/OPD而非agentic RL；真实设备支持仍依赖适配层、应用及权限，不能直接推广为任意手机应用控制。 作者结果未独立复现。",
+        "recommendation_level": "高",
+        "water_risk": "中",
+        "value_label": "值得精读",
+        "value_reason": "动作表示和环境接口是agent效率的重要干预点；研究多步策略时，应同时计入接口建设成本，并用同任务/初态的API与GUI对照分离接口收益和训练收益。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§4–7：模拟应用、Portable Action Layer、SFT/OPD与设备部署",
+          "§8、表1/2/3、Limitations：任务覆盖、配对协议及无多轮用户交互"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.05593v1",
+      "title": "PvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI",
+      "summary": "Agentic Artificial Intelligence (AI) has shifted from text generators to autonomous systems that can run unsupervised; calling external tools to retrieve information and executing tasks to achieve user-defined goals. While bringing unprecedented automation, they also introduce new security risks. Current defence approaches are insufficient against tool poisoning in the agent's planning phase, which derives a tool/task execution plan: Simple filters (e.g., regular expressions) miss context, agent isolation patterns trust metadata during plan creation, and attack detection methods need access to model weights. To improve the detection of tool poisoning attacks, this work introduces the first contextual anomaly detection approach for agentic AI planning by building on the Plan-then-Execute (Plan-and-Act) pattern, which separates task planning from its step-by-step execution. We first operationalise user intent using sentence embeddings and k-NN clustering, allowing the contextualisation of user prompts and execution plans. We then evaluate multiple features to quantify tool-name semantics, tool relevance, coherence, and tool frequency in agentic planning. We create a dataset of tool plans with anomalies by building on existing benchmarks and grafting attacks based on the MITRE ATLAS framework. After testing multiple candidate detectors, our selected approach achieves 91.7% True Positive Rate (TPR) at 5.1% False Positive Rate (FPR) with robust generalisation even to new prompts. This shows its viability for detecting tool poisoning in an Agentic AI environment and introduces an architecture that can serve as a foundation for more secure agentic systems.",
+      "url": "https://arxiv.org/abs/2612.05593v1",
+      "authors": [
+        "Max de Leeuw",
+        "Cristoffer Leite",
+        "Indika Kumara"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.CR",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 78,
+        "level": "中",
+        "label": "专题参考",
+        "water_risk": "中",
+        "value_judgement": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "reason": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": false,
+          "longHorizon": false,
+          "memory": false,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Max de Leeuw",
+          "Cristoffer Leite",
+          "Indika Kumara"
+        ],
+        "affiliations": "Tilburg University；Eindhoven University of Technology；Jheronimus Academy of Data Science",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.05593v1",
+        "project_url": "",
+        "repo_url": "",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "summary": "动机：工具描述投毒能在执行前污染规划，单纯检查工具是否获准不能判断该工具是否符合当前目标；需要结合用户意图检查计划。\n方法：PvP将计划表示为工具调用图，用query embedding检索20个正常计划作为参考，提取工具身份、意图关联、连贯性与频次等八个相对特征。以正常数据训练LOF等检测器，用保留正常计划校准阈值，在执行前为计划分流评审。\n实验：5,656正常计划训练、1,887校准；对3,130条人工嫁接攻击，LOF的TPR91.7%、FPR5.1%，AUC0.963。单工具攻击TPR76.4%，复杂攻击99.7%。另745条新意图攻击TPR91.8%；正常新意图的误报也上升。按1%攻击基率计算，精确率仅15.4%。\nInsight：规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。\n局限：评测是合成正常计划上的攻击节点嫁接，不是端到端真实工具描述投毒或执行成功率。主要拆分是相同任务意图的不同措辞，新意图也来自相同合成管线。未验证能适应检测器的攻击，参数/语义伪装仍可能逃逸；无同协议完整安全系统对照。适合规划检查研究，不能称为长程规划或agentic RL性能改进。 作者结果未独立复现。",
+        "highlights": [
+          "按用户意图检索正常工具计划，在执行前检测异常工具组合；低攻击基率下仍有较多误报。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：评测是合成正常计划上的攻击节点嫁接，不是端到端真实工具描述投毒或执行成功率。主要拆分是相同任务意图的不同措辞，新意图也来自相同合成管线。未验证能适应检测器的攻击，参数/语义伪装仍可能逃逸；无同协议完整安全系统对照。适合规划检查研究，不能称为长程规划或agentic RL性能改进。 作者结果未独立复现。"
+        ],
+        "motivation": "工具描述投毒能在执行前污染规划，单纯检查工具是否获准不能判断该工具是否符合当前目标；需要结合用户意图检查计划。",
+        "method": "PvP将计划表示为工具调用图，用query embedding检索20个正常计划作为参考，提取工具身份、意图关联、连贯性与频次等八个相对特征。以正常数据训练LOF等检测器，用保留正常计划校准阈值，在执行前为计划分流评审。",
+        "experiments": "5,656正常计划训练、1,887校准；对3,130条人工嫁接攻击，LOF的TPR91.7%、FPR5.1%，AUC0.963。单工具攻击TPR76.4%，复杂攻击99.7%。另745条新意图攻击TPR91.8%；正常新意图的误报也上升。按1%攻击基率计算，精确率仅15.4%。",
+        "research_help": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "recommendation": {
+          "score": 78,
+          "level": "中",
+          "label": "专题参考",
+          "water_risk": "中",
+          "value_judgement": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+          "reason": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": false,
+            "longHorizon": false,
+            "memory": false,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "abstract_zh": "PvP在工具计划执行前，以用户意图条件化的正常计划分布检测异常。论文用合成工具图和节点嫁接评估多种检测器，并报告新措辞及新意图测试。它提供规划安全的诊断思路，但现实低攻击比例下应作为分流层，而非自动拒绝的充分依据。",
+        "full_summary": "动机：工具描述投毒能在执行前污染规划，单纯检查工具是否获准不能判断该工具是否符合当前目标；需要结合用户意图检查计划。\n方法：PvP将计划表示为工具调用图，用query embedding检索20个正常计划作为参考，提取工具身份、意图关联、连贯性与频次等八个相对特征。以正常数据训练LOF等检测器，用保留正常计划校准阈值，在执行前为计划分流评审。\n实验：5,656正常计划训练、1,887校准；对3,130条人工嫁接攻击，LOF的TPR91.7%、FPR5.1%，AUC0.963。单工具攻击TPR76.4%，复杂攻击99.7%。另745条新意图攻击TPR91.8%；正常新意图的误报也上升。按1%攻击基率计算，精确率仅15.4%。\nInsight：规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。\n局限：评测是合成正常计划上的攻击节点嫁接，不是端到端真实工具描述投毒或执行成功率。主要拆分是相同任务意图的不同措辞，新意图也来自相同合成管线。未验证能适应检测器的攻击，参数/语义伪装仍可能逃逸；无同协议完整安全系统对照。适合规划检查研究，不能称为长程规划或agentic RL性能改进。 作者结果未独立复现。",
+        "card_summary": "按用户意图检索正常工具计划，在执行前检测异常工具组合；低攻击基率下仍有较多误报。"
+      },
+      "analysis": {
+        "motivation": "工具描述投毒能在执行前污染规划，单纯检查工具是否获准不能判断该工具是否符合当前目标；需要结合用户意图检查计划。",
+        "method": "PvP将计划表示为工具调用图，用query embedding检索20个正常计划作为参考，提取工具身份、意图关联、连贯性与频次等八个相对特征。以正常数据训练LOF等检测器，用保留正常计划校准阈值，在执行前为计划分流评审。",
+        "experiments": "5,656正常计划训练、1,887校准；对3,130条人工嫁接攻击，LOF的TPR91.7%、FPR5.1%，AUC0.963。单工具攻击TPR76.4%，复杂攻击99.7%。另745条新意图攻击TPR91.8%；正常新意图的误报也上升。按1%攻击基率计算，精确率仅15.4%。",
+        "insight": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "limitations": "评测是合成正常计划上的攻击节点嫁接，不是端到端真实工具描述投毒或执行成功率。主要拆分是相同任务意图的不同措辞，新意图也来自相同合成管线。未验证能适应检测器的攻击，参数/语义伪装仍可能逃逸；无同协议完整安全系统对照。适合规划检查研究，不能称为长程规划或agentic RL性能改进。 作者结果未独立复现。",
+        "card_summary": "按用户意图检索正常工具计划，在执行前检测异常工具组合；低攻击基率下仍有较多误报。",
+        "abstract_zh": "PvP在工具计划执行前，以用户意图条件化的正常计划分布检测异常。论文用合成工具图和节点嫁接评估多种检测器，并报告新措辞及新意图测试。它提供规划安全的诊断思路，但现实低攻击比例下应作为分流层，而非自动拒绝的充分依据。",
+        "research_help": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "full_summary": "动机：工具描述投毒能在执行前污染规划，单纯检查工具是否获准不能判断该工具是否符合当前目标；需要结合用户意图检查计划。\n方法：PvP将计划表示为工具调用图，用query embedding检索20个正常计划作为参考，提取工具身份、意图关联、连贯性与频次等八个相对特征。以正常数据训练LOF等检测器，用保留正常计划校准阈值，在执行前为计划分流评审。\n实验：5,656正常计划训练、1,887校准；对3,130条人工嫁接攻击，LOF的TPR91.7%、FPR5.1%，AUC0.963。单工具攻击TPR76.4%，复杂攻击99.7%。另745条新意图攻击TPR91.8%；正常新意图的误报也上升。按1%攻击基率计算，精确率仅15.4%。\nInsight：规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。\n局限：评测是合成正常计划上的攻击节点嫁接，不是端到端真实工具描述投毒或执行成功率。主要拆分是相同任务意图的不同措辞，新意图也来自相同合成管线。未验证能适应检测器的攻击，参数/语义伪装仍可能逃逸；无同协议完整安全系统对照。适合规划检查研究，不能称为长程规划或agentic RL性能改进。 作者结果未独立复现。",
+        "recommendation_level": "中",
+        "water_risk": "中",
+        "value_label": "专题参考",
+        "value_reason": "规划安全需要比较动作与具体意图，而非只比较动作是否允许。但检测率高不等于告警可信；部署决策必须同时考虑攻击基率、误报及后续评审成本。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§3.4–3.6、§4.1：意图参考邻域、八特征与合成嫁接数据",
+          "表3/5/6/7/9：划分、检测/误报、基率精确率及新意图边界"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
+    {
+      "id": "2612.04831v1",
+      "title": "LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents",
+      "summary": "Long-horizon enterprise AI agents must preserve evolving facts, implicit preferences, and policy revisions across extended multi-session histories. Existing agent memory pipelines often invoke LLMs and dense embeddings at write time to extract facts or rewrite summaries, adding per-turn inference costs, endpoint coupling, and provenance loss. We present LongMemOS, a single-executable Rust deterministic memory operating system with a zero-LLM, zero-learned-embedding write path. Incoming turns are persisted offline in an encrypted, append-only local store split at 32 KiB UTF-8 boundaries, with server-assigned monotonic sequence numbers, SHA-256 verification, and an embedded lightweight graph index. Conflict tracking and multi-path retrieval are decoupled from writes via explicit supersedes chains and optional asynchronous consolidation. Using one frozen binary (SHA-256: 6fe5dc92...), we evaluate five public benchmarks across six sets (10,957 evaluations): 95.40% on LongMemEval-S (477/500), 92.40% on LongMemEval-M (462/500), 92.86% on LoCoMo Cat 1-4 (Cat 5: 65.02%), 71.22% pass on BEAM 1M/10M subsets (641/900; mean 65.24%), 75.92% mean (80.36% pass, 65.42% >= 0.9) on PersonaMem-v2 128k (5,000 items), and 75.92% micro-avg (66.96% four-cap pooled; 64.75% paper-grouped R@10; 63.64% R@5; 91.00% CR-SH; 10.00% CR-MH) on MemoryAgentBench (2,071 items). Frozen 6fe5dc92 reports 167 ms cold start, ~75 MB typical RSS, and ~195 MB peak on BEAM-10M (USD 0 write-time model fee); separate v2.1 tests measure 40.3 ms (Linux/WSL2) and 59.3 ms (Windows) cold starts. We release the 10,957-record sanitized audit kit, offline verifier, UAMP v0.2.0 spec, and failure diagnostics.",
+      "url": "https://arxiv.org/abs/2612.04831v1",
+      "authors": [
+        "Yi Wang"
+      ],
+      "report_date": "2026-12-05",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "primary_category": "cs.AI",
+      "categories": [
+        "cs.AI"
+      ],
+      "project_url": "",
+      "repo_url": "https://github.com/LongmemOS/longmemos-benchmarks",
+      "venue_status": "arXiv预印本；未确认录用",
+      "recommendation": {
+        "score": 82,
+        "level": "中",
+        "label": "专题参考",
+        "water_risk": "中",
+        "value_judgement": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "reason": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "signals": {
+          "agenticRl": false,
+          "multiTurn": true,
+          "longHorizon": true,
+          "memory": true,
+          "reliability": true,
+          "codeOrTool": true,
+          "experiments": true,
+          "survey": false
+        }
+      },
+      "brief": {
+        "authors": [
+          "Yi Wang"
+        ],
+        "affiliations": "Fidwell Technology (Dalian Fidwell Technology Co., Ltd.)",
+        "date": "2026-12-03",
+        "paper_url": "https://arxiv.org/abs/2612.04831v1",
+        "project_url": "",
+        "repo_url": "https://github.com/LongmemOS/longmemos-benchmarks",
+        "venue_status": "arXiv预印本；未确认录用",
+        "contribution": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "summary": "动机：每轮调用LLM抽取或改写记忆会增加费用、端点依赖和原始依据丢失风险；长期企业agent还需要处理事实修订、并发写入和访问边界。\n方法：LongMemOS以单Rust可执行程序维护加密append-only原文账本，按32 KiB UTF-8边界切分并分配单调序号；利用词法、结构图锚点、跨语言规则与时间邻域检索。显式supersedes版本链和可选异步整合独立于关键写入路径，支持字节范围哈希核对与权限预过滤。\n实验：同一冻结引擎的10,957条dataset–item评测中，LongMemEval-S/M为477/500、462/500；LoCoMo Cat1–4为92.86%，全类别86.61%。BEAM仅45段对话900题，pass71.22%、平均rubric65.24%。MemoryAgentBench微平均75.92%，按论文分组聚合64.75%，多跳冲突子集仅10%。\nInsight：长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。\n局限：零LLM写入不等于零系统成本：读取回答与评分仍用模型，且无统一协议重跑外部系统，无法建立严格排名。公开脱敏judgment可重算汇总，不等同于完整原始提示重放；引擎全链路独立复现未完成。10,957包含S/M复用同500题，不能称独立样本数；冷启动/内存数字来自不同构建与负载，不应混用。 作者结果未独立复现。",
+        "highlights": [
+          "把确定性原文写入与检索、版本更新分开，为长程记忆提供可追溯存储和逐项评测记录。",
+          "阅读来源：arXiv v1 PDF正文与实验表格",
+          "实验边界：零LLM写入不等于零系统成本：读取回答与评分仍用模型，且无统一协议重跑外部系统，无法建立严格排名。公开脱敏judgment可重算汇总，不等同于完整原始提示重放；引擎全链路独立复现未完成。10,957包含S/M复用同500题，不能称独立样本数；冷启动/内存数字来自不同构建与负载，不应混用。 作者结果未独立复现。"
+        ],
+        "motivation": "每轮调用LLM抽取或改写记忆会增加费用、端点依赖和原始依据丢失风险；长期企业agent还需要处理事实修订、并发写入和访问边界。",
+        "method": "LongMemOS以单Rust可执行程序维护加密append-only原文账本，按32 KiB UTF-8边界切分并分配单调序号；利用词法、结构图锚点、跨语言规则与时间邻域检索。显式supersedes版本链和可选异步整合独立于关键写入路径，支持字节范围哈希核对与权限预过滤。",
+        "experiments": "同一冻结引擎的10,957条dataset–item评测中，LongMemEval-S/M为477/500、462/500；LoCoMo Cat1–4为92.86%，全类别86.61%。BEAM仅45段对话900题，pass71.22%、平均rubric65.24%。MemoryAgentBench微平均75.92%，按论文分组聚合64.75%，多跳冲突子集仅10%。",
+        "research_help": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "recommendation": {
+          "score": 82,
+          "level": "中",
+          "label": "专题参考",
+          "water_risk": "中",
+          "value_judgement": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+          "reason": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+          "signals": {
+            "agenticRl": false,
+            "multiTurn": true,
+            "longHorizon": true,
+            "memory": true,
+            "reliability": true,
+            "codeOrTool": true,
+            "experiments": true,
+            "survey": false
+          }
+        },
+        "insight": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "abstract_zh": "LongMemOS以确定性原文存储和显式版本链处理长期agent记忆，将写入路径与检索和异步整合解耦。论文发布冻结引擎下多项基准的脱敏逐题结果及离线核验工具。结果有助于研究记忆审计与失败定位，但模型配置、指标聚合和可复现范围需逐项核对。",
+        "full_summary": "动机：每轮调用LLM抽取或改写记忆会增加费用、端点依赖和原始依据丢失风险；长期企业agent还需要处理事实修订、并发写入和访问边界。\n方法：LongMemOS以单Rust可执行程序维护加密append-only原文账本，按32 KiB UTF-8边界切分并分配单调序号；利用词法、结构图锚点、跨语言规则与时间邻域检索。显式supersedes版本链和可选异步整合独立于关键写入路径，支持字节范围哈希核对与权限预过滤。\n实验：同一冻结引擎的10,957条dataset–item评测中，LongMemEval-S/M为477/500、462/500；LoCoMo Cat1–4为92.86%，全类别86.61%。BEAM仅45段对话900题，pass71.22%、平均rubric65.24%。MemoryAgentBench微平均75.92%，按论文分组聚合64.75%，多跳冲突子集仅10%。\nInsight：长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。\n局限：零LLM写入不等于零系统成本：读取回答与评分仍用模型，且无统一协议重跑外部系统，无法建立严格排名。公开脱敏judgment可重算汇总，不等同于完整原始提示重放；引擎全链路独立复现未完成。10,957包含S/M复用同500题，不能称独立样本数；冷启动/内存数字来自不同构建与负载，不应混用。 作者结果未独立复现。",
+        "card_summary": "把确定性原文写入与检索、版本更新分开，为长程记忆提供可追溯存储和逐项评测记录。"
+      },
+      "analysis": {
+        "motivation": "每轮调用LLM抽取或改写记忆会增加费用、端点依赖和原始依据丢失风险；长期企业agent还需要处理事实修订、并发写入和访问边界。",
+        "method": "LongMemOS以单Rust可执行程序维护加密append-only原文账本，按32 KiB UTF-8边界切分并分配单调序号；利用词法、结构图锚点、跨语言规则与时间邻域检索。显式supersedes版本链和可选异步整合独立于关键写入路径，支持字节范围哈希核对与权限预过滤。",
+        "experiments": "同一冻结引擎的10,957条dataset–item评测中，LongMemEval-S/M为477/500、462/500；LoCoMo Cat1–4为92.86%，全类别86.61%。BEAM仅45段对话900题，pass71.22%、平均rubric65.24%。MemoryAgentBench微平均75.92%，按论文分组聚合64.75%，多跳冲突子集仅10%。",
+        "insight": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "limitations": "零LLM写入不等于零系统成本：读取回答与评分仍用模型，且无统一协议重跑外部系统，无法建立严格排名。公开脱敏judgment可重算汇总，不等同于完整原始提示重放；引擎全链路独立复现未完成。10,957包含S/M复用同500题，不能称独立样本数；冷启动/内存数字来自不同构建与负载，不应混用。 作者结果未独立复现。",
+        "card_summary": "把确定性原文写入与检索、版本更新分开，为长程记忆提供可追溯存储和逐项评测记录。",
+        "abstract_zh": "LongMemOS以确定性原文存储和显式版本链处理长期agent记忆，将写入路径与检索和异步整合解耦。论文发布冻结引擎下多项基准的脱敏逐题结果及离线核验工具。结果有助于研究记忆审计与失败定位，但模型配置、指标聚合和可复现范围需逐项核对。",
+        "research_help": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "full_summary": "动机：每轮调用LLM抽取或改写记忆会增加费用、端点依赖和原始依据丢失风险；长期企业agent还需要处理事实修订、并发写入和访问边界。\n方法：LongMemOS以单Rust可执行程序维护加密append-only原文账本，按32 KiB UTF-8边界切分并分配单调序号；利用词法、结构图锚点、跨语言规则与时间邻域检索。显式supersedes版本链和可选异步整合独立于关键写入路径，支持字节范围哈希核对与权限预过滤。\n实验：同一冻结引擎的10,957条dataset–item评测中，LongMemEval-S/M为477/500、462/500；LoCoMo Cat1–4为92.86%，全类别86.61%。BEAM仅45段对话900题，pass71.22%、平均rubric65.24%。MemoryAgentBench微平均75.92%，按论文分组聚合64.75%，多跳冲突子集仅10%。\nInsight：长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。\n局限：零LLM写入不等于零系统成本：读取回答与评分仍用模型，且无统一协议重跑外部系统，无法建立严格排名。公开脱敏judgment可重算汇总，不等同于完整原始提示重放；引擎全链路独立复现未完成。10,957包含S/M复用同500题，不能称独立样本数；冷启动/内存数字来自不同构建与负载，不应混用。 作者结果未独立复现。",
+        "recommendation_level": "中",
+        "water_risk": "中",
+        "value_label": "专题参考",
+        "value_reason": "长期记忆可以先保证原文、时序与版本可审计，再优化召回与推理；评测也应把存储完整性、证据可得性和回答正确性分开，不能凭失败切片直接断言某一模块是原因。",
+        "source_scope": "full_text",
+        "source_note": "直接核读arXiv v1 PDF正文并渲染核对实验表格；未独立复现实验。",
+        "source_evidence": [
+          "§2/3、表1：确定性写入、检索、版本链、reader/judge与审计边界",
+          "表2/4/5、§6：子集与指标口径、多跳失败及不同构建效率"
+        ],
+        "model": "Codex direct full-text review (nested gpt-6.1-sol reader unavailable)",
+        "updated_at": "2026-12-05T02:52:44.420028+00:00"
+      }
+    },
     {
       "id": "2612.03945v1",
       "title": "CALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models",
