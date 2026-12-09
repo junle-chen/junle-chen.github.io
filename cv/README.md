@@ -20,8 +20,8 @@ It uses only the Python standard library. Use `--source-only` to regenerate `.te
 files without a TeX installation. The ordinary site build uses the committed PDFs
 and does not require LaTeX.
 
-- English: `src/assets/cv/Junle_Chen_CV.pdf` (the existing URL remains valid).
-- Chinese: `src/assets/cv/Junle_Chen_CV_ZH.pdf`.
+- English: `src/assets/cv/en.pdf`.
+- Chinese: `src/assets/cv/zh.pdf`.
 - Template: `cv/template.tex`; generated editable sources: `cv/Junle_Chen_CV*.tex`.
 
 The topbar's 中文 / EN buttons switch the landing and About Me profile, navigation,

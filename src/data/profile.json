@@ -358,8 +358,8 @@
     }
   },
   "cv": {
-    "en": "assets/cv/Junle_Chen_CV.pdf?v=20261209-publications-v2",
-    "zh": "assets/cv/Junle_Chen_CV_ZH.pdf?v=20261209-publications-v2"
+    "en": "assets/cv/en.pdf",
+    "zh": "assets/cv/zh.pdf"
   },
   "links": {
     "website": "https://junle-chen.github.io",

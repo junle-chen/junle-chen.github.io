@@ -126,6 +126,7 @@ def main():
         if args.language != 'all' and language != args.language:
             continue
         source = ROOT / 'cv' / (name + '.tex')
+        public_pdf = output / f'{language}.pdf'
         source.write_text(render(data, language))
         if not args.source_only:
             engine = shutil.which('xelatex')
@@ -139,8 +140,10 @@ def main():
                 raise SystemExit('CV build failed; see ' + str(build / 'build-output.log'))
             if 'Missing character:' in result.stdout or 'Overfull' in result.stdout:
                 raise SystemExit('CV has missing glyphs or overflowing text; see ' + str(build / 'build-output.log'))
-            shutil.copyfile(build / (name + '.pdf'), output / (name + '.pdf'))
-        print(source.relative_to(ROOT) if args.source_only else (output / (name + '.pdf')).relative_to(ROOT))
+            shutil.copyfile(build / (name + '.pdf'), public_pdf)
+            # Keep previously shared download URLs current.
+            shutil.copyfile(public_pdf, output / (name + '.pdf'))
+        print(source.relative_to(ROOT) if args.source_only else public_pdf.relative_to(ROOT))
 
 
 if __name__ == '__main__':
