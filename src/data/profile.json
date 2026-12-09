@@ -214,6 +214,50 @@
       "pdf": "https://arxiv.org/pdf/2610.06105"
     },
     {
+      "title": "Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation",
+      "authors": "Yuqian Wu, Wei Chen, Zhengjun Huang, Junle Chen, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang",
+      "venue": "COLM 2026",
+      "href": "https://arxiv.org/abs/2604.11628",
+      "code": "https://github.com/yuqian2003/Nano-Memory",
+      "pdf": "https://arxiv.org/pdf/2604.11628"
+    },
+    {
+      "title": "UrbanFM: Scaling Urban Spatio-Temporal Foundation Models",
+      "authors": "Wei Chen, Yuqian Wu, Junle Chen, Xiaofang Zhou, and Yuxuan Liang",
+      "venue": "KDD 2026 Oral",
+      "href": "https://arxiv.org/abs/2602.20677",
+      "code": "https://github.com/Onedean/UrbanFM",
+      "pdf": "https://arxiv.org/pdf/2602.20677"
+    },
+    {
+      "title": "Adaptive Indexing for Coverage Queries over Transition Trajectories",
+      "authors": "Jian Chen†, Junle Chen†, Donghua Yang, Guangyu Sui, Jinbao Wang, and Lina Chen",
+      "venue": "World Wide Web, 2025",
+      "href": "https://doi.org/10.1007/s11280-025-01368-6",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/s11280-025-01368-6.pdf"
+    },
+    {
+      "title": "Efficient Coverage Query over Transition Trajectories",
+      "authors": "Jian Chen, Junle Chen, Hong Gao, Donghua Yang, and Kaiqi Zhang",
+      "venue": "APWeb-WAIM, 2024",
+      "href": "https://doi.org/10.1007/978-981-97-7235-3_32",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/978-981-97-7235-3_32.pdf"
+    },
+    {
+      "title": "Learning from Complexity: Exploring Dynamic Sample Pruning of Spatio-Temporal Training",
+      "authors": "Wei Chen, Junle Chen, Yuqian Wu, Yuxuan Liang, and Xiaofang Zhou",
+      "venue": "arXiv:2602.19113, 2026",
+      "href": "https://arxiv.org/abs/2602.19113",
+      "pdf": "https://arxiv.org/pdf/2602.19113"
+    },
+    {
+      "title": "Maximizing Influence Query over Indoor Trajectories",
+      "authors": "Jian Chen, Hong Gao, Yuhong Shi, Junle Chen, Donghua Yang, and Jianzhong Li",
+      "venue": "IEEE Transactions on Knowledge and Data Engineering (TKDE), 2025",
+      "href": "https://doi.org/10.1109/TKDE.2024.3514323",
+      "pdf": "https://ieeexplore.ieee.org/ielx8/69/10855162/10787051.pdf?arnumber=10787051"
+    },
+    {
       "title": "SkillScriptBench: Benchmarking Self-Evolution of Executable Agent Skill Packages Beyond Markdown",
       "authors": "Yuxuan Liu, Haoran Li, Yuhao Zhang, Jiahe Guo, Hongyu Luo, Wenbin Hu, Huihao Jing, Kawai Chung, Junle Chen, Changxuan Fan, Qing Zong, Lingyun Xie, and Yangqiu Song",
       "venue": "arXiv:2610.04008, 2026",
@@ -234,50 +278,6 @@
       "venue": "arXiv:2606.04660, 2026",
       "href": "https://arxiv.org/abs/2606.04660",
       "pdf": "https://arxiv.org/pdf/2606.04660"
-    },
-    {
-      "title": "Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation",
-      "authors": "Yuqian Wu, Wei Chen, Zhengjun Huang, Junle Chen, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang",
-      "venue": "COLM 2026",
-      "href": "https://arxiv.org/abs/2604.11628",
-      "code": "https://github.com/yuqian2003/Nano-Memory",
-      "pdf": "https://arxiv.org/pdf/2604.11628"
-    },
-    {
-      "title": "UrbanFM: Scaling Urban Spatio-Temporal Foundation Models",
-      "authors": "Wei Chen, Yuqian Wu, Junle Chen, Xiaofang Zhou, and Yuxuan Liang",
-      "venue": "KDD 2026 Oral",
-      "href": "https://arxiv.org/abs/2602.20677",
-      "code": "https://github.com/Onedean/UrbanFM",
-      "pdf": "https://arxiv.org/pdf/2602.20677"
-    },
-    {
-      "title": "Learning from Complexity: Exploring Dynamic Sample Pruning of Spatio-Temporal Training",
-      "authors": "Wei Chen, Junle Chen, Yuqian Wu, Yuxuan Liang, and Xiaofang Zhou",
-      "venue": "arXiv:2602.19113, 2026",
-      "href": "https://arxiv.org/abs/2602.19113",
-      "pdf": "https://arxiv.org/pdf/2602.19113"
-    },
-    {
-      "title": "Adaptive Indexing for Coverage Queries over Transition Trajectories",
-      "authors": "Jian Chen†, Junle Chen†, Donghua Yang, Guangyu Sui, Jinbao Wang, and Lina Chen",
-      "venue": "World Wide Web, 2025",
-      "href": "https://doi.org/10.1007/s11280-025-01368-6",
-      "pdf": "https://link.springer.com/content/pdf/10.1007/s11280-025-01368-6.pdf"
-    },
-    {
-      "title": "Maximizing Influence Query over Indoor Trajectories",
-      "authors": "Jian Chen, Hong Gao, Yuhong Shi, Junle Chen, Donghua Yang, and Jianzhong Li",
-      "venue": "IEEE Transactions on Knowledge and Data Engineering (TKDE), 2025",
-      "href": "https://doi.org/10.1109/TKDE.2024.3514323",
-      "pdf": "https://ieeexplore.ieee.org/ielx8/69/10855162/10787051.pdf?arnumber=10787051"
-    },
-    {
-      "title": "Efficient Coverage Query over Transition Trajectories",
-      "authors": "Jian Chen, Junle Chen, Hong Gao, Donghua Yang, and Kaiqi Zhang",
-      "venue": "APWeb-WAIM, 2024",
-      "href": "https://doi.org/10.1007/978-981-97-7235-3_32",
-      "pdf": "https://link.springer.com/content/pdf/10.1007/978-981-97-7235-3_32.pdf"
     }
   ],
   "awards": [
@@ -358,8 +358,8 @@
     }
   },
   "cv": {
-    "en": "assets/cv/Junle_Chen_CV.pdf?v=20261111-bilingual-v1",
-    "zh": "assets/cv/Junle_Chen_CV_ZH.pdf?v=20261111-contact-spacing-v2"
+    "en": "assets/cv/Junle_Chen_CV.pdf?v=20261209-publications",
+    "zh": "assets/cv/Junle_Chen_CV_ZH.pdf?v=20261209-publications"
   },
   "links": {
     "website": "https://junle-chen.github.io",
