@@ -93,13 +93,20 @@ def render(data, lang):
             venue = r'\textbf{' + venue + '}'
         lines += [r"\item \parbox[t]{\linewidth}{" + authors + '. ' + link(item.get('pdf', item['href']), r'\textbf{' + tex(item['title']) + '}') + '. ' + venue + '.}']
     lines += [r"\end{enumerate}", r"{\footnotesize " + (r"\textsuperscript{\(\dagger\)} Co-first author." if lang == 'en' else r"\textsuperscript{\(\dagger\)} 共同第一作者。") + r"}\par"]
-    lines += [section('Honors and Awards', '获奖情况'), r"\begin{tabularx}{\linewidth}{@{}X X@{}}"]
+    lines.append(section('Honors and Awards', '获奖情况'))
     awards = data['awards']
-    for i in range(0, len(awards), 2):
-        left = r'\textbullet\ ' + local(awards[i])
-        right = r'\textbullet\ ' + local(awards[i+1]) if i+1 < len(awards) else ''
-        lines += [left + ' & ' + right + r'\\']
-    lines += [r"\end{tabularx}", section('Additional Experience', '其他经历')]
+    if lang == 'en':
+        lines.append(r"\begin{itemize}[leftmargin=15pt,itemsep=2pt,topsep=2pt,parsep=0pt]")
+        lines.extend(r"\item " + local(award) for award in awards)
+        lines.append(r"\end{itemize}")
+    else:
+        lines.append(r"\begin{tabularx}{\linewidth}{@{}X X@{}}")
+        for i in range(0, len(awards), 2):
+            left = r'\textbullet\ ' + local(awards[i])
+            right = r'\textbullet\ ' + local(awards[i+1]) if i+1 < len(awards) else ''
+            lines += [left + ' & ' + right + r'\\']
+        lines.append(r"\end{tabularx}")
+    lines.append(section('Additional Experience', '其他经历'))
     item = data['experience']
     lines += [r"\textbf{" + local(item['org']) + r"}\hfill " + local(item['date']) + r"\\", local(item['detail'])]
     template = (ROOT / 'cv' / 'template.tex').read_text()
