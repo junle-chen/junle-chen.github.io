@@ -50,14 +50,48 @@ def render(data, lang):
     lines += [section('Research Interests', '研究方向'), local(data['cvResearchIntro']), r"\begin{itemize}[leftmargin=12pt,itemsep=1pt,topsep=2pt]"]
     for item in data['research']:
         lines += [r"\item \textbf{" + local(item['title']) + '}: ' + local(item['cvDescription'])]
-    publication_spacing = '1.2pt' if lang == 'zh' else '3pt'
-    lines += [r"\end{itemize}", section('Publications', '发表论文'), r"\begin{enumerate}[label={[\arabic*]},leftmargin=18pt,itemsep=" + publication_spacing + r",topsep=1pt]"]
+    lines += [r"\end{itemize}"]
+    lines += [section('Research Experience', '研究经历')]
+    for paper in data['publications']:
+        project = paper.get('cvProject')
+        if not project:
+            continue
+        venue = tex(paper['venue'])
+        if paper['venue'].startswith('arXiv:'):
+            kind = 'arXiv preprint' if lang == 'en' else 'arXiv 预印本'
+            venue = kind + ', ' + tex(paper['venue'].rsplit(', ', 1)[-1])
+        title = local(project['title'])
+        details = [local(project['role'])]
+        resources = [
+            (paper.get('pdf', paper['href']), 'Paper', '论文'),
+            (paper.get('website'), 'Website', '网页'),
+            (paper.get('code'), 'Code', '代码'),
+        ]
+        for url, en_label, zh_label in resources:
+            if url:
+                label = en_label if lang == 'en' else zh_label
+                details.append(link(url, '[' + label + ']'))
+        lines += [
+            r"\noindent\textbf{" + title + r"}\hfill " + venue + r"\par",
+            r"{\small " + r"\enspace ".join(details) + r"}\par",
+            r"\begin{itemize}[leftmargin=15pt,itemsep=2pt,topsep=2pt,parsep=0pt]",
+        ]
+        for key, en_label, zh_label in (
+            ('motivation', 'Motivation', '动机'),
+            ('method', 'Method', '方法'),
+            ('experiments', 'Experiments', '实验'),
+        ):
+            label = en_label if lang == 'en' else zh_label
+            lines.append(r"\item \textbf{" + label + r"}\enspace " + local(project[key]))
+        lines += [r"\end{itemize}\vspace{5pt}"]
+    publication_spacing = '5pt' if lang == 'zh' else '3pt'
+    lines += [section('Publications', '发表论文'), r"\begin{enumerate}[label={[\arabic*]},leftmargin=18pt,itemsep=" + publication_spacing + r",topsep=1pt]"]
     for item in data['publications']:
         authors = tex(item['authors']).replace('Junle Chen', r'\textbf{Junle Chen}')
         venue = tex(item['venue'])
         if not item['venue'].startswith('arXiv:'):
             venue = r'\textbf{' + venue + '}'
-        lines += [r"\item " + authors + '. ' + link(item['href'], r'\textbf{' + tex(item['title']) + '}') + '. ' + venue + '.']
+        lines += [r"\item \parbox[t]{\linewidth}{" + authors + '. ' + link(item.get('pdf', item['href']), r'\textbf{' + tex(item['title']) + '}') + '. ' + venue + '.}']
     lines += [r"\end{enumerate}", r"{\footnotesize " + (r"\textsuperscript{\(\dagger\)} Co-first author." if lang == 'en' else r"\textsuperscript{\(\dagger\)} 共同第一作者。") + r"}\par"]
     lines += [section('Honors and Awards', '获奖情况'), r"\begin{tabularx}{\linewidth}{@{}X X@{}}"]
     awards = data['awards']
@@ -65,7 +99,7 @@ def render(data, lang):
         left = r'\textbullet\ ' + local(awards[i])
         right = r'\textbullet\ ' + local(awards[i+1]) if i+1 < len(awards) else ''
         lines += [left + ' & ' + right + r'\\']
-    lines += [r"\end{tabularx}", section('Research Experience', '科研经历')]
+    lines += [r"\end{tabularx}", section('Additional Experience', '其他经历')]
     item = data['experience']
     lines += [r"\textbf{" + local(item['org']) + r"}\hfill " + local(item['date']) + r"\\", local(item['detail'])]
     template = (ROOT / 'cv' / 'template.tex').read_text()

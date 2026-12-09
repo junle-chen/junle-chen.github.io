@@ -148,7 +148,30 @@
       "venue": "arXiv:2610.06496, 2026",
       "href": "https://arxiv.org/abs/2610.06496v1",
       "code": "https://github.com/junle-chen/intent",
-      "website": "https://junle-chen.github.io/intent-site/"
+      "website": "https://junle-chen.github.io/intent-site/",
+      "cvProject": {
+        "title": {
+          "en": "Tracking changes in user intent across dialogue turns",
+          "zh": "多轮对话中的用户意图变化"
+        },
+        "role": {
+          "en": "First author",
+          "zh": "第一作者"
+        },
+        "motivation": {
+          "en": "Users may revise a requirement during a conversation or consider a change and keep the original. Can a model identify which requirements still apply and carry them through to its answer?",
+          "zh": "用户在多轮对话中会改变主意，也可能讨论一种改法后维持原意。模型能否跟上这些变化，按用户最终确定的要求完成任务？"
+        },
+        "method": {
+          "zh": "基于已有数据集中的多轮对话，构造三种对照。与扩展前的对话相比，用户澄清要求、接受修改或拒绝修改时，8 个模型的平均准确率分别下降 4.43、5.55 和 8.06 个百分点。为此提出 Intent-OPSD 自蒸馏方法。教师模型在一条消息中获得符合用户最终意图的完整任务说明。学生模型读取完整的多轮对话，在教师指导下学习提取仍然有效的要求并据此作答。",
+          "en": "Adapted multi-turn dialogues from an existing dataset to create three comparison conditions. Relative to the unmodified dialogues, mean accuracy across eight models fell by 4.43 percentage points when users clarified a requirement, 5.55 when they accepted a change and 8.06 when they rejected it. We developed Intent-OPSD, a self-distillation method. The teacher receives the complete task in a single prompt reflecting the final user intent. The student reads the full multi-turn conversation and learns from the teacher to identify and follow the requirements that still apply."
+        },
+        "experiments": {
+          "en": "Evaluated whether the final answer matched user intent at the end of the dialogue. Across four models, mean accuracy improved over the base models by 13.32 percentage points on dialogues from the existing dataset and by 7.11–12.84 points across the three added conditions.",
+          "zh": "以最终回答是否符合用户意图衡量准确率。在四个模型上，相比基础模型，已有数据集上的多轮对话平均准确率提高 13.32 个百分点，新增的意图变化、澄清和维持原意三种设置提高 7.11 至 12.84 个百分点。"
+        }
+      },
+      "pdf": "https://arxiv.org/pdf/2610.06496v1"
     },
     {
       "title": "Trip+: Benchmarking Agents in Personalized Interactive Travel Planning",
@@ -156,7 +179,30 @@
       "venue": "EMNLP 2026 (Main)",
       "href": "https://arxiv.org/abs/2606.21169",
       "code": "https://github.com/junle-chen/trip-plus",
-      "website": "https://junle-chen.github.io/trip-plus-site/"
+      "website": "https://junle-chen.github.io/trip-plus-site/",
+      "cvProject": {
+        "title": {
+          "en": "Trip+ — Personalized travel planning over multiple turns",
+          "zh": "Trip+ · 多轮交互中的个性化旅行规划"
+        },
+        "role": {
+          "en": "First author",
+          "zh": "第一作者"
+        },
+        "motivation": {
+          "en": "Travelers update their requests as a conversation unfolds or local conditions change. Can an agent revise the itinerary across turns while respecting earlier constraints and the preferences of the individual traveler?",
+          "zh": "旅客会在多轮对话中调整需求，也会因天气等变化要求重新规划。智能体修改行程时，能否既满足本轮新要求，又保留此前的约束，并兼顾这位旅客的个人偏好？"
+        },
+        "method": {
+          "en": "Built a travel-planning environment for 40 Chinese cities with data on trains, flights, hotels, attractions, restaurants, local routes, subways and weather, plus an index of local places. Developed 11 tools that let agents query these data and plan routes. Paired routes with traveler profiles to generate initial requests. Before generating and validating each follow-up message, labeled the changes, remaining constraints and expected response so each turn could be scored automatically.",
+          "zh": "搭建覆盖中国 40 个城市的旅行规划环境，整合列车、航班、酒店、景点、餐厅、地点索引、市内路线、地铁和天气数据。开发 11 个工具，供智能体查询这些信息、规划路线。结合路线与旅客画像生成初始请求。后续每轮先标注需求或环境变化、仍有效的约束和预期响应，再生成并校验用户消息，以便自动评估每轮行程修改。"
+        },
+        "experiments": {
+          "en": "Evaluated 18 models. Rules checked each itinerary against explicit requests (e.g., budget) and preferences derived from the traveler profile (e.g., walking tolerance). An LLM played the traveler and replayed the itinerary activity by activity to assess fatigue and time pressure. As requests accumulated, even the top model dropped earlier constraints, and feasible plans often felt rushed in simulation.",
+          "zh": "评测 18 个模型。客观评估用规则逐轮核验行程是否满足用户明确提出的要求（如预算），以及是否符合画像中的个人偏好（如可接受的步行强度）。主观评估让大语言模型扮演该旅客，按时间顺序逐项体验行程，评估疲劳感和紧迫感。随着需求累积，即使最优模型也会遗漏早先约束。可执行的行程在模拟体验中也常显得过于紧凑。"
+        }
+      },
+      "pdf": "https://aclanthology.org/2026.emnlp-main.1384.pdf"
     },
     {
       "title": "Flash-OPD: Fast On-Policy Distillation",
@@ -164,64 +210,74 @@
       "venue": "arXiv:2610.06105, 2026",
       "href": "https://arxiv.org/abs/2610.06105",
       "code": "https://github.com/Onedean/Flash-OPD",
-      "website": "https://onedean.github.io/Flash-OPD-Site/"
+      "website": "https://onedean.github.io/Flash-OPD-Site/",
+      "pdf": "https://arxiv.org/pdf/2610.06105"
     },
     {
       "title": "SkillScriptBench: Benchmarking Self-Evolution of Executable Agent Skill Packages Beyond Markdown",
       "authors": "Yuxuan Liu, Haoran Li, Yuhao Zhang, Jiahe Guo, Hongyu Luo, Wenbin Hu, Huihao Jing, Kawai Chung, Junle Chen, Changxuan Fan, Qing Zong, Lingyun Xie, and Yangqiu Song",
       "venue": "arXiv:2610.04008, 2026",
-      "href": "https://arxiv.org/abs/2610.04008"
+      "href": "https://arxiv.org/abs/2610.04008",
+      "pdf": "https://arxiv.org/pdf/2610.04008"
     },
     {
       "title": "M³Exam: Benchmarking Multimodal Memory for Realistic User-Agent Interactions",
       "authors": "Zhengjun Huang, Wenxuan Liu, Zhoujin Tian, Wei Chen, Junle Chen, Yuqian Wu, Fangyuan Zhang, Qintian Guo, and Xiaofang Zhou",
       "venue": "arXiv:2606.07402, 2026",
       "href": "https://arxiv.org/abs/2606.07402",
-      "code": "https://github.com/EverM0re/M-3-Exam"
+      "code": "https://github.com/EverM0re/M-3-Exam",
+      "pdf": "https://arxiv.org/pdf/2606.07402"
     },
     {
       "title": "LifeSide: Benchmarking Agents as Lifelong Digital Companions",
       "authors": "Yuqian Wu, Zhijie Deng, Wei Chen, Junwei Li, Yutian Jiang, Junle Chen, Zhengjun Huang, Qingxiang Liu, Jing Tang, Jiaheng Wei, and Yuxuan Liang",
       "venue": "arXiv:2606.04660, 2026",
-      "href": "https://arxiv.org/abs/2606.04660"
+      "href": "https://arxiv.org/abs/2606.04660",
+      "pdf": "https://arxiv.org/pdf/2606.04660"
     },
     {
       "title": "Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation",
       "authors": "Yuqian Wu, Wei Chen, Zhengjun Huang, Junle Chen, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang",
       "venue": "COLM 2026",
       "href": "https://arxiv.org/abs/2604.11628",
-      "code": "https://github.com/yuqian2003/Nano-Memory"
+      "code": "https://github.com/yuqian2003/Nano-Memory",
+      "pdf": "https://arxiv.org/pdf/2604.11628"
     },
     {
       "title": "UrbanFM: Scaling Urban Spatio-Temporal Foundation Models",
       "authors": "Wei Chen, Yuqian Wu, Junle Chen, Xiaofang Zhou, and Yuxuan Liang",
       "venue": "KDD 2026 Oral",
       "href": "https://arxiv.org/abs/2602.20677",
-      "code": "https://github.com/Onedean/UrbanFM"
+      "code": "https://github.com/Onedean/UrbanFM",
+      "pdf": "https://arxiv.org/pdf/2602.20677"
     },
     {
       "title": "Learning from Complexity: Exploring Dynamic Sample Pruning of Spatio-Temporal Training",
       "authors": "Wei Chen, Junle Chen, Yuqian Wu, Yuxuan Liang, and Xiaofang Zhou",
       "venue": "arXiv:2602.19113, 2026",
-      "href": "https://arxiv.org/abs/2602.19113"
+      "href": "https://arxiv.org/abs/2602.19113",
+      "pdf": "https://arxiv.org/pdf/2602.19113"
     },
     {
       "title": "Adaptive Indexing for Coverage Queries over Transition Trajectories",
       "authors": "Jian Chen†, Junle Chen†, Donghua Yang, Guangyu Sui, Jinbao Wang, and Lina Chen",
       "venue": "World Wide Web, 2025",
-      "href": "https://doi.org/10.1007/s11280-025-01368-6"
+      "href": "https://doi.org/10.1007/s11280-025-01368-6",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/s11280-025-01368-6.pdf"
     },
     {
       "title": "Maximizing Influence Query over Indoor Trajectories",
       "authors": "Jian Chen, Hong Gao, Yuhong Shi, Junle Chen, Donghua Yang, and Jianzhong Li",
       "venue": "IEEE Transactions on Knowledge and Data Engineering (TKDE), 2025",
-      "href": "https://doi.org/10.1109/TKDE.2024.3514323"
+      "href": "https://doi.org/10.1109/TKDE.2024.3514323",
+      "pdf": "https://ieeexplore.ieee.org/ielx8/69/10855162/10787051.pdf?arnumber=10787051"
     },
     {
       "title": "Efficient Coverage Query over Transition Trajectories",
       "authors": "Jian Chen, Junle Chen, Hong Gao, Donghua Yang, and Kaiqi Zhang",
       "venue": "APWeb-WAIM, 2024",
-      "href": "https://doi.org/10.1007/978-981-97-7235-3_32"
+      "href": "https://doi.org/10.1007/978-981-97-7235-3_32",
+      "pdf": "https://link.springer.com/content/pdf/10.1007/978-981-97-7235-3_32.pdf"
     }
   ],
   "awards": [

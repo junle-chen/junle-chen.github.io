@@ -1,5 +1,5 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[margin=12mm]{geometry}
+\usepackage[margin=17mm]{geometry}
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
@@ -15,7 +15,7 @@
 \titleformat{\section}{\fontsize{11.5}{15}\selectfont\bfseries}{}{0pt}{}[\vspace{1.5pt}\titlerule]
 \titlespacing*{\section}{0pt}{6pt}{4pt}
 \begin{document}
-\fontsize{9.7}{11.2}\selectfont
+\fontsize{11.3}{15}\selectfont
 \begin{center}
 {\fontsize{24}{32}\selectfont\bfseries 陈俊乐\par}\vspace{4pt}
 {\fontsize{12}{18}\selectfont 计算机科学与工程博士生\par}\vspace{3pt}
@@ -39,21 +39,37 @@
 \item \textbf{用户交互}: 跟踪多轮对话中用户意图与偏好的变化。
 \item \textbf{环境交互}: 在长程执行中持续维护用户意图与任务目标。
 \end{itemize}
+\section*{研究经历}
+
+\noindent\textbf{多轮对话中的用户意图变化}\hfill arXiv 预印本, 2026\par
+{\small 第一作者\enspace \href{https://arxiv.org/pdf/2610.06496v1}{[论文]}\enspace \href{https://junle-chen.github.io/intent-site/}{[网页]}\enspace \href{https://github.com/junle-chen/intent}{[代码]}}\par
+\begin{itemize}[leftmargin=15pt,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item \textbf{动机}\enspace 用户在多轮对话中会改变主意，也可能讨论一种改法后维持原意。模型能否跟上这些变化，按用户最终确定的要求完成任务？
+\item \textbf{方法}\enspace 基于已有数据集中的多轮对话，构造三种对照。与扩展前的对话相比，用户澄清要求、接受修改或拒绝修改时，8 个模型的平均准确率分别下降 4.43、5.55 和 8.06 个百分点。为此提出 Intent-OPSD 自蒸馏方法。教师模型在一条消息中获得符合用户最终意图的完整任务说明。学生模型读取完整的多轮对话，在教师指导下学习提取仍然有效的要求并据此作答。
+\item \textbf{实验}\enspace 以最终回答是否符合用户意图衡量准确率。在四个模型上，相比基础模型，已有数据集上的多轮对话平均准确率提高 13.32 个百分点，新增的意图变化、澄清和维持原意三种设置提高 7.11 至 12.84 个百分点。
+\end{itemize}\vspace{5pt}
+\noindent\textbf{Trip+ · 多轮交互中的个性化旅行规划}\hfill EMNLP 2026 (Main)\par
+{\small 第一作者\enspace \href{https://aclanthology.org/2026.emnlp-main.1384.pdf}{[论文]}\enspace \href{https://junle-chen.github.io/trip-plus-site/}{[网页]}\enspace \href{https://github.com/junle-chen/trip-plus}{[代码]}}\par
+\begin{itemize}[leftmargin=15pt,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item \textbf{动机}\enspace 旅客会在多轮对话中调整需求，也会因天气等变化要求重新规划。智能体修改行程时，能否既满足本轮新要求，又保留此前的约束，并兼顾这位旅客的个人偏好？
+\item \textbf{方法}\enspace 搭建覆盖中国 40 个城市的旅行规划环境，整合列车、航班、酒店、景点、餐厅、地点索引、市内路线、地铁和天气数据。开发 11 个工具，供智能体查询这些信息、规划路线。结合路线与旅客画像生成初始请求。后续每轮先标注需求或环境变化、仍有效的约束和预期响应，再生成并校验用户消息，以便自动评估每轮行程修改。
+\item \textbf{实验}\enspace 评测 18 个模型。客观评估用规则逐轮核验行程是否满足用户明确提出的要求（如预算），以及是否符合画像中的个人偏好（如可接受的步行强度）。主观评估让大语言模型扮演该旅客，按时间顺序逐项体验行程，评估疲劳感和紧迫感。随着需求累积，即使最优模型也会遗漏早先约束。可执行的行程在模拟体验中也常显得过于紧凑。
+\end{itemize}\vspace{5pt}
 \section*{发表论文}
 
-\begin{enumerate}[label={[\arabic*]},leftmargin=18pt,itemsep=1.2pt,topsep=1pt]
-\item \textbf{Junle Chen}, Wei Chen, Zhengjun Huang, Zhoujin Tian, Yuxuan Liu, Kai Wang, Rui Chen, and Xiaofang Zhou. \href{https://arxiv.org/abs/2610.06496v1}{\textbf{You Changed Your Mind, The Model Didn't: Demystifying Intent in Multi-Turn Dialogue}}. arXiv:2610.06496, 2026.
-\item \textbf{Junle Chen}, Wei Chen, Yehong Xu, Zhengjun Huang, Yuqian Wu, Zhoujin Tian, Kai Wang, Rui Chen, and Xiaofang Zhou. \href{https://arxiv.org/abs/2606.21169}{\textbf{Trip+: Benchmarking Agents in Personalized Interactive Travel Planning}}. \textbf{EMNLP 2026 (Main)}.
-\item Wei Chen, \textbf{Junle Chen}, Yitong Yang, Zhaoyang Xu, Jiaxin Lin, Yuxuan Liang, Xiaofang Zhou, Kai Wang, and Rui Chen. \href{https://arxiv.org/abs/2610.06105}{\textbf{Flash-OPD: Fast On-Policy Distillation}}. arXiv:2610.06105, 2026.
-\item Yuxuan Liu, Haoran Li, Yuhao Zhang, Jiahe Guo, Hongyu Luo, Wenbin Hu, Huihao Jing, Kawai Chung, \textbf{Junle Chen}, Changxuan Fan, Qing Zong, Lingyun Xie, and Yangqiu Song. \href{https://arxiv.org/abs/2610.04008}{\textbf{SkillScriptBench: Benchmarking Self-Evolution of Executable Agent Skill Packages Beyond Markdown}}. arXiv:2610.04008, 2026.
-\item Zhengjun Huang, Wenxuan Liu, Zhoujin Tian, Wei Chen, \textbf{Junle Chen}, Yuqian Wu, Fangyuan Zhang, Qintian Guo, and Xiaofang Zhou. \href{https://arxiv.org/abs/2606.07402}{\textbf{M\textsuperscript{3}Exam: Benchmarking Multimodal Memory for Realistic User-Agent Interactions}}. arXiv:2606.07402, 2026.
-\item Yuqian Wu, Zhijie Deng, Wei Chen, Junwei Li, Yutian Jiang, \textbf{Junle Chen}, Zhengjun Huang, Qingxiang Liu, Jing Tang, Jiaheng Wei, and Yuxuan Liang. \href{https://arxiv.org/abs/2606.04660}{\textbf{LifeSide: Benchmarking Agents as Lifelong Digital Companions}}. arXiv:2606.04660, 2026.
-\item Yuqian Wu, Wei Chen, Zhengjun Huang, \textbf{Junle Chen}, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang. \href{https://arxiv.org/abs/2604.11628}{\textbf{Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation}}. \textbf{COLM 2026}.
-\item Wei Chen, Yuqian Wu, \textbf{Junle Chen}, Xiaofang Zhou, and Yuxuan Liang. \href{https://arxiv.org/abs/2602.20677}{\textbf{UrbanFM: Scaling Urban Spatio-Temporal Foundation Models}}. \textbf{KDD 2026 Oral}.
-\item Wei Chen, \textbf{Junle Chen}, Yuqian Wu, Yuxuan Liang, and Xiaofang Zhou. \href{https://arxiv.org/abs/2602.19113}{\textbf{Learning from Complexity: Exploring Dynamic Sample Pruning of Spatio-Temporal Training}}. arXiv:2602.19113, 2026.
-\item Jian Chen\textsuperscript{\(\dagger\)}, \textbf{Junle Chen}\textsuperscript{\(\dagger\)}, Donghua Yang, Guangyu Sui, Jinbao Wang, and Lina Chen. \href{https://doi.org/10.1007/s11280-025-01368-6}{\textbf{Adaptive Indexing for Coverage Queries over Transition Trajectories}}. \textbf{World Wide Web, 2025}.
-\item Jian Chen, Hong Gao, Yuhong Shi, \textbf{Junle Chen}, Donghua Yang, and Jianzhong Li. \href{https://doi.org/10.1109/TKDE.2024.3514323}{\textbf{Maximizing Influence Query over Indoor Trajectories}}. \textbf{IEEE Transactions on Knowledge and Data Engineering (TKDE), 2025}.
-\item Jian Chen, \textbf{Junle Chen}, Hong Gao, Donghua Yang, and Kaiqi Zhang. \href{https://doi.org/10.1007/978-981-97-7235-3_32}{\textbf{Efficient Coverage Query over Transition Trajectories}}. \textbf{APWeb-WAIM, 2024}.
+\begin{enumerate}[label={[\arabic*]},leftmargin=18pt,itemsep=5pt,topsep=1pt]
+\item \parbox[t]{\linewidth}{\textbf{Junle Chen}, Wei Chen, Zhengjun Huang, Zhoujin Tian, Yuxuan Liu, Kai Wang, Rui Chen, and Xiaofang Zhou. \href{https://arxiv.org/pdf/2610.06496v1}{\textbf{You Changed Your Mind, The Model Didn't: Demystifying Intent in Multi-Turn Dialogue}}. arXiv:2610.06496, 2026.}
+\item \parbox[t]{\linewidth}{\textbf{Junle Chen}, Wei Chen, Yehong Xu, Zhengjun Huang, Yuqian Wu, Zhoujin Tian, Kai Wang, Rui Chen, and Xiaofang Zhou. \href{https://aclanthology.org/2026.emnlp-main.1384.pdf}{\textbf{Trip+: Benchmarking Agents in Personalized Interactive Travel Planning}}. \textbf{EMNLP 2026 (Main)}.}
+\item \parbox[t]{\linewidth}{Wei Chen, \textbf{Junle Chen}, Yitong Yang, Zhaoyang Xu, Jiaxin Lin, Yuxuan Liang, Xiaofang Zhou, Kai Wang, and Rui Chen. \href{https://arxiv.org/pdf/2610.06105}{\textbf{Flash-OPD: Fast On-Policy Distillation}}. arXiv:2610.06105, 2026.}
+\item \parbox[t]{\linewidth}{Yuxuan Liu, Haoran Li, Yuhao Zhang, Jiahe Guo, Hongyu Luo, Wenbin Hu, Huihao Jing, Kawai Chung, \textbf{Junle Chen}, Changxuan Fan, Qing Zong, Lingyun Xie, and Yangqiu Song. \href{https://arxiv.org/pdf/2610.04008}{\textbf{SkillScriptBench: Benchmarking Self-Evolution of Executable Agent Skill Packages Beyond Markdown}}. arXiv:2610.04008, 2026.}
+\item \parbox[t]{\linewidth}{Zhengjun Huang, Wenxuan Liu, Zhoujin Tian, Wei Chen, \textbf{Junle Chen}, Yuqian Wu, Fangyuan Zhang, Qintian Guo, and Xiaofang Zhou. \href{https://arxiv.org/pdf/2606.07402}{\textbf{M\textsuperscript{3}Exam: Benchmarking Multimodal Memory for Realistic User-Agent Interactions}}. arXiv:2606.07402, 2026.}
+\item \parbox[t]{\linewidth}{Yuqian Wu, Zhijie Deng, Wei Chen, Junwei Li, Yutian Jiang, \textbf{Junle Chen}, Zhengjun Huang, Qingxiang Liu, Jing Tang, Jiaheng Wei, and Yuxuan Liang. \href{https://arxiv.org/pdf/2606.04660}{\textbf{LifeSide: Benchmarking Agents as Lifelong Digital Companions}}. arXiv:2606.04660, 2026.}
+\item \parbox[t]{\linewidth}{Yuqian Wu, Wei Chen, Zhengjun Huang, \textbf{Junle Chen}, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang. \href{https://arxiv.org/pdf/2604.11628}{\textbf{Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation}}. \textbf{COLM 2026}.}
+\item \parbox[t]{\linewidth}{Wei Chen, Yuqian Wu, \textbf{Junle Chen}, Xiaofang Zhou, and Yuxuan Liang. \href{https://arxiv.org/pdf/2602.20677}{\textbf{UrbanFM: Scaling Urban Spatio-Temporal Foundation Models}}. \textbf{KDD 2026 Oral}.}
+\item \parbox[t]{\linewidth}{Wei Chen, \textbf{Junle Chen}, Yuqian Wu, Yuxuan Liang, and Xiaofang Zhou. \href{https://arxiv.org/pdf/2602.19113}{\textbf{Learning from Complexity: Exploring Dynamic Sample Pruning of Spatio-Temporal Training}}. arXiv:2602.19113, 2026.}
+\item \parbox[t]{\linewidth}{Jian Chen\textsuperscript{\(\dagger\)}, \textbf{Junle Chen}\textsuperscript{\(\dagger\)}, Donghua Yang, Guangyu Sui, Jinbao Wang, and Lina Chen. \href{https://link.springer.com/content/pdf/10.1007/s11280-025-01368-6.pdf}{\textbf{Adaptive Indexing for Coverage Queries over Transition Trajectories}}. \textbf{World Wide Web, 2025}.}
+\item \parbox[t]{\linewidth}{Jian Chen, Hong Gao, Yuhong Shi, \textbf{Junle Chen}, Donghua Yang, and Jianzhong Li. \href{https://ieeexplore.ieee.org/ielx8/69/10855162/10787051.pdf?arnumber=10787051}{\textbf{Maximizing Influence Query over Indoor Trajectories}}. \textbf{IEEE Transactions on Knowledge and Data Engineering (TKDE), 2025}.}
+\item \parbox[t]{\linewidth}{Jian Chen, \textbf{Junle Chen}, Hong Gao, Donghua Yang, and Kaiqi Zhang. \href{https://link.springer.com/content/pdf/10.1007/978-981-97-7235-3_32.pdf}{\textbf{Efficient Coverage Query over Transition Trajectories}}. \textbf{APWeb-WAIM, 2024}.}
 \end{enumerate}
 {\footnotesize \textsuperscript{\(\dagger\)} 共同第一作者。}\par
 \section*{获奖情况}
@@ -65,7 +81,7 @@
 \textbullet\ 省级优秀学生 & \textbullet\ 黑龙江省优秀毕业生\\
 \textbullet\ 哈尔滨工业大学优秀毕业生 & \\
 \end{tabularx}
-\section*{科研经历}
+\section*{其他经历}
 
 \textbf{南京大学 LAMDA 实验室}\hfill 2023 年 7 月\\
 数据驱动知识的人工智能云端科研项目；项目经历

@@ -5,7 +5,7 @@ Edit its `en` and `zh` fields together; publication titles, authors, order, and 
 are shared between the two languages. The Chinese CV translates the existing English
 profile and keeps official publication titles in English.
 
-To regenerate the editable LaTeX and one-page A4 PDFs with TeX Live / MacTeX:
+To regenerate the editable LaTeX and two-page A4 PDFs with TeX Live / MacTeX:
 
 ```sh
 python3 scripts/build-cv.py
@@ -32,4 +32,4 @@ browser language is used. Each view shows only its matching CV download link.
 Research notes, memos, and paper-reading content retain their original language.
 
 Re-render and visually inspect both PDFs after changing CV content. The generator
-rejects missing glyphs and overflowing text; check that each PDF still fits one page.
+rejects missing glyphs and overflowing text; check that each PDF fits two pages.
