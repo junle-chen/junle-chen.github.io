@@ -85,14 +85,17 @@ def render(data, lang):
             lines.append(r"\item \textbf{" + label + r"}\enspace " + local(project[key]))
         lines += [r"\end{itemize}\vspace{5pt}"]
     publication_spacing = '5pt' if lang == 'zh' else '3pt'
-    lines += [section('Publications', '发表论文'), r"\begin{enumerate}[label={[\arabic*]},leftmargin=18pt,itemsep=" + publication_spacing + r",topsep=1pt]"]
+    lines += [r"\newpage", section('Publications', '发表论文'), r"\begingroup\fontsize{10.5}{13.3}\selectfont"]
+    lines += [r"\begin{enumerate}[label={[\arabic*]},leftmargin=18pt,itemsep=" + publication_spacing + r",topsep=1pt]"]
     for item in data['publications']:
-        authors = tex(item['authors']).replace('Junle Chen', r'\textbf{Junle Chen}')
+        authors = tex(item['authors']).replace('Junle Chen', r'\textbf{Junle~Chen}')
         venue = tex(item['venue'])
+        if venue.startswith(('ICLR ', 'COLM ', 'KDD ')):
+            venue = venue.replace(' ', '~')
         if not item['venue'].startswith('arXiv:'):
             venue = r'\textbf{' + venue + '}'
         lines += [r"\item \parbox[t]{\linewidth}{" + authors + '. ' + link(item.get('pdf', item['href']), r'\textbf{' + tex(item['title']) + '}') + '. ' + venue + '.}']
-    lines += [r"\end{enumerate}", r"{\footnotesize " + (r"\textsuperscript{\(\dagger\)} Co-first author." if lang == 'en' else r"\textsuperscript{\(\dagger\)} 共同第一作者。") + r"}\par"]
+    lines += [r"\end{enumerate}\endgroup", r"{\footnotesize " + (r"\textsuperscript{\(\dagger\)} Co-first author." if lang == 'en' else r"\textsuperscript{\(\dagger\)} 共同第一作者。") + r"}\par"]
     lines.append(section('Honors and Awards', '获奖情况'))
     awards = data['awards']
     if lang == 'en':

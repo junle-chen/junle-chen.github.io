@@ -145,7 +145,7 @@
     {
       "title": "You Changed Your Mind, The Model Didn't: Demystifying Intent in Multi-Turn Dialogue",
       "authors": "Junle Chen, Wei Chen, Zhengjun Huang, Zhoujin Tian, Yuxuan Liu, Kai Wang, Rui Chen, and Xiaofang Zhou",
-      "venue": "arXiv:2610.06496, 2026",
+      "venue": "ICLR 2027",
       "href": "https://arxiv.org/abs/2610.06496v1",
       "code": "https://github.com/junle-chen/intent",
       "website": "https://junle-chen.github.io/intent-site/",
@@ -207,19 +207,18 @@
     {
       "title": "Flash-OPD: Fast On-Policy Distillation",
       "authors": "Wei Chen, Junle Chen, Yitong Yang, Zhaoyang Xu, Jiaxin Lin, Yuxuan Liang, Xiaofang Zhou, Kai Wang, and Rui Chen",
-      "venue": "arXiv:2610.06105, 2026",
+      "venue": "ICLR 2027",
       "href": "https://arxiv.org/abs/2610.06105",
       "code": "https://github.com/Onedean/Flash-OPD",
       "website": "https://onedean.github.io/Flash-OPD-Site/",
       "pdf": "https://arxiv.org/pdf/2610.06105"
     },
     {
-      "title": "Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation",
-      "authors": "Yuqian Wu, Wei Chen, Zhengjun Huang, Junle Chen, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang",
-      "venue": "COLM 2026",
-      "href": "https://arxiv.org/abs/2604.11628",
-      "code": "https://github.com/yuqian2003/Nano-Memory",
-      "pdf": "https://arxiv.org/pdf/2604.11628"
+      "title": "GATOR: Granularity-Aware Token-Optimized Routing for Efficient Multimodal Retrieval",
+      "authors": "Zhengjun Huang, Zhoujin Tian, Junle Chen, Xujian Liang, Yao Tian, Hao Zhang, Liyi Zeng, Qintian Guo, Zhaoquan Gu, and Xiaofang Zhou",
+      "venue": "ICLR 2027",
+      "href": "https://openreview.net/forum?id=RyzSMVgXVB",
+      "pdf": "https://openreview.net/pdf?id=RyzSMVgXVB"
     },
     {
       "title": "UrbanFM: Scaling Urban Spatio-Temporal Foundation Models",
@@ -230,18 +229,33 @@
       "pdf": "https://arxiv.org/pdf/2602.20677"
     },
     {
+      "title": "Back to Basics: Let Conversational Agents Remember with Just Retrieval and Generation",
+      "authors": "Yuqian Wu, Wei Chen, Zhengjun Huang, Junle Chen, Qingxiang Liu, Kai Wang, Xiaofang Zhou, and Yuxuan Liang",
+      "venue": "COLM 2026",
+      "href": "https://arxiv.org/abs/2604.11628",
+      "code": "https://github.com/yuqian2003/Nano-Memory",
+      "pdf": "https://arxiv.org/pdf/2604.11628"
+    },
+    {
+      "title": "IGMem: Interaction-Grounded Memory for Multimodal Multi-Party Conversations",
+      "authors": "Zhoujin Tian, Yao Tian, Zhengjun Huang, Junle Chen, Hao Zhang, and Xiaofang Zhou",
+      "venue": "ICLR 2027",
+      "href": "https://openreview.net/forum?id=3lSas96zVV",
+      "pdf": "https://openreview.net/pdf?id=3lSas96zVV"
+    },
+    {
+      "title": "SkillScriptBench: Benchmarking Self-Evolution of Executable Agent Skill Packages Beyond Markdown",
+      "authors": "Yuxuan Liu, Haoran Li, Yuhao Zhang, Jiahe Guo, Hongyu Luo, Wenbin Hu, Huihao Jing, Kawai Chung, Junle Chen, Changxuan Fan, Qing Zong, Lingyun Xie, and Yangqiu Song",
+      "venue": "ICLR 2027",
+      "href": "https://arxiv.org/abs/2610.04008",
+      "pdf": "https://arxiv.org/pdf/2610.04008"
+    },
+    {
       "title": "Learning from Complexity: Exploring Dynamic Sample Pruning of Spatio-Temporal Training",
       "authors": "Wei Chen, Junle Chen, Yuqian Wu, Yuxuan Liang, and Xiaofang Zhou",
       "venue": "arXiv:2602.19113, 2026",
       "href": "https://arxiv.org/abs/2602.19113",
       "pdf": "https://arxiv.org/pdf/2602.19113"
-    },
-    {
-      "title": "SkillScriptBench: Benchmarking Self-Evolution of Executable Agent Skill Packages Beyond Markdown",
-      "authors": "Yuxuan Liu, Haoran Li, Yuhao Zhang, Jiahe Guo, Hongyu Luo, Wenbin Hu, Huihao Jing, Kawai Chung, Junle Chen, Changxuan Fan, Qing Zong, Lingyun Xie, and Yangqiu Song",
-      "venue": "arXiv:2610.04008, 2026",
-      "href": "https://arxiv.org/abs/2610.04008",
-      "pdf": "https://arxiv.org/pdf/2610.04008"
     },
     {
       "title": "M³Exam: Benchmarking Multimodal Memory for Realistic User-Agent Interactions",
